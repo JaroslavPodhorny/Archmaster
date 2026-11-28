@@ -33,7 +33,9 @@ There is one tree. It was rebuilt from the solutions of all 610 items (design, r
 - **Tooling: Vite** for the frontend build and **uv** for Python dependencies.
 - **Styling: Tailwind CSS** (v4, through its Vite plugin; no config file). Components carry utility classes; the only stylesheet is `frontend/src/index.css`, which holds the design tokens (`@theme`: the palette, a 4 px spacing step, radii) and the base font.
 
-Suggested but **not decided** (confirm with the owner before adopting): SQLite as the long-term database, KaTeX for rendering math, where to host.
+- **Database for students and generated problems: Supabase (Postgres)**, decided 28 November 2026. The backend connects directly with `DATABASE_URL` from `backend/.env` (not in git; shape in `backend/.env.example`). The tables keep row level security on with no policies, so Supabase's public API cannot reach them. The analysis viewer's problem database stays local SQLite.
+
+Suggested but **not decided** (confirm with the owner before adopting): KaTeX for rendering math, where to host, Supabase Auth for student accounts.
 
 ## Repository layout
 
@@ -61,7 +63,20 @@ Problem database (October 2026), working end to end for M9 2022–2026 only:
 - `backend/api/problems.py` exposes `GET /api/problems` and `GET /api/problems/filters`; `main.py` mounts it and serves the images under `/api/screenshots/`. `create_app(data_dir)` lets tests point it at a temporary database.
 - `backend/tests/` builds the database from the real booklets once per run (about 6 s) and tests core and API against it.
 - `frontend/src/features/problem-database/` is the page: a filter bar with one dropdown menu per filter on top, where the „Téma“ menu is the curriculum tree (areas, topics that open to their skills; it replaced the 19 catalog tags in the page, the API still accepts `tags`), a compact result list on the left (the row above it holds the count, the filters in use and the sort order; the next page loads by itself as the end of the list comes near) and the selected problem with its skills, each once with the items that need it (click one to filter by it), under it its screenshot, its solution (opened by a button) and last the graph of those skills with all their prerequisites (`components/ProblemSkillGraph.tsx`; the problem's own skills in the accent colour, a box links to the skill in the tree), on the right. The window never scrolls as a whole; arrow keys step through the list; below 640 px the list and the detail take turns. The search and the shown problem are kept in the address (`/ulohy?skills=VZT.PROC&years=2025&problem=M9-2025-B-15`, same parameter names as the API; `address.ts`). In development Vite proxies `/api` to FastAPI on port 8000, so there is no CORS setup.
-- SQLite is used locally for now; the owner is considering a hosted database (Supabase) for later.
+- SQLite is used locally for this viewer.
+
+Quiz generator (first tool, started 28 November 2026, branch `quiz-generator`). On purpose a simple baseline, to be improved only where it shows problems; the reasoning is in `analysis/generator_research.md`.
+
+- `analysis/data/m9_mapa.md` is the short map of what the exam tests: the format and 26 topics with ids, within CERMAT's specification. It is kept short on purpose: no per-skill detail. The AI works out what to understand and the typical mistakes itself.
+- `backend/core/quiz.py` gives Claude the map and a topic and gets back problems, each with a one-sentence explanation and a worked solution. During development it calls the `claude` command line signed in with the owner's plan (`claude_cli`); serving students will need an API key. Problems are text only (no figures yet), and nothing checks them yet.
+- `backend/core/quiz_store.py` with `backend/db/001_quiz.sql` stores topics, problems, solutions (their own table, linked to the problem), students, attempts, and a `topic_progress` view. It also holds a simple answer check.
+- `backend/try_quiz.py`: `migrate`, `generate <topic> [--save]`, `practice <topic> --student NAME`, `progress --student NAME`. The database test in `tests/test_quiz_store.py` runs only when `TEST_DATABASE_URL` is set.
+- Every quiz is also kept as a file in `backend/data/quizzes/` (not in git), so it can be taken again without the database.
+- `backend/api/quiz.py` (`/api/quiz/...`) and the page `frontend/src/features/quiz/` at `/kviz` show a quiz one problem at a time, like ChatGPT's quizzes:
+  - choice options with an explanation of each, and a hint on request;
+  - after answering, the short explanation and the worked solution on request;
+  - a summary at the end.
+- The open quiz and its problem are in the address (`/kviz?quiz=pythagoras-20261128-200712&q=2`). Answers are recorded per student only once the database is configured.
 
 Curriculum tree page (October 2026), cross-referenced with the problem database:
 

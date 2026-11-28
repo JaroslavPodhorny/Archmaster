@@ -53,6 +53,7 @@ colour in a component, or the dark theme breaks.
 | `paper` | #fff | #fff | behind scanned test pages, white in both themes |
 | `shade` | 20 % black | 50 % black | over the page behind the sidebar overlay |
 | `error` | #a11 | #ff7b7b | error messages |
+| `correct` | #1a7f37 | #57c27a | a right answer in a quiz (a wrong one uses `error`) |
 
 Black (`ink`) means "switched on", never decoration. The accent never marks state; it marks links and
 the parts of a graph that belong to the selection.

@@ -1,6 +1,13 @@
 # Problem generator: proposal
 
-Written 28 November 2026, revised twice the same day after the owner's review. This is a proposal, not a decision. Nothing here is built.
+Written 28 November 2026, revised twice the same day after the owner's review. This is a proposal, not a decision.
+
+> **Superseded the same evening: start simple.** The owner decided to begin with a plain baseline and add constraints only once it exists:
+> - The map is a short list of topics (`analysis/data/m9_mapa.md`), not detailed nodes. The AI works out what to understand and the typical mistakes itself, and a detailed map would make it test the same things over and over.
+> - The AI writes quizzes for a topic the way a chatbot does (`backend/core/quiz.py`).
+> - Student progress goes into a hosted database (Supabase or Firebase, not chosen yet).
+>
+> Sections 1, 2, 4 and 6 below still describe where it can go later. Section 3, the detailed map, was dropped.
 
 ## 0. The owner's direction (28 November 2026)
 

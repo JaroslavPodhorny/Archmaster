@@ -18,11 +18,18 @@ export function ArrowIcon({ size = 16 }: { size?: number }) {
   )
 }
 
-/** A chevron pointing up or down: the previous or next thing in a list. */
-export function ChevronIcon({ direction }: { direction: 'up' | 'down' }) {
+const CHEVRONS = {
+  up: 'M4.5 11.25 9 6.75l4.5 4.5',
+  down: 'M4.5 6.75 9 11.25l4.5-4.5',
+  left: 'M11.25 4.5 6.75 9l4.5 4.5',
+  right: 'M6.75 4.5 11.25 9l-4.5 4.5',
+}
+
+/** A chevron: the previous or next thing in a list (up, down) or in a sequence such as a quiz (left, right). */
+export function ChevronIcon({ direction }: { direction: keyof typeof CHEVRONS }) {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" {...stroke}>
-      <path d={direction === 'up' ? 'M4.5 11.25 9 6.75l4.5 4.5' : 'M4.5 6.75 9 11.25l4.5-4.5'} />
+      <path d={CHEVRONS[direction]} />
     </svg>
   )
 }

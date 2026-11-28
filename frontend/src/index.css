@@ -22,6 +22,8 @@
   --color-accent: #1b5fc1;
   --color-accent-soft: #e9f0fb;
   --color-error: #a11;
+  /* A right answer in a quiz (a wrong one uses the error colour). */
+  --color-correct: #1a7f37;
   /* Laid over the page behind the sidebar when it opens over it. */
   --color-shade: rgb(0 0 0 / 0.2);
   /* The white of the scanned test pages, the same in both themes, so a scan and its frame are one sheet. */
@@ -92,6 +94,7 @@
   --color-accent: #7ba8f5;
   --color-accent-soft: #1e2b40;
   --color-error: #ff7b7b;
+  --color-correct: #57c27a;
   --color-shade: rgb(0 0 0 / 0.5);
   --panel-shadow: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.07);
   --control-shadow: 0 0 #0000;

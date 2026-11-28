@@ -3,6 +3,7 @@
 
 export const TREE_PATH = '/strom'
 export const PROBLEMS_PATH = '/ulohy'
+export const QUIZ_PATH = '/kviz'
 
 /** The curriculum tree, with an area, topic or skill selected. */
 export function treeUrl(nodeId?: string): string {
@@ -17,3 +18,11 @@ export function problemsUrl(link: { skills?: string[]; problem?: string } = {}):
   return query.size ? `${PROBLEMS_PATH}?${query}` : PROBLEMS_PATH
 }
 
+
+/** The quiz page, with a saved quiz open at a problem (1-based). */
+export function quizUrl(quiz?: string, problem?: number): string {
+  const query = new URLSearchParams()
+  if (quiz) query.set('quiz', quiz)
+  if (quiz && problem && problem > 1) query.set('q', String(problem))
+  return query.size ? `${QUIZ_PATH}?${query}` : QUIZ_PATH
+}
