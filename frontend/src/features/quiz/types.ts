@@ -1,3 +1,5 @@
+import type { FigureData } from '../../shared/figureLook'
+
 export type Topic = { id: string; name: string; area: number }
 
 export type Option = { text: string; why: string }
@@ -13,6 +15,8 @@ export type Problem = {
   short_explanation: string
   worked_solution: string
   topics: string[]
+  /** The problem's figure as data; the shared Figure component has it drawn for where it is shown. */
+  figure?: FigureData | null
 }
 
 export type SavedQuiz = { id: string; topic_id: string; topic: string; created: string; count: number }

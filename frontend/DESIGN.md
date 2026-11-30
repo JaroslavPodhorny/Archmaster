@@ -205,6 +205,14 @@ Use the shared piece when one exists; if two features need something new, it goe
 - Error: `errorMessage` "Nepodařilo se načíst data: …".
 - Page titles name what is shown: "Procenta – Strom učiva", "Úloha 2025 B 15 – Databáze úloh".
 
+- Figures are drawn by the backend from data (`backend/core/figures/`), monochrome like the tests (the
+  owner rejected an accent colour in them). Show one only through `shared/Figure.tsx`: it measures the
+  font size and room of its place and has the figure drawn for them, with the app's look from
+  `shared/figureLook.ts` (app font, theme tokens) unless the feature passes its own; nothing is scaled.
+  The design rules (sizes in em, spacing in quarter-em steps, lines as dark as the letters, hierarchy
+  by tone not weight, two text sizes) are written out in `backend/core/figures/design.py`. In a quiz the
+  labels are 1.15 x the body text, in a `rounded-xl border-line` frame (`px-4 py-5`).
+
 ## 5. Responsive rules
 
 - Window breakpoints: 640 px (`sm`: phone layout below) and 1024 px (sidebar beside the page from here).

@@ -70,11 +70,11 @@ def save_quiz(conn: psycopg.Connection, topic_id: str, problems: list[dict], mod
     with conn.cursor() as cur:
         for p in problems:
             cur.execute(
-                'insert into problems (topic_id, topics, statement, answer_type, options, answer, model) '
-                'values (%s, %s, %s, %s, %s, %s, %s) returning id',
+                'insert into problems (topic_id, topics, statement, answer_type, options, answer, figure, model) '
+                'values (%s, %s, %s, %s, %s, %s, %s, %s) returning id',
                 (topic_id, p.get('topics') or [topic_id], p['statement'], p['answer_type'],
                  json.dumps(p['options'], ensure_ascii=False) if p.get('options') else None,
-                 p['answer'], model))
+                 p['answer'], json.dumps(p['figure'], ensure_ascii=False) if p.get('figure') else None, model))
             pid = cur.fetchone()['id']
             cur.execute(
                 'insert into solutions (problem_id, hint, short_explanation, worked_solution, model) '

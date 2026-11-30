@@ -1,0 +1,321 @@
+uloha	format	obrazek	popis
+M9-2022-A-01	OV		Číselný výraz s druhou mocninou a odmocninou ve zlomku
+M9-2022-A-02	OV		Obdélník (šířka v cm, obsah v dm²) – rozdíl stran; kolikrát větší je 1,2 dm³ než 300 mm³
+M9-2022-A-03	OP		Dva výrazy se zlomky (závorka; složený zlomek), výsledek v základním tvaru
+M9-2022-A-04	OV+OP		Vytknutí 3y; umocnění (x+3/2)²; roznásobení a zjednodušení
+M9-2022-A-05	OP		Lineární rovnice s desetinnými čísly; lineární rovnice se zlomky
+M9-2022-A-06	OV	teleso	Objem trojbokého hranolu a pravidelného čtyřbokého hranolu (společná stěna, přepona = hrana)
+M9-2022-A-07	OV		Spotřeba balení vitaminů – přímá/nepřímá úměrnost, společná spotřeba
+M9-2022-A-08	OV		Výraz s proměnnou x (cena dortíku, koláčů) a slovní úloha na rovnici
+M9-2022-A-09	K	konstrukce	Rovnoramenný trojúhelník: dán vrchol C, střed ramene S, přímka q (2 řešení)
+M9-2022-A-10	K	konstrukce	Čtverec: dán střed O a přímka p se stranou BC
+M9-2022-A-11	AN		Zlomky z časových údajů (minuty, hodiny, dny)
+M9-2022-A-12	MC	rovinny-utvar	Úhly u čtyř různoběžek (α a 3α)
+M9-2022-A-13	MC	rovinny-utvar	Obvod kruhové výseče (pětina kruhu, r = 10 cm)
+M9-2022-A-14	MC	graf	Kruhový diagram, dopočet četností, aritmetický průměr
+M9-2022-A-15	PR	tabulka	Procenta (o x % více/méně) s tabulkou sběru papíru
+M9-2022-A-16	OV		Mince přidávané v pravidelných kolech (periodicita, násobky)
+M9-2022-B-01	OV		Číselný výraz se zápornými čísly a mocninou
+M9-2022-B-02	OV	ciselna-osa	Číselná osa: poměr dělení úsečky, určení čísla v bodě
+M9-2022-B-03	OP		Dva výrazy se zlomky (součin a součet; složený zlomek)
+M9-2022-B-04	OV+OP		Úprava a vytknutí; umocnění (5b−0,4a)²; roznásobení
+M9-2022-B-05	OP		Lineární rovnice se závorkami a desetinnými čísly; se zlomky
+M9-2022-B-06	OV		Kuličky tří barev: čtvrtina, šestina, „o 20 více“ – celek a rozdíl
+M9-2022-B-07	OV	graf	Sloupcový graf s chybějícími údaji, aritmetický průměr
+M9-2022-B-08	OV	rovinny-utvar	Vnořené čtverce – strana z obsahu (odmocnina), obvod
+M9-2022-B-09	K	konstrukce	Rovnoramenný trojúhelník: vrchol C, základna délky 6 cm na přímce q
+M9-2022-B-10	K	konstrukce	Rovnoběžník: vrcholy A, C, strany rovnoběžné s p, úhlopříčka kolmá k p; nejprve střed S
+M9-2022-B-11	AN	teleso	Hranol slepený ze tří krychlí, síť, povrch
+M9-2022-B-12	MC	teleso	Plášť válce je čtverec – výška válce
+M9-2022-B-13	MC	rovinny-utvar	Úhly u rovnoběžek a příček
+M9-2022-B-14	MC		Výběr výrazu popisujícího situaci (k polic, o 8 knih více)
+M9-2022-B-15	PR		Procenta: snížení ceny, část ze zbytku, zdražení (méně kusů za stejnou částku)
+M9-2022-B-16	OV	rada-obrazcu	Hvězdičky v mřížových bodech obdélníku
+M9-2022-C-01	OV		Číselný výraz s mocninami 10 (zlomek)
+M9-2022-C-02	OV		Dělení kabelu (m → cm); tři pětiny z 1 h 50 min
+M9-2022-C-03	OP		Dva výrazy se zlomky
+M9-2022-C-04	OV+OP		Vytknutí; zjednodušení součinu; umocnění a roznásobení
+M9-2022-C-05	OP		Lineární rovnice se závorkami a zlomky
+M9-2022-C-06	OV		Výrazy s proměnnou x („o třetinu více“, „o 12 více“) a rovnice
+M9-2022-C-07	OV		Křídy v krabičkách dvou velikostí – úsudek
+M9-2022-C-08	OV	rovinny-utvar	Obvod obdélníku z obsahu; obsah pravoúhlého trojúhelníku (Pythagorova věta)
+M9-2022-C-09	K	konstrukce	Trojúhelník PQR: přímka o je osou některé strany (2 řešení)
+M9-2022-C-10	K	konstrukce	Obdélník: vrchol A, bod X na straně AB, vrcholy na rovnoběžkách c, p (2 řešení)
+M9-2022-C-11	AN	graf	Sloupcový graf se třemi řadami (zakoupené, vzrostlé, prodané)
+M9-2022-C-12	MC	rovinny-utvar	Úhly u rovnoběžek a kolmic (2α, 3α)
+M9-2022-C-13	MC	teleso	Objem trojbokého hranolu vzniklého řezem kvádru
+M9-2022-C-14	MC	teleso	Poměr obsahu pláště a podstavy válce
+M9-2022-C-15	PR		Procenta: zbytek po odvozu, zlomek + procento, „o 50 % více než … a méně než …“
+M9-2022-C-16	OV	rada-obrazcu	Obrazec z přímek a puntíků – zákonitost (druhé mocniny)
+M9-2022-D-01	OV		Dělitelé čísla 95
+M9-2022-D-02	OV		Výraz se zápornými čísly a mocninami; výraz s desetinnými čísly
+M9-2022-D-03	OP		Dva výrazy se zlomky
+M9-2022-D-04	OV+OP		Zjednodušení s odmocninou; doplnění čísel do vzorce (y+□)²; roznásobení
+M9-2022-D-05	OP		Lineární rovnice s desetinnými čísly; se zlomky
+M9-2022-D-06	OV		Hmotnost krabic s činkami – úsudek (soustava bez rovnic)
+M9-2022-D-07	OV	schema	Dvě schodiště s různým počtem schodů – poměr
+M9-2022-D-08	OV	rovinny-utvar	Výška trojúhelníku a lichoběžníku z obsahů
+M9-2022-D-09	K	konstrukce	Rovnoběžník: vrchol A, střed S, úhel ASB = 120°
+M9-2022-D-10	K	konstrukce	Rovnoramenný trojúhelník: ramena 5 cm, vrchol na přímce, osa souměrnosti bodem Q (2 řešení)
+M9-2022-D-11	AN	ctvereckova-sit	Útvary ve čtvercové síti – počet os souměrnosti po přemístění čtverce
+M9-2022-D-12	MC	rovinny-utvar	Úhly ve složeném útvaru s rovnostrannými trojúhelníky
+M9-2022-D-13	MC	teleso	Obsah stěn tělesa slepeného z trojbokých hranolů (8–15–17)
+M9-2022-D-14	MC	teleso	Objem téhož tělesa
+M9-2022-D-15	PR		Převod zlomek ↔ procenta, změna základu
+M9-2022-D-16	OV		Číselná řada tvořená trojicemi
+M9-2023-A-01	OV		Film trvá 1 hodinu, zbývá polovina uplynulé doby
+M9-2023-A-02	OV		Objemy sud–kbelík–konvička; kvádr z krychlí 8 dm³ → krychličky 1 cm³
+M9-2023-A-03	OV+OP		Tři výrazy se zlomky (poslední složený, s postupem)
+M9-2023-A-04	OV+OP		Vytknutí; umocnění (2/3·a−3)²; roznásobení
+M9-2023-A-05	OP		Rovnice bez řešení; rovnice se zlomky
+M9-2023-A-06	OV	rovinny-utvar	Obsah trojúhelníku a pravoúhlého lichoběžníku
+M9-2023-A-07	OV	graf	Sloupcový graf bez popisu osy, chybějící údaj; procenta a poměr
+M9-2023-A-08	OV	rovinny-utvar	Čtvercový a obdélníkový pozemek se stejným obvodem – výraz, rovnice, rozdíl obsahů
+M9-2023-A-09	K	konstrukce	Obdélník: vrcholy A, C a bod M na úhlopříčce BD
+M9-2023-A-10	K	konstrukce	Rovnoramenný trojúhelník s vrcholy na kružnici (2 řešení)
+M9-2023-A-11	AN		Měřítko mapy
+M9-2023-A-12	MC	teleso	Lomená čára v kvádru – stěnové úhlopříčky
+M9-2023-A-13	MC		Povrch válce (plášť = trojnásobek podstavy)
+M9-2023-A-14	MC	rovinny-utvar	Úhly u rovnoběžek (2α, 4α)
+M9-2023-A-15	PR		Procenta: dvojí růst, „o čtvrtinu více“, pokles a růst – zpětný výpočet základu
+M9-2023-A-16	OV	rada-obrazcu	Dělení trojúhelníků (mocniny tří)
+M9-2023-B-01	OV		Odmocnina z rozdílu druhých mocnin
+M9-2023-B-02	OV		„O 150 % dražší“ – kolikrát více, rozdíl cen
+M9-2023-B-03	OV+OP		Tři výrazy se zlomky
+M9-2023-B-04	OV+OP		Úprava a vytknutí; vzorec a²−b² (kterým výrazem násobit); umocnění a roznásobení
+M9-2023-B-05	OP		Lineární rovnice s desetinnými čísly; se zlomky
+M9-2023-B-06	OV		Zásoby pro expedici – nepřímá úměrnost
+M9-2023-B-07	OV		Doba cesty: výrazy s x („dvakrát déle“, „o čtvrtinu déle“) a rovnice
+M9-2023-B-08	OV	teleso	Průměr kruhu z obsahu; objem válce z obsahu řezu, zaokrouhlení
+M9-2023-B-09	K	konstrukce	Rovnoramenný lichoběžník: základna AB, střed ramene S
+M9-2023-B-10	K	konstrukce	Pravoúhlý trojúhelník vepsaný kružnici (Thaletova kružnice, 2 řešení)
+M9-2023-B-11	AN	rovinny-utvar	Kosočtverec složený ze čtyř trojúhelníků – strana, výška
+M9-2023-B-12	MC	rovinny-utvar	Úhly v rovnoramenném trojúhelníku s rovnoběžkou
+M9-2023-B-13	MC	teleso	Objem trojbokého hranolu
+M9-2023-B-14	MC		Pomlázky: pětina a „o 180 více“
+M9-2023-B-15	PR		Procenta: růst, zlomek ze zlomku, podíl z celku
+M9-2023-B-16	OV	rada-obrazcu	Obrazce ve čtvercové síti, tmavá a světlá pole (všechna řešení)
+M9-2023-C-01	OV		Kolikrát je součet čísel 0,2 a 0,5 větší než jejich součin
+M9-2023-C-02	OV		Pořadí operací; odmocnina z rozdílu mocnin desetinných čísel
+M9-2023-C-03	OV+OP		Tři výrazy se zlomky
+M9-2023-C-04	OV+OP		Rozklad 4a²−9; zjednodušení; umocnění a roznásobení
+M9-2023-C-05	OP		Lineární rovnice s desetinnými čísly; se zlomky
+M9-2023-C-06	OV		Trasa: výraz s x (třetina, „o 60 km méně“, dvě pětiny) a rovnice
+M9-2023-C-07	OV	teleso	Kvádr vepsaný do válce – poloměr (Pythagorova věta), objem válce
+M9-2023-C-08	OV	tabulka	Cena směsi oříšků z tabulky cen
+M9-2023-C-09	K	konstrukce	Pravoúhlý lichoběžník: strana AB, vrchol C na p, |AC| = |AB| (2 řešení)
+M9-2023-C-10	K	konstrukce	Rovnoramenný trojúhelník: základna AC, výška na p; osa souměrnosti
+M9-2023-C-11	AN	graf	Diagram počtů s chybějícími údaji a poměr
+M9-2023-C-12	MC		Lokomotiva a vagony – zlomky délky
+M9-2023-C-13	MC	rovinny-utvar	Úhly v pětiúhelníku složeném z trojúhelníků
+M9-2023-C-14	MC	teleso	Objem pravidelného čtyřbokého hranolu z povrchu
+M9-2023-C-15	PR		Procenta: „o 25 % více“, část a zbytek, procento + zlomek z celku
+M9-2023-C-16	OV	rada-obrazcu	Obrazce z malých a velkých čtverečků
+M9-2023-D-01	OV		Hmotnosti v poměru 3 : 5 s rozdílem 600 g
+M9-2023-D-02	OV	ciselna-osa	Číselná osa se stejnými dílky – určení čísel
+M9-2023-D-03	OV+OP		Tři výrazy se zlomky
+M9-2023-D-04	OV+OP		Umocnění (0,3x+0,5)²; rozklad 49−(−4a)²; roznásobení
+M9-2023-D-05	OP		Lineární rovnice se zlomkem a desetinným číslem; se zlomky
+M9-2023-D-06	OV		Výrazy s p („o třetinu více“, „o 60 % více“) a rovnice
+M9-2023-D-07	OV		Parkoviště pro auta a autobusy – rovnice
+M9-2023-D-08	OV	ctvereckova-sit	Osová souměrnost ve čtvercové síti – odebrání čtverce (obě řešení)
+M9-2023-D-09	K	konstrukce	Čtverec: strana na přímce a, body P, Q, R (2 řešení)
+M9-2023-D-10	K	konstrukce	Pravoúhlý trojúhelník: úhel 40°, vrcholy na přímkách (2 řešení)
+M9-2023-D-11	AN	graf	Skládaný sloupcový graf s chybějícími údaji
+M9-2023-D-12	MC	rovinny-utvar	Obvod obdélníku složeného ze dvou čtverců
+M9-2023-D-13	MC	rovinny-utvar	Úhly v trojúhelníku a rovnoběžka
+M9-2023-D-14	MC	teleso	Rozdíl povrchů kvádru a pětibokého hranolu
+M9-2023-D-15	PR		Procenta: zpětný výpočet základu („o 40 % více než loni“)
+M9-2023-D-16	OV	rada-obrazcu	Trojúhelníkové obrazce – puntíky a úsečky
+M9-2024-A-01	OV		Švadleny – společná práce (nepřímá úměrnost)
+M9-2024-A-02	OV	teleso	Objem dutého válce, zaokrouhlení, π ≐ 3,14
+M9-2024-A-03	OP		Dva výrazy se zlomky (dělení; složený zlomek s desetinným číslem)
+M9-2024-A-04	OV+OP		Umocnění (a−a/4)²; rozklad 9a²−16; zjednodušení a vytknutí
+M9-2024-A-05	OP		Rovnice s (x+1)², která vede na lineární; rovnice se zlomkem
+M9-2024-A-06	OV	rovinny-utvar	Pravoúhlý lichoběžník – obsah a rameno (Pythagorova věta)
+M9-2024-A-07	OV		Třída dělená na skupiny – úsudek z údajů v textu
+M9-2024-A-08	OV	rovinny-utvar	Obsah a obvod obrazce ohraničeného čtvrtkružnicemi
+M9-2024-A-09	K	konstrukce	Rovnostranný trojúhelník: vrchol C a střed S strany AB
+M9-2024-A-10	K	konstrukce	Obdélník: vrchol A, přímky, |BD| = |AE|
+M9-2024-A-11	MC	rovinny-utvar	Úhly v trojúhelníku tvořeném třemi přímkami
+M9-2024-A-12	MC	rovinny-utvar	Obvod obrazce ze 7 shodných rovnoramenných trojúhelníků
+M9-2024-A-13	MC	rovinny-utvar	Obvod čtverce děleného na obdélníky
+M9-2024-A-14	MC		Neznámé číslo – rovnice
+M9-2024-A-15	AN		Měřítko plánu (délka, obsah)
+M9-2024-A-16	PR		Procenta ve finančním kontextu: úrok, daň z úroku, zlevnění a zdražení
+M9-2024-B-01	OV		Délka kroku × počet kroků, rozdíl v km
+M9-2024-B-02	OV	rovinny-utvar	O kolik procent je cesta po odvěsnách delší než po přeponě
+M9-2024-B-03	OP		Dva výrazy se zlomky (součin závorek; složený zlomek)
+M9-2024-B-04	OV+OP		Umocnění (−3−2x)²; rozklad 6 400−(x²−3 600); roznásobení
+M9-2024-B-05	OP		Rovnice s desetinnými čísly a zlomkem; rovnice se zlomky
+M9-2024-B-06	OV	rovinny-utvar	Lichoběžník – obsah a obvod (Pythagorova věta)
+M9-2024-B-07	OV		Výraz s x („o polovinu více“) a rovnice
+M9-2024-B-08	OV	rada-obrazcu	Obrazce z kruhů – zákonitost (druhé mocniny)
+M9-2024-B-09	K	konstrukce	Kosočtverec: vrcholy A, B, vrchol C na přímce OA
+M9-2024-B-10	K	konstrukce	Rovnoramenný trojúhelník s vrcholem na kružnici (2 řešení)
+M9-2024-B-11	MC		Zdražení o 40 % a zlevnění o 40 %
+M9-2024-B-12	MC		Koláčky – cena, tržba, neprodaná desetina
+M9-2024-B-13	MC	rovinny-utvar	Úhly u čtyř přímek a trojúhelníku
+M9-2024-B-14	MC	ctvereckova-sit	Obsah půlkruhu ve čtvercové síti
+M9-2024-B-15	AN	graf	Sloupcový graf (chlapci, dívky) a procenta
+M9-2024-B-16	PR		Procenta: část z celku, sleva, podíl
+M9-2024-C-01	OV		Dvě města – součet a rozdíl počtu obyvatel
+M9-2024-C-02	OV	teleso	Přelití vody mezi válcovými nádobami – výška hladiny
+M9-2024-C-03	OP		Dva výrazy se zlomky (složený zlomek s desetinným číslem; závorka a dělení)
+M9-2024-C-04	OV+OP		Umocnění; úprava a rozklad podle vzorců; roznásobení
+M9-2024-C-05	OP		Rovnice se zlomky; rovnice s druhými mocninami dvojčlenů vedoucí na lineární
+M9-2024-C-06	OV	rovinny-utvar	Pravoúhlý lichoběžník – výška z obsahu trojúhelníku, obsah
+M9-2024-C-07	OV	rovinny-utvar	Obvod kruhu z obsahu; poloměr čtvrtkruhu z obsahu
+M9-2024-C-08	OV	rovinny-utvar	Úhly v trojúhelníku, poměr úhlů 2 : 3
+M9-2024-C-09	K	konstrukce	Pravoúhlý lichoběžník s vrcholy na kružnici (Thaletova kružnice)
+M9-2024-C-10	K	konstrukce	Rovnoramenný lichoběžník – osová souměrnost
+M9-2024-C-11	MC	teleso	Změna povrchu po rozříznutí krychle
+M9-2024-C-12	MC		Spoření na dárek – procenta a rovnice
+M9-2024-C-13	MC		Obsazenost sálu 70 % → 75 %
+M9-2024-C-14	MC		Komiksy – „o osminu více“
+M9-2024-C-15	AN	graf	Dva kruhové diagramy, procenta a počty
+M9-2024-C-16	PR		Zedníci – nepřímá úměrnost
+M9-2024-D-01	OV		Délka kroku, o kolik kroků více
+M9-2024-D-02	OV		Dvojí zlevnění – o kolik procent je konečná cena nižší
+M9-2024-D-03	OP		Dva výrazy se zlomky a desetinnými čísly
+M9-2024-D-04	OV+OP		Úprava a vytknutí; umocnění; roznásobení
+M9-2024-D-05	OP		Rovnice se zlomky; rovnice se závorkami a desetinným číslem
+M9-2024-D-06	OV		Vagony 1. a 2. třídy – rovnice
+M9-2024-D-07	OV	tabulka	Ceny obědů z tabulky – úsudek
+M9-2024-D-08	OV	graf	Dva kruhové diagramy – procenta z času, zaokrouhlení
+M9-2024-D-09	K	konstrukce	Obdélník: vrchol A, střed S, vrchol D na p (Thaletova kružnice, 2 řešení)
+M9-2024-D-10	K	konstrukce	Pravoúhlý trojúhelník: vrchol C, střed strany S, strana rovnoběžná s p (2 řešení)
+M9-2024-D-11	MC		Trička – procenta a zlomky ze zásob
+M9-2024-D-12	MC		Kolik procent zbývá dočíst
+M9-2024-D-13	MC		Společná práce – škrábání brambor
+M9-2024-D-14	MC	rovinny-utvar	Součet úhlů u tří přímek (stupně a minuty)
+M9-2024-D-15	AN		Nákup jablek dvou cen – celočíselná řešení
+M9-2024-D-16	PR		Procenta a poměr výkonů
+M9-2025-A-01	OV		Slovně zadaný výraz: součet čísel vs. odmocnina ze součinu
+M9-2025-A-02	OV+OP		Výraz se zlomky; složený zlomek s odmocninami
+M9-2025-A-03	OV+OP		Doplnění čísel do vzorce (a+□)²; zjednodušení; úprava a rozklad vzorcem
+M9-2025-A-04	OP		Rovnice se zlomky; rovnice bez řešení
+M9-2025-A-05	OV	rovinny-utvar	Plánek pozemku – rozměr z obsahu, procenta z rozlohy
+M9-2025-A-06	OV		Válcový sud – objem v litrech z výšky hladiny v mm a naopak
+M9-2025-A-07	OV	rovinny-utvar	Úhly u rovnoběžek, kolmice a tří přímek
+M9-2025-A-08	OV	rovinny-utvar	Rostliny po obvodu čtyřúhelníku – rozestupy, zlomky, dělitelnost
+M9-2025-A-09	K	konstrukce	Osa úhlu dvou přímek; obdélník s vrcholy na přímkách
+M9-2025-A-10	K	konstrukce	Trojúhelník: výška v_c na přímce p, těžnice t_c na přímce q
+M9-2025-A-11	AN	teleso	Tělesa slepená ze dvou kvádrů – hrany a povrch
+M9-2025-A-12	MC	teleso	Objem bazénu se šikmým dnem
+M9-2025-A-13	MC		Přihlášky na tábor – „o pětinu“ a „o 30 %“ více
+M9-2025-A-14	MC	tabulka	Aritmetický průměr známek z tabulky četností
+M9-2025-A-15	PR		Procenta: část z celku, složení družstev, řetězení „o % více/méně“
+M9-2025-A-16	OV	rada-obrazcu	Obrazce z obdélníčků kolem čtverce
+M9-2025-B-01	OV		Vstupenky – dvě pětiny ceny
+M9-2025-B-02	OV		Odmocnina ze součinu smíšených čísel
+M9-2025-B-03	OV+OP		Výraz se zlomky; výraz s odmocninami a zlomky
+M9-2025-B-04	OV+OP		Zjednodušení s (x−3)²; úprava a vytknutí; roznásobení
+M9-2025-B-05	OP		Rovnice se zlomky; soustava dvou rovnic
+M9-2025-B-06	OV		Rozklad čísla 231 na prvočísla, dělitelé
+M9-2025-B-07	OV		Prodej salátů – třetina, „o třetinu méně“, výraz s x
+M9-2025-B-08	OV	rovinny-utvar	Pravoúhlý lichoběžník – obsah, obvod, obvod rovnoběžníku
+M9-2025-B-09	K	konstrukce	Rovnoramenný trojúhelník: vrcholy A, B, bod M na těžnici (2 řešení)
+M9-2025-B-10	K	konstrukce	Rovnoběžník: vrcholy A, D, úhlopříčky
+M9-2025-B-11	AN	graf	Kruhový diagram zadaný středovými úhly
+M9-2025-B-12	MC	rovinny-utvar	Úhly u shodných rovnoramenných trojúhelníků a rovnoběžek
+M9-2025-B-13	MC	teleso	Krychle 4×4×4 z krychliček – prostorová představivost
+M9-2025-B-14	MC	teleso	Objem dvou válců jako násobek π
+M9-2025-B-15	PR		Procenta: část z celku, „o třetinu méně → o kolik % více“, rovnice
+M9-2025-B-16	OV		Odříkávaná čísla – číselná řada se součty
+M9-2025-C-01	OV		Kolikrát více je 5 kg než 0,25 g
+M9-2025-C-02	OV		Prvočísla – druhá mocnina o 3 menší než jiné prvočíslo
+M9-2025-C-03	OV+OP		Výraz s odmocninami; složený zlomek s mocninami
+M9-2025-C-04	OV+OP		Úprava a umocnění; zjednodušení; roznásobení
+M9-2025-C-05	OP		Dvě lineární rovnice se zlomky
+M9-2025-C-06	OV		Ceny nábytku: výrazy s n („o polovinu levnější“, „o třetinu dražší“) a rovnice
+M9-2025-C-07	OV		Cyklista – rychlost, dráha, čas, procenta
+M9-2025-C-08	OV	rovinny-utvar	Obsah kruhu na dlaždici; počty kruhů na podlaze
+M9-2025-C-09	K	konstrukce	Rovnoramenný trojúhelník: vrchol B, výška BM, vrchol A na q
+M9-2025-C-10	K	konstrukce	Obdélník: vrchol A, střed strany S, vrchol D na p (2 řešení)
+M9-2025-C-11	AN	graf	Sloupcový graf návštěvnosti – násobky, průměr, procenta
+M9-2025-C-12	MC	rovinny-utvar	Uzavřený okruh s kolmými úseky – Pythagorova věta
+M9-2025-C-13	MC	teleso	Krychle polepená čtverci – hrana z obsahu
+M9-2025-C-14	MC	rovinny-utvar	Úhly v obdélníku s osami úhlů
+M9-2025-C-15	PR		Procenta a zlomky – hrnky
+M9-2025-C-16	OV	rada-obrazcu	Šestiúhelníkové obrazce z trojúhelníků
+M9-2025-D-01	OV		Stuha – čtvrtina a dvě pětiny zbytku
+M9-2025-D-02	OV		Dvě čísla v poměru 4 : 5
+M9-2025-D-03	OV+OP		Výraz se zlomky; složený zlomek s mocninou a odmocninou
+M9-2025-D-04	OV+OP		Zjednodušení s (y+1)²; úprava a rozklad vzorcem; roznásobení
+M9-2025-D-05	OP		Rovnice s desetinnými čísly; soustava dvou rovnic
+M9-2025-D-06	OV		Roboti – poměr výkonů, společná práce
+M9-2025-D-07	OV	tabulka	Aritmetický průměr z tabulky s chybějícími údaji (všechna řešení)
+M9-2025-D-08	OV	rovinny-utvar	Lichoběžník vystřižený ze čtverce – obsah, obvod
+M9-2025-D-09	K	konstrukce	Osa souměrnosti; rovnostranný trojúhelník a jeho obraz
+M9-2025-D-10	K	konstrukce	Rovnoběžník: vrcholy L, M, střed na p, |LM| = |LN| (2 řešení)
+M9-2025-D-11	AN	rovinny-utvar	Úhly v kružnici s průměry
+M9-2025-D-12	MC		Rozdíl objemů krychlí z povrchu a součtu hran
+M9-2025-D-13	MC		Vagony tří vlaků – rovnice
+M9-2025-D-14	MC	graf	Sloupcový graf bez popisu osy, chybějící údaj
+M9-2025-D-15	PR		Zlomky, procenta a poměr – věk
+M9-2025-D-16	OV	rovinny-utvar	Hřiště – délky úseků po obvodu obdélníku (úsudek)
+M9-2026-A-01	OV		Součet a podíl zlomků, aritmetický průměr dvou zlomků
+M9-2026-A-02	OV+OP		Součin závorek s desetinnými čísly; složený zlomek
+M9-2026-A-03	OV+OP		Hodnota výrazu pro a = 7; úprava a rozklad vzorcem; roznásobení
+M9-2026-A-04	OP		Rovnice s desetinnými čísly; soustava dvou rovnic
+M9-2026-A-05	OV		„O třetinu větší objem“ – zpětný výpočet
+M9-2026-A-06	OV	schema	Cyklostezka: výrazy s x (dvě třetiny, čtvrtina z ujeté části) a rovnice
+M9-2026-A-07	OV		Dva běžci – rychlost, dráha, čas
+M9-2026-A-08	OV	rovinny-utvar	Úhly v trojúhelníku vepsaném do půlkružnice, osa úhlu, výška
+M9-2026-A-09	K	konstrukce	Trojúhelník: AB kolmá k b, BC o 2 cm delší než AB, C na c (2 řešení)
+M9-2026-A-10	K	konstrukce	Rovnoběžník s osou souměrnosti (kosočtverec), poměr úhlopříček 2 : 1
+M9-2026-A-11	AN	graf	Kruhový diagram – zlomek, poměr, výpočet základu
+M9-2026-A-12	MC		Parkoviště – dvacetina vs. 4 %
+M9-2026-A-13	MC	rovinny-utvar	Obsah rovnoramenného trojúhelníku z obvodu (Pythagorova věta)
+M9-2026-A-14	MC	teleso	Rozdíl výšek hranolů z rozdílu povrchů
+M9-2026-A-15	PR	teleso	O kolik procent větší/menší objem těles ze základních kvádrů
+M9-2026-A-16	OV		Roboti přidávají a odebírají míčky – periodický děj
+M9-2026-B-01	OV		Rozdíl ploch 0,1 m² a 20 cm² v cm²
+M9-2026-B-02	OV+OP		Tři výrazy se zlomky (poslední složený, s postupem)
+M9-2026-B-03	OV+OP		Zjednodušení; úprava a vytknutí; roznásobení
+M9-2026-B-04	OP		Dvě lineární rovnice se zlomky
+M9-2026-B-05	OV		Recept – přímá úměrnost; o kolik procent více
+M9-2026-B-06	OV		Čaj a punč – cena o 75 % vyšší, výraz, soustava slovně
+M9-2026-B-07	OV	rovinny-utvar	Kruh dělený na části – poměr obsahů, obvod části (zaokrouhlení)
+M9-2026-B-08	OV		Trojúhelníková nerovnost – nejmenší a největší možný obvod
+M9-2026-B-09	K	konstrukce	Pravidelný šestiúhelník: vrchol A, osa strany AB
+M9-2026-B-10	K	konstrukce	Dva pravoúhlé trojúhelníky se společným vrcholem C (Thaletovy kružnice)
+M9-2026-B-11	AN	graf	Skládaný sloupcový graf s chybějícími údaji (parkoviště)
+M9-2026-B-12	MC	schema	Trojúhelníkový diagram – stejný součin čísel na stranách
+M9-2026-B-13	MC	teleso	Povrch krychle s vyříznutými krychličkami
+M9-2026-B-14	MC		Hrnky a kanystr – sedm osmin objemu
+M9-2026-B-15	PR		Procenta: zpětný výpočet základu, zbytek, „o 60 % lehčí“
+M9-2026-B-16	OV	rada-obrazcu	Vnořené čtverce – počty dílů, zlomek obsahu
+M9-2026-C-01	OV		Časové údaje – příjezd do cíle
+M9-2026-C-02	OV+OP		Tři výrazy se zlomky a desetinným číslem
+M9-2026-C-03	OV+OP		Rozklad vzorcem; umocnění 4·(n−1/2)²; roznásobení
+M9-2026-C-04	OP		Rovnice se zlomky; soustava dvou rovnic
+M9-2026-C-05	OV		Fitcentrum – výraz 120x + 600 a rovnice
+M9-2026-C-06	OV	rovinny-utvar	Obvody šestiúhelníků složených z trojúhelníků
+M9-2026-C-07	OV	teleso	Hrana krychle z povrchu; objem hranolu
+M9-2026-C-08	OV	rovinny-utvar	Úhly v pravidelném pětiúhelníku s osami souměrnosti
+M9-2026-C-09	K	konstrukce	Rovnoramenný trojúhelník: vrchol A, střed strany S, střed P na p (2 řešení)
+M9-2026-C-10	K	konstrukce	Obdélník: bod U na straně, strana na k, V střed kružnice opsané
+M9-2026-C-11	AN	graf	Sloupcový graf služeb – úsudek z podmínek
+M9-2026-C-12	MC		Rychlost nahrávání – nepřímá úměrnost
+M9-2026-C-13	MC		Výměna zboží – poměr
+M9-2026-C-14	MC		Štafety – soustava slovně, výsledek zlomkem
+M9-2026-C-15	PR		Procenta: podíl, poměr → procenta, rozdíl cen
+M9-2026-C-16	OV	rada-obrazcu	Obrazce ze čtverců – strana, obsah, obvod
+M9-2026-D-01	OV		Každý hod o desetinu delší než předchozí
+M9-2026-D-02	OV+OP		Výraz s desetinnými čísly; dva výrazy se zlomky
+M9-2026-D-03	OV+OP		Vytknutí (−x); roznásobení ½·(2a+4)²; roznásobení
+M9-2026-D-04	OP		Rovnice s desetinnými čísly; rovnice se zlomky
+M9-2026-D-05	OV		Úseky kanalizace: výrazy s r a rovnice
+M9-2026-D-06	OV	rovinny-utvar	Obdélník složený ze dvou obdélníků – obvody, obsah
+M9-2026-D-07	OV	teleso	Krychle s lichoběžníky na stěnách – zlomek plochy, poměr ploch
+M9-2026-D-08	OV		Dva běžci – rychlost, dráha, čas
+M9-2026-D-09	K	konstrukce	Pravoúhlý rovnoramenný trojúhelník BCD; lichoběžník s vrcholem na p (2 řešení)
+M9-2026-D-10	K	konstrukce	Obdélník vepsaný kružnici: vrchol D, střed S, úhlopříčka bodem U
+M9-2026-D-11	AN	graf	Graf výšky s chybějícími údaji, aritmetický průměr
+M9-2026-D-12	MC		Ceny dílů románu – řetězení procent
+M9-2026-D-13	MC		Dělení do trojic a pětic – zbytek
+M9-2026-D-14	MC	teleso	Objem hranolu s kosočtvercovou podstavou ze sítě
+M9-2026-D-15	PR	tabulka	Procenta s tabulkou účastníků kurzů
+M9-2026-D-16	OV		Hra s žetony – strategická/kombinatorická úloha (všechna řešení)

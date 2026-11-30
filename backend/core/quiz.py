@@ -16,6 +16,8 @@ import subprocess
 from pathlib import Path
 from typing import Callable
 
+from backend.core import figures
+
 ROOT = Path(__file__).resolve().parents[2]
 MAP_PATH = ROOT / 'analysis' / 'data' / 'm9_mapa.md'
 MODEL = 'claude-opus-5-5'
@@ -47,6 +49,7 @@ PROBLEM_SCHEMA = {
                                         'description': 'Podrobné řešení: co je potřeba pochopit, kroky s vysvětlením, ověření, častá chyba.'},
                     'topics': {'type': 'array', 'items': {'type': 'string'},
                                'description': 'Identifikátory témat mapy, která úloha procvičuje, hlavní první.'},
+                    'figure': figures.FIGURE_SCHEMA,
                 },
                 'required': ['statement', 'answer_type', 'answer', 'hint', 'short_explanation', 'worked_solution', 'topics'],
             },
@@ -61,6 +64,25 @@ SYSTEM = (
     'zveřejněných úloh. Matematiku piš obyčejným textem s Unicode znaky (x², √, ·, :, −, ≤, π, zlomky '
     'jako 3/4), ne LaTeXem. Pracuješ v hranicích této mapy toho, co zkouška testuje:\n\n'
 )
+
+
+# When and how the real tests use figures (counted on the 20 tests 2022-2026: analysis/05_obrazky_M9.md).
+FIGURE_GUIDE = '''
+Obrázky. Skoro polovina úloh skutečného testu má obrázek. Obrázek přidej (pole figure), kde by ho měla
+skutečná úloha:
+- Geometrie (úhly, útvary, obvody a obsahy, Pythagorova věta, kruh, tělesa, souměrnost) má obrázek skoro vždy,
+  hlavně když z něj žák čte, co kde je (který úhel u kterého vrcholu, z čeho je útvar složený). Bez obrázku
+  jen jeden obyčejný útvar nebo těleso úplně popsané slovy (válec s r a v, krychle s hranou).
+- Úhly: zadání končí „Velikosti úhlů neměřte, ale vypočtěte.“ a obrázek bývá jen ilustrační (illustrative: true).
+- Data: sloupcový nebo kruhový graf, nebo tabulka; často s chybějícím údajem, který se má dopočítat (null, „?“).
+- Zákonitosti: první dva až tři obrazce řady vedle sebe (panely s popisky „1. obrazec“ …), pravidlo je i v textu.
+- Číselná osa u čísel a poměrů; plánek nebo schéma u slovních úloh jen výjimečně.
+- Bez obrázku: počítání, výrazy, rovnice, procenta a slovní úlohy (kromě dat).
+Obrázek popiš daty, program ho nakreslí. Souřadnice a rozměry volej tak, aby přesně odpovídaly číslům
+v zadání a popiskům (úsečka s popiskem 8 cm má délku 8, úhel s popiskem 40° má 40°), pokud obrázek není
+označen jako ilustrační. Do obrázku dej jen to, co má žák vidět: ne výsledek, ne pomocné konstrukce řešení.
+Konstrukční úlohy (narýsuj) nepiš, kvíz je neumí opravit.
+'''
 
 
 def load_map(path: Path = MAP_PATH) -> str:
@@ -91,7 +113,7 @@ def prompt_for(topic: dict, count: int, note: str = '') -> str:
     ]
     if note:
         lines.append(note)
-    return '\n'.join(lines)
+    return '\n'.join(lines) + '\n' + FIGURE_GUIDE
 
 
 def generate_quiz(topic_id: str, count: int = 5, ask: Ask | None = None, note: str = '') -> list[dict]:
@@ -105,7 +127,42 @@ def generate_quiz(topic_id: str, count: int = 5, ask: Ask | None = None, note: s
     problems = result['problems']
     for p in problems:
         p['topics'] = [t for t in p.get('topics', []) if t in by_id] or [topic_id]
+    repair_figures(problems, ask)
     return problems
+
+
+FIX_SCHEMA = {
+    'type': 'object',
+    'properties': {'fixes': {'type': 'array', 'items': {'type': 'object', 'properties': {
+        'number': {'type': 'integer'}, 'figure': figures.FIGURE_SCHEMA}, 'required': ['number', 'figure']}}},
+    'required': ['fixes'],
+}
+
+
+def repair_figures(problems: list[dict], ask: Ask, rounds: int = 1) -> None:
+    """Check every figure against its own labels; send the ones that disagree back to the AI once
+    with what is wrong. What is still wrong afterwards is kept on the problem as `figure_issues`."""
+    for _ in range(rounds):
+        issues = figures.all_issues(problems)
+        if not issues:
+            break
+        report = []
+        for n, found in issues.items():
+            p = problems[n - 1]
+            report.append(f'Úloha {n}: {p["statement"]}\nObrázek: {json.dumps(p["figure"], ensure_ascii=False)}\n'
+                          'Chyby: ' + '; '.join(found))
+        prompt = ('Program, který kreslí obrázky k úlohám, našel v těchto obrázcích rozpor mezi souřadnicemi '
+                  'a popisky. Oprav obrázky tak, aby odpovídaly zadání (zadání neměň). Vrať opravený obrázek '
+                  'každé uvedené úlohy s jejím číslem.\n\n' + '\n\n'.join(report))
+        try:
+            fixed = ask(SYSTEM, prompt, FIX_SCHEMA)
+        except RuntimeError:
+            break
+        for f in fixed.get('fixes', []):
+            if f.get('number') in issues and f.get('figure'):
+                problems[f['number'] - 1]['figure'] = f['figure']
+    for n, found in figures.all_issues(problems).items():
+        problems[n - 1]['figure_issues'] = found
 
 
 def claude_cli(system: str, prompt: str, schema: dict, model: str = MODEL, timeout: int = 600) -> dict:

@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { button, focusRing, hint, iconButton, linkQuiet } from '../../../shared/controls'
+import { Figure } from '../../../shared/Figure'
 import { ChevronIcon } from '../../../shared/icons'
 import { checkAnswer } from '../api'
 import type { Answered, Problem } from '../types'
 
 const LETTERS = 'ABCDE'
+
+/** How the quiz shows a problem's figure: the app's look, labels a touch larger than the body text, so
+ *  they read with the large problem statement above them. */
+const QUIZ_FIGURE = { textScale: 1.05 }
 
 type Props = {
   problem: Problem
@@ -71,6 +76,10 @@ export function ProblemCard({ problem, number, total, answered, student, onAnswe
           </button>
         </div>
       </div>
+
+      {problem.figure?.panels?.length ? (
+        <Figure figure={problem.figure} {...QUIZ_FIGURE} className="mt-4 rounded-xl border border-line px-4 py-5" />
+      ) : null}
 
       <div className="mt-4">
         {hintShown ? (
