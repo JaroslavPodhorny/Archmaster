@@ -1,5 +1,5 @@
 -- Quiz generator: problems, their solutions, students and their attempts.
--- Applied with: uv run --project backend python backend/try_quiz.py migrate
+-- Applied with: uv run --project backend python backend/try_bank.py migrate
 -- Safe to run again (everything is "if not exists").
 --
 -- Only the backend talks to these tables, through a direct Postgres connection.

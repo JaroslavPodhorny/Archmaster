@@ -1,37 +1,36 @@
-"""Throwaway script: generate quizzes for the M9 map, store them in Supabase, practise in the terminal.
+"""Throwaway script: fill the problem bank, make quizzes from it, practise in the terminal.
 
-    uv run --project backend python backend/try_quiz.py topics
-    uv run --project backend python backend/try_quiz.py migrate                  # create the tables, load the topics
-    uv run --project backend python backend/try_quiz.py generate procenta --count 5 [--save]
-    uv run --project backend python backend/try_quiz.py practice procenta --student Jarda
-    uv run --project backend python backend/try_quiz.py progress --student Jarda
+    uv run --project backend python backend/try_bank.py topics
+    uv run --project backend python backend/try_bank.py migrate                    # create the tables, load the topics
+    uv run --project backend python backend/try_bank.py generate procenta --count 5 # new problems into the bank
+    uv run --project backend python backend/try_bank.py bank [procenta]             # what the bank holds
+    uv run --project backend python backend/try_bank.py practice procenta --student Jarda [--generate]
+    uv run --project backend python backend/try_bank.py progress --student Jarda
+    uv run --project backend python backend/try_bank.py import-files                # the old quiz files, once
 
-`generate` needs the `claude` command line signed in (`claude auth login`) and also writes
-the quiz to backend/data/quizzes/ (not in git). Everything with the database needs
-DATABASE_URL in backend/.env (see backend/.env.example).
+`generate` and `practice --generate` need the `claude` command line signed in (`claude auth login`).
+Everything needs DATABASE_URL in backend/.env (see backend/.env.example).
 """
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from backend.core import quiz, quiz_store  # noqa: E402
+from backend.core import db, generator, problem_bank, quiz  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / 'data' / 'quizzes'
+OLD_QUIZZES = Path(__file__).resolve().parent / 'data' / 'quizzes'
 
 
 def show(p: dict, with_answer: bool = True) -> None:
     print(p['statement'])
-    options = p.get('options')
-    if isinstance(options, str):
-        options = json.loads(options)
-    for letter, option in zip('ABCDE', options or []):
+    for letter, option in zip('ABCDE', p.get('options') or []):
         print(f'  {letter}) {option["text"] if isinstance(option, dict) else option}')
+    if p.get('figure'):
+        print(f'  [obrázek: {p["figure"].get("kind", "?")}]')
     if with_answer:
         print(f'Nápověda: {p.get("hint", "")}')
         print(f'Odpověď: {p["answer"]}')
@@ -41,53 +40,71 @@ def show(p: dict, with_answer: bool = True) -> None:
 
 def cmd_generate(args) -> None:
     started = time.time()
-    problems = quiz.generate_quiz(args.topic, args.count, note=args.note)
-    if args.save:
-        with quiz_store.connect() as conn:
-            ids = quiz_store.save_quiz(conn, args.topic, problems, model=quiz.MODEL)
-        for p, pid in zip(problems, ids):
-            p['id'] = pid
-        print(f'stored {len(ids)} problems in the database')
-    quiz_id = quiz.save_local(OUT, args.topic, problems, time.strftime('%Y%m%d-%H%M%S'))
+    problems = generator.generate_problems(args.topic, args.count, note=args.note)
+    with db.connect() as conn:
+        problem_bank.save_problems(conn, args.topic, problems, origin='bank', model=generator.MODEL)
     for i, p in enumerate(problems, 1):
         print(f'\n=== {i}. [{", ".join(p["topics"])}] {p["answer_type"]}')
         show(p)
-    print(f'\n{len(problems)} problems in {time.time() - started:.0f} s, saved as {OUT / quiz_id}.json')
+        if p.get('figure_issues'):
+            print('Obrázek nesedí:', '; '.join(p['figure_issues']))
+    print(f'\n{len(problems)} problems added to the bank in {time.time() - started:.0f} s')
+
+
+def cmd_bank(args) -> None:
+    with db.connect() as conn:
+        if args.topic:
+            for p in problem_bank.list_problems(conn, args.topic):
+                print(f'\n=== {p["id"]}  {p["created_at"]:%d. %m. %Y}  [{", ".join(p["topics"])}]')
+                show(p, with_answer=args.answers)
+        else:
+            counts = problem_bank.counts(conn)
+            for t in generator.topics():
+                print(f'{t["id"]:<16} {counts.get(t["id"], 0):>4}')
 
 
 def cmd_practice(args) -> None:
-    with quiz_store.connect() as conn:
-        student = quiz_store.student_by_name(conn, args.student)
-        problems = quiz_store.next_problems(conn, student, args.topic, args.count)
-        if not problems:
-            print('No new problems for this topic; generate some with: generate', args.topic, '--save')
+    with db.connect() as conn:
+        student = quiz.student_by_name(conn, args.student)
+        try:
+            quiz_id = (quiz.generate(conn, args.topic, args.count, student_id=student) if args.generate
+                       else quiz.from_bank(conn, args.topic, args.count, student))
+        except LookupError:
+            print('The bank has no problems on this topic; add some with: generate', args.topic)
             return
+        problems = quiz.get_quiz(conn, quiz_id)['problems']
         for i, p in enumerate(problems, 1):
             print(f'\n=== {i}/{len(problems)}')
             show(p, with_answer=False)
             started = time.time()
-            answer = input('Tvoje odpověď (nebo ? pro řešení): ').strip()
-            viewed = answer == '?'
-            sol = quiz_store.solution(conn, p['id'])
+            given = input('Tvoje odpověď (nebo ? pro řešení): ').strip()
+            viewed = given == '?'
             if viewed:
-                print(f'Krátce: {sol["short_explanation"]}\n{sol["worked_solution"]}')
-                answer = input('Tvoje odpověď: ').strip()
-            correct = quiz_store.record_attempt(conn, student, p['id'], answer, viewed, int(time.time() - started))
+                print(f'Krátce: {p["short_explanation"]}\n{p["worked_solution"]}')
+                given = input('Tvoje odpověď: ').strip()
+            correct = quiz.answer(conn, p['id'], given, student, quiz_id, viewed, int(time.time() - started))
             print('Správně.' if correct else f'Špatně, správně je {p["answer"]}.')
             if not viewed:
-                print(f'Krátce: {sol["short_explanation"]}')
+                print(f'Krátce: {p["short_explanation"]}')
                 if not correct:
-                    print(sol['worked_solution'])
+                    print(p['worked_solution'])
 
 
 def cmd_progress(args) -> None:
-    with quiz_store.connect() as conn:
-        student = quiz_store.student_by_name(conn, args.student)
-        rows = quiz_store.progress(conn, student)
+    with db.connect() as conn:
+        rows = quiz.progress(conn, quiz.student_by_name(conn, args.student))
     if not rows:
         print('No attempts yet.')
     for r in rows:
         print(f'{r["name"]:<32} {r["correct"]}/{r["attempts"]} správně, naposledy {r["last_attempt"]:%d. %m. %Y}')
+
+
+def cmd_import(args) -> None:
+    files = sorted(OLD_QUIZZES.glob('*.json')) if OLD_QUIZZES.exists() else []
+    with db.connect() as conn:
+        for path in files:
+            print(path.name, '->', quiz.import_file(conn, path))
+    print(f'{len(files)} quizzes imported; the files in {OLD_QUIZZES} can be deleted.')
 
 
 def main() -> None:
@@ -95,33 +112,34 @@ def main() -> None:
     sub = parser.add_subparsers(dest='cmd', required=True)
     sub.add_parser('topics')
     sub.add_parser('migrate')
-    gen = sub.add_parser('generate')
+    gen = sub.add_parser('generate', help='generate problems into the bank')
     gen.add_argument('topic')
     gen.add_argument('--count', type=int, default=5)
-    gen.add_argument('--note', default='')
-    gen.add_argument('--save', action='store_true', help='store the quiz in the database')
-    pr = sub.add_parser('practice')
+    gen.add_argument('--note', default='', help='an extra instruction for the AI')
+    bank = sub.add_parser('bank', help='problems per topic, or the problems of one topic')
+    bank.add_argument('topic', nargs='?')
+    bank.add_argument('--answers', action='store_true')
+    pr = sub.add_parser('practice', help='a quiz from the bank (or generated) in the terminal')
     pr.add_argument('topic')
     pr.add_argument('--student', required=True)
     pr.add_argument('--count', type=int, default=5)
+    pr.add_argument('--generate', action='store_true', help='let the AI write the quiz on the spot')
     prog = sub.add_parser('progress')
     prog.add_argument('--student', required=True)
+    sub.add_parser('import-files', help='store the old quiz files as generated quizzes')
     args = parser.parse_args()
 
     if args.cmd == 'topics':
-        for t in quiz.topics():
+        for t in generator.topics():
             print(f'{t["area"]}  {t["id"]:<16} {t["name"]}')
     elif args.cmd == 'migrate':
-        with quiz_store.connect() as conn:
-            print('applied', ', '.join(quiz_store.migrate(conn)))
-            quiz_store.sync_topics(conn, quiz.topics())
+        with db.connect() as conn:
+            print('applied', ', '.join(db.migrate(conn)))
+            problem_bank.sync_topics(conn, generator.topics())
             print('topics loaded')
-    elif args.cmd == 'generate':
-        cmd_generate(args)
-    elif args.cmd == 'practice':
-        cmd_practice(args)
-    elif args.cmd == 'progress':
-        cmd_progress(args)
+    else:
+        {'generate': cmd_generate, 'bank': cmd_bank, 'practice': cmd_practice,
+         'progress': cmd_progress, 'import-files': cmd_import}[args.cmd](args)
 
 
 if __name__ == '__main__':

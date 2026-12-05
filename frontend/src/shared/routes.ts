@@ -26,3 +26,13 @@ export function quizUrl(quiz?: string, problem?: number): string {
   if (quiz && problem && problem > 1) query.set('q', String(problem))
   return query.size ? `${QUIZ_PATH}?${query}` : QUIZ_PATH
 }
+
+export const BANK_PATH = '/banka'
+
+/** The problem bank, showing a topic's problems with one of them open. */
+export function bankUrl(topic?: string, problem?: string): string {
+  const query = new URLSearchParams()
+  if (topic) query.set('topic', topic)
+  if (problem) query.set('problem', problem)
+  return query.size ? `${BANK_PATH}?${query}` : BANK_PATH
+}

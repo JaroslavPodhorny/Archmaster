@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { button, focusRing, hint, iconButton, linkQuiet } from '../../../shared/controls'
 import { Figure } from '../../../shared/Figure'
+import { RichText } from '../../../shared/RichText'
 import { ChevronIcon } from '../../../shared/icons'
 import { checkAnswer } from '../api'
 import type { Answered, Problem } from '../types'
@@ -8,11 +9,13 @@ import type { Answered, Problem } from '../types'
 const LETTERS = 'ABCDE'
 
 /** How the quiz shows a problem's figure: the app's look, labels a touch larger than the body text, so
- *  they read with the large problem statement above them. */
+ *  they read with the large problem statement above them. The figure draws its own frame, with its
+ *  starting text inside, as the tests do. */
 const QUIZ_FIGURE = { textScale: 1.05 }
 
 type Props = {
   problem: Problem
+  quizId: string
   number: number
   total: number
   answered?: Answered
@@ -24,7 +27,7 @@ type Props = {
 
 /** One problem of a quiz: the statement, a hint on request, the options or an answer field, and once
  *  answered whether it was right, why, and the worked solution on request. */
-export function ProblemCard({ problem, number, total, answered, student, onAnswered, onPrevious, onNext }: Props) {
+export function ProblemCard({ problem, quizId, number, total, answered, student, onAnswered, onPrevious, onNext }: Props) {
   const [hintShown, setHintShown] = useState(answered?.hintUsed ?? false)
   const [solutionShown, setSolutionShown] = useState(false)
   const [typed, setTyped] = useState('')
@@ -52,7 +55,7 @@ export function ProblemCard({ problem, number, total, answered, student, onAnswe
     setFailed(null)
     try {
       const seconds = Math.round((Date.now() - started.current) / 1000)
-      const result = await checkAnswer(problem, value, { student, hintUsed: hintShown, seconds })
+      const result = await checkAnswer(problem.id, quizId, value, { student, hintUsed: hintShown, seconds })
       onAnswered({ answer: value, correct: result.correct, hintUsed: hintShown })
     } catch (e) {
       setFailed((e as Error).message)
@@ -61,10 +64,19 @@ export function ProblemCard({ problem, number, total, answered, student, onAnswe
     }
   }
 
+  // As in the tests, a figure with a starting text comes first and the question follows it.
+  const statement = (
+    <p className="pt-1.5 text-title leading-snug whitespace-pre-line">
+      <RichText text={problem.statement} />
+    </p>
+  )
+  const figure = problem.figure?.panels?.length ? <Figure figure={problem.figure} {...QUIZ_FIGURE} /> : null
+  const boxFirst = !!figure && !!problem.figure?.text?.length
+
   return (
     <article>
       <div className="flex items-start gap-4">
-        <p className="min-w-0 flex-1 pt-1.5 text-title leading-snug whitespace-pre-line">{problem.statement}</p>
+        <div className="min-w-0 flex-1">{boxFirst ? figure : statement}</div>
         <div className="flex flex-none items-center gap-1">
           <button type="button" className={iconButton} aria-label="Předchozí úloha (←)" title="Předchozí úloha (←)"
             disabled={number === 1} onClick={onPrevious}>
@@ -77,13 +89,11 @@ export function ProblemCard({ problem, number, total, answered, student, onAnswe
         </div>
       </div>
 
-      {problem.figure?.panels?.length ? (
-        <Figure figure={problem.figure} {...QUIZ_FIGURE} className="mt-4 rounded-xl border border-line px-4 py-5" />
-      ) : null}
+      {boxFirst ? <div className="mt-4">{statement}</div> : figure && <div className="mt-4">{figure}</div>}
 
       <div className="mt-4">
         {hintShown ? (
-          <p className="rounded-xl bg-tint px-4 py-3 text-muted">{problem.hint}</p>
+          <p className="rounded-xl bg-tint px-4 py-3 text-muted"><RichText text={problem.hint} /></p>
         ) : (
           !answered && (
             <button type="button" className={linkQuiet} onClick={() => setHintShown(true)}>
@@ -121,8 +131,8 @@ export function ProblemCard({ problem, number, total, answered, student, onAnswe
                     {letter}
                   </span>
                   <span className="min-w-0 pt-1.5">
-                    <span className={answered && !show ? 'text-faint' : ''}>{option.text}</span>
-                    {show && <span className="mt-1 block text-muted">{option.why}</span>}
+                    <span className={answered && !show ? 'text-faint' : ''}><RichText text={option.text} /></span>
+                    {show && <span className="mt-1 block text-muted"><RichText text={option.why} /></span>}
                   </span>
                 </button>
               </li>
@@ -162,9 +172,9 @@ export function ProblemCard({ problem, number, total, answered, student, onAnswe
 
       {answered && (
         <div className="mt-6 border-t border-line pt-5">
-          <p>{problem.short_explanation}</p>
+          <p><RichText text={problem.short_explanation} /></p>
           {solutionShown ? (
-            <p className="mt-4 whitespace-pre-line">{problem.worked_solution}</p>
+            <p className="mt-4 whitespace-pre-line"><RichText text={problem.worked_solution} /></p>
           ) : (
             <button type="button" className={`${linkQuiet} mt-2`} onClick={() => setSolutionShown(true)}>
               Zobrazit celé řešení

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { createQuiz, fetchQuiz, fetchSaved, fetchStatus, fetchTopics } from './api'
-import type { Answered, Quiz, SavedQuiz, Topic } from './types'
+import type { Answered, Quiz, QuizKind, SavedQuiz, Topic } from './types'
 
 const NAME_KEY = 'archmaster.quiz.student'
 
@@ -22,22 +22,24 @@ export function useQuiz() {
 
   const [topics, setTopics] = useState<Topic[]>([])
   const [saved, setSaved] = useState<SavedQuiz[]>([])
-  const [database, setDatabase] = useState(false)
+  // Unknown until the status has loaded; quizzes need the database.
+  const [database, setDatabase] = useState<boolean | null>(null)
   const [quiz, setQuiz] = useState<Quiz | null>(null)
   const [answers, setAnswers] = useState<Record<number, Answered>>({})
   const [error, setError] = useState<string | null>(null)
-  const [generating, setGenerating] = useState(false)
+  // The kind of quiz being made, while one is.
+  const [making, setMaking] = useState<QuizKind | null>(null)
   const [topic, setTopic] = useState('procenta')
   const [count, setCount] = useState(5)
   const [student, setStudentState] = useState(readName)
 
   useEffect(() => {
     const controller = new AbortController()
-    Promise.all([fetchTopics(controller.signal), fetchSaved(controller.signal), fetchStatus(controller.signal)])
-      .then(([t, s, status]) => {
+    Promise.all([fetchTopics(controller.signal), fetchStatus(controller.signal)])
+      .then(async ([t, status]) => {
         setTopics(t)
-        setSaved(s)
         setDatabase(status.database)
+        if (status.database) setSaved(await fetchSaved(controller.signal))
       })
       .catch((e: Error) => e.name !== 'AbortError' && setError(e.message))
     return () => controller.abort()
@@ -65,11 +67,11 @@ export function useQuiz() {
     [setParams],
   )
 
-  async function generate() {
-    setGenerating(true)
+  async function make(kind: QuizKind) {
+    setMaking(kind)
     setError(null)
     try {
-      const q = await createQuiz(topic, count)
+      const q = await createQuiz(topic, count, kind, student)
       setQuiz(q)
       setAnswers({})
       setSaved(await fetchSaved())
@@ -77,7 +79,7 @@ export function useQuiz() {
     } catch (e) {
       setError((e as Error).message)
     } finally {
-      setGenerating(false)
+      setMaking(null)
     }
   }
 
@@ -104,7 +106,7 @@ export function useQuiz() {
     quiz: shown,
     answers,
     error,
-    generating,
+    making,
     topic,
     setTopic,
     count,
@@ -114,7 +116,7 @@ export function useQuiz() {
     index,
     total,
     go,
-    generate,
+    make,
     record: (i: number, a: Answered) => setAnswers((prev) => ({ ...prev, [i]: a })),
     restart: () => {
       setAnswers({})

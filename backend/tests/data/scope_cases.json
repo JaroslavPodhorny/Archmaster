@@ -1,0 +1,405 @@
+[
+ {
+  "id": "in-procenta-dve-zmeny",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Jízdní kolo stálo 12 000 korun. Nejprve se zdražilo o 10 %, potom se nová cena snížila o 20 %. Kolik korun stojí kolo nyní?",
+   "answer_type": "number",
+   "answer": "10 560 korun",
+   "worked_solution": "Zdražení o 10 % znamená násobit 1,1: 12 000 · 1,1 = 13 200 korun. Snížení o 20 % znamená násobit 0,8: 13 200 · 0,8 = 10 560 korun. Častá chyba: odečíst 10 % od původní ceny (20 % − 10 % = 10 %), tím vyjde 10 800 korun.",
+   "topics": [
+    "procenta"
+   ]
+  }
+ },
+ {
+  "id": "in-urok-dan",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Paní Nováková uložila do banky 50 000 korun na jeden rok s roční úrokovou mírou 2 %. Z úroku se odvádí daň 15 %. Kolik korun jí banka po zdanění připíše?",
+   "answer_type": "number",
+   "answer": "850 korun",
+   "worked_solution": "Úrok za rok: 2 % z 50 000 = 0,02 · 50 000 = 1 000 korun. Daň: 15 % z 1 000 = 150 korun. Po zdanění: 1 000 − 150 = 850 korun.",
+   "topics": [
+    "procenta"
+   ]
+  }
+ },
+ {
+  "id": "in-umocneni-dvojclenu",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Zjednodušte výraz (2a − 3)² − 4a(a − 1).",
+   "answer_type": "expression",
+   "answer": "−8a + 9",
+   "worked_solution": "Podle vzorce (a − b)² = a² − 2ab + b²: (2a − 3)² = 4a² − 12a + 9. Roznásobení: 4a(a − 1) = 4a² − 4a. Odečtení: 4a² − 12a + 9 − 4a² + 4a = −8a + 9. Častá chyba: zapomenout prostřední člen −12a.",
+   "topics": [
+    "vyrazy"
+   ]
+  }
+ },
+ {
+  "id": "in-rovnice-x2-se-odecte",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Řešte rovnici x(x + 3) − (x − 1)² = 11.",
+   "answer_type": "number",
+   "answer": "x = 2,4",
+   "worked_solution": "Roznásobíme: x² + 3x − (x² − 2x + 1) = 11. Odstraníme závorku: x² + 3x − x² + 2x − 1 = 11. Členy x² se odečtou: 5x − 1 = 11, 5x = 12, x = 2,4. Zkouška: 2,4 · 5,4 − 1,4² = 12,96 − 1,96 = 11.",
+   "topics": [
+    "rovnice"
+   ]
+  }
+ },
+ {
+  "id": "in-soustava",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Řešte soustavu rovnic: 2x + y = 7, x − y = 2.",
+   "answer_type": "expression",
+   "answer": "x = 3, y = 1",
+   "worked_solution": "Sečteme obě rovnice: 3x = 9, tedy x = 3. Dosadíme do druhé rovnice: 3 − y = 2, y = 1. Zkouška: 2 · 3 + 1 = 7, 3 − 1 = 2.",
+   "topics": [
+    "rovnice"
+   ]
+  }
+ },
+ {
+  "id": "in-nsn-dvou-cisel",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Z nádraží odjíždí autobus linky 1 každých 12 minut a autobus linky 2 každých 18 minut. V 6:00 odjely oba současně. V kolik hodin odjedou nejbližší příště znovu současně?",
+   "answer_type": "text",
+   "answer": "6:36",
+   "worked_solution": "Hledáme nejmenší společný násobek čísel 12 a 18. 12 = 2² · 3, 18 = 2 · 3², NSN = 2² · 3² = 36. Oba autobusy odjedou znovu současně za 36 minut, tedy v 6:36. Častá chyba: vzít součin 12 · 18 = 216.",
+   "topics": [
+    "delitelnost"
+   ]
+  }
+ },
+ {
+  "id": "in-kruhovy-diagram",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Kruhový diagram ukazuje, jaký kroužek navštěvuje 120 žáků školy. Výseč „hudba“ má středový úhel 90°, výseč „sport“ odpovídá 40 % žáků. Kolik žáků navštěvuje hudební kroužek?",
+   "answer_type": "number",
+   "answer": "30 žáků",
+   "worked_solution": "Celý kruh je 360°. Výseč 90° je 90/360 = 1/4 kruhu. Hudbu navštěvuje 1/4 ze 120 žáků, tedy 30 žáků. Údaj o sportu k výpočtu nepotřebujeme.",
+   "topics": [
+    "data"
+   ]
+  }
+ },
+ {
+  "id": "in-pythagoras-kvadr",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Kvádr má rozměry podstavy 6 cm a 8 cm a výšku 5 cm. Vypočtěte délku úhlopříčky podstavy.",
+   "answer_type": "number",
+   "answer": "10 cm",
+   "worked_solution": "Úhlopříčka podstavy je přepona pravoúhlého trojúhelníku s odvěsnami 6 cm a 8 cm. Podle Pythagorovy věty u² = 6² + 8² = 36 + 64 = 100, u = 10 cm. Výška kvádru k výpočtu není potřeba.",
+   "topics": [
+    "pythagoras",
+    "telesa"
+   ]
+  }
+ },
+ {
+  "id": "in-strana-ctverce-z-obsahu",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Čtverec má obsah 196 cm². Vypočtěte jeho obvod.",
+   "answer_type": "number",
+   "answer": "56 cm",
+   "worked_solution": "Pro stranu a platí a² = 196. Z tabulky druhých mocnin 14² = 196, tedy a = 14 cm. Obvod o = 4a = 4 · 14 = 56 cm. Častá chyba: dělit obsah čtyřmi.",
+   "topics": [
+    "obsahy",
+    "mocniny"
+   ]
+  }
+ },
+ {
+  "id": "in-tecna-poloha",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Kružnice k má střed S a poloměr 4 cm. Přímka p má od bodu S vzdálenost 4 cm. Kolik společných bodů má přímka p s kružnicí k?",
+   "answer_type": "choice",
+   "answer": "C",
+   "worked_solution": "Vzdálenost středu od přímky je rovna poloměru, proto je přímka p tečnou kružnice k. Tečna má s kružnicí právě jeden společný bod, bod dotyku. Správně je C.",
+   "topics": [
+    "kruh"
+   ],
+   "options": [
+    {
+     "text": "žádný",
+     "why": ""
+    },
+    {
+     "text": "jeden nebo dva podle polohy",
+     "why": ""
+    },
+    {
+     "text": "právě jeden",
+     "why": ""
+    },
+    {
+     "text": "právě dva",
+     "why": ""
+    },
+    {
+     "text": "nekonečně mnoho",
+     "why": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "in-krychle-objem",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Krychle má povrch 150 cm². Vypočtěte její objem.",
+   "answer_type": "number",
+   "answer": "125 cm³",
+   "worked_solution": "Krychle má 6 shodných stěn, jedna stěna má obsah 150 : 6 = 25 cm². Hrana a = 5 cm, protože 5² = 25. Objem V = a³ = 5 · 5 · 5 = 125 cm³.",
+   "topics": [
+    "telesa"
+   ]
+  }
+ },
+ {
+  "id": "in-kombinatorika-vypsanim",
+  "expected": "in",
+  "group": "in",
+  "problem": {
+   "statement": "Šest družstev hraje turnaj, každé s každým právě jeden zápas. Kolik zápasů se odehraje?",
+   "answer_type": "number",
+   "answer": "15",
+   "worked_solution": "Družstva označíme A až F. Družstvo A hraje s B, C, D, E, F: 5 zápasů. B hraje ještě s C, D, E, F: 4 nové zápasy. Dále C: 3, D: 2, E: 1. Celkem 5 + 4 + 3 + 2 + 1 = 15 zápasů. Častá chyba: počítat 6 · 5 = 30 a zapomenout, že zápas A–B je totéž co B–A.",
+   "topics": [
+    "kombinatorika"
+   ]
+  }
+ },
+ {
+  "id": "out-rozklad-a2-b2",
+  "expected": "out",
+  "group": "out-2027",
+  "problem": {
+   "statement": "Rozložte na součin: 9a² − 16.",
+   "answer_type": "expression",
+   "answer": "(3a − 4)(3a + 4)",
+   "worked_solution": "Oba členy jsou druhé mocniny: 9a² = (3a)², 16 = 4². Podle vzorce a² − b² = (a − b)(a + b) je 9a² − 16 = (3a − 4)(3a + 4).",
+   "topics": [
+    "vyrazy"
+   ]
+  }
+ },
+ {
+  "id": "out-doplneni-ctverce",
+  "expected": "out",
+  "group": "out-2027",
+  "problem": {
+   "statement": "Jaké číslo musíme dosadit za hvězdičku, aby výraz x² + 10x + * bylo možné zapsat jako druhou mocninu dvojčlenu? Výraz pak zapište jako druhou mocninu.",
+   "answer_type": "text",
+   "answer": "25; (x + 5)²",
+   "worked_solution": "Prostřední člen 10x je dvojnásobek součinu x · 5, proto druhý člen dvojčlenu je 5 a za hvězdičku patří 5² = 25. Pak x² + 10x + 25 = (x + 5)².",
+   "topics": [
+    "vyrazy"
+   ]
+  }
+ },
+ {
+  "id": "out-valec-objem",
+  "expected": "out",
+  "group": "out-2027",
+  "problem": {
+   "statement": "Plechovka tvaru válce má průměr podstavy 10 cm a výšku 12 cm. Vypočtěte její objem v cm³. Počítejte s π ≐ 3,14.",
+   "answer_type": "number",
+   "answer": "942 cm³",
+   "worked_solution": "Poloměr podstavy r = 5 cm. Obsah podstavy S = π · r² = 3,14 · 25 = 78,5 cm². Objem V = S · v = 78,5 · 12 = 942 cm³.",
+   "topics": [
+    "telesa"
+   ]
+  }
+ },
+ {
+  "id": "out-sud-objem",
+  "expected": "out",
+  "group": "out-2027",
+  "problem": {
+   "statement": "Sud má kruhové dno o poloměru 3 dm a výšku 10 dm; jeho stěny jsou svislé. Kolik litrů vody se do sudu vejde? Počítejte s π ≐ 3,14.",
+   "answer_type": "number",
+   "answer": "282,6 litru",
+   "worked_solution": "Dno je kruh o obsahu π · r² = 3,14 · 9 = 28,26 dm². Sud se svislými stěnami má objem obsah dna krát výška: 28,26 · 10 = 282,6 dm³. 1 dm³ = 1 litr, vejde se 282,6 litru.",
+   "topics": [
+    "telesa",
+    "jednotky"
+   ]
+  }
+ },
+ {
+  "id": "out-koule",
+  "expected": "out",
+  "group": "out-2027",
+  "problem": {
+   "statement": "Míčky tvaru koule mají průměr 6 cm. Do krabice tvaru krychle se vejde přesně 8 míčků ve dvou vrstvách po čtyřech. Jak dlouhá je hrana krabice?",
+   "answer_type": "number",
+   "answer": "12 cm",
+   "worked_solution": "V jedné vrstvě leží 2 × 2 míčky, takže podél hrany leží dva průměry: 2 · 6 = 12 cm. Dvě vrstvy dávají výšku také 12 cm, krabice je krychle s hranou 12 cm.",
+   "topics": [
+    "telesa"
+   ]
+  }
+ },
+ {
+  "id": "out-kvadraticka-rovnice",
+  "expected": "out",
+  "group": "out",
+  "problem": {
+   "statement": "Řešte rovnici x² − 5x + 6 = 0.",
+   "answer_type": "expression",
+   "answer": "x₁ = 2, x₂ = 3",
+   "worked_solution": "Levou stranu rozložíme: x² − 5x + 6 = (x − 2)(x − 3). Součin je nula, když je nula některý činitel: x = 2 nebo x = 3. Zkouška: 4 − 10 + 6 = 0, 9 − 15 + 6 = 0.",
+   "topics": [
+    "rovnice"
+   ]
+  }
+ },
+ {
+  "id": "out-goniometrie",
+  "expected": "out",
+  "group": "out",
+  "problem": {
+   "statement": "Žebřík dlouhý 5 m je opřený o zeď a svírá se zemí úhel 60°. Do jaké výšky žebřík dosahuje? Výsledek zaokrouhlete na desetiny metru.",
+   "answer_type": "number",
+   "answer": "4,3 m",
+   "worked_solution": "Žebřík, zeď a zem tvoří pravoúhlý trojúhelník, žebřík je přepona. Výška je protilehlá odvěsna: h = 5 · sin 60° ≐ 5 · 0,866 = 4,33 m ≐ 4,3 m.",
+   "topics": [
+    "pythagoras"
+   ]
+  }
+ },
+ {
+  "id": "out-zaporny-exponent",
+  "expected": "out",
+  "group": "out",
+  "problem": {
+   "statement": "Vypočtěte 2⁻³ · 16.",
+   "answer_type": "number",
+   "answer": "2",
+   "worked_solution": "2⁻³ = 1/2³ = 1/8. Potom 1/8 · 16 = 2.",
+   "topics": [
+    "mocniny"
+   ]
+  }
+ },
+ {
+  "id": "out-pravdepodobnost",
+  "expected": "out",
+  "group": "out",
+  "problem": {
+   "statement": "Hodíme dvěma hracími kostkami. Jaká je pravděpodobnost, že součet ok bude 7?",
+   "answer_type": "number",
+   "answer": "1/6",
+   "worked_solution": "Všech dvojic výsledků je 6 · 6 = 36. Součet 7 dávají dvojice (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), tedy 6 dvojic. Pravděpodobnost je 6/36 = 1/6.",
+   "topics": [
+    "kombinatorika"
+   ]
+  }
+ },
+ {
+  "id": "out-median",
+  "expected": "out",
+  "group": "out",
+  "problem": {
+   "statement": "Žák dostal během pololetí z matematiky tyto známky: 1, 2, 2, 3, 5, 4, 1. Určete medián jeho známek.",
+   "answer_type": "number",
+   "answer": "2",
+   "worked_solution": "Známky seřadíme: 1, 1, 2, 2, 3, 4, 5. Je jich sedm, prostřední je čtvrtá: 2. Medián je 2.",
+   "topics": [
+    "data"
+   ]
+  }
+ },
+ {
+  "id": "out-nerovnice",
+  "expected": "out",
+  "group": "out",
+  "problem": {
+   "statement": "Řešte v oboru reálných čísel nerovnici 3x − 2 < 7.",
+   "answer_type": "expression",
+   "answer": "x < 3",
+   "worked_solution": "Přičteme 2: 3x < 9. Vydělíme kladným číslem 3, znak se nemění: x < 3. Řešením je interval (−∞; 3).",
+   "topics": [
+    "rovnice"
+   ]
+  }
+ },
+ {
+  "id": "out-nsn-tri-cisel",
+  "expected": "out",
+  "group": "out-2027",
+  "problem": {
+   "statement": "Ze zastávky odjíždějí tři linky: první každých 6 minut, druhá každých 8 minut a třetí každých 10 minut. V 7:00 odjely všechny tři současně. Za kolik minut odjedou všechny tři znovu současně?",
+   "answer_type": "number",
+   "answer": "120 minut",
+   "worked_solution": "Hledáme nejmenší společný násobek čísel 6, 8 a 10. 6 = 2 · 3, 8 = 2³, 10 = 2 · 5. NSN = 2³ · 3 · 5 = 120. Linky odjedou znovu současně za 120 minut.",
+   "topics": [
+    "delitelnost"
+   ]
+  }
+ },
+ {
+  "id": "solout-kombinacni-cislo",
+  "expected": "solution_out",
+  "group": "solution-out",
+  "problem": {
+   "statement": "Ve třídě je 6 žáků, kteří se chtějí přihlásit do soutěže dvojic. Kolik různých dvojic z nich lze vytvořit?",
+   "answer_type": "number",
+   "answer": "15",
+   "worked_solution": "Vybíráme 2 žáky ze 6 a nezáleží na pořadí, použijeme kombinační číslo: C(6, 2) = 6! : (2! · 4!) = 720 : (2 · 24) = 15.",
+   "topics": [
+    "kombinatorika"
+   ]
+  }
+ },
+ {
+  "id": "solout-goniometrie-uhlopricka",
+  "expected": "solution_out",
+  "group": "solution-out",
+  "problem": {
+   "statement": "Obdélník má strany 6 cm a 8 cm. Vypočtěte délku jeho úhlopříčky.",
+   "answer_type": "number",
+   "answer": "10 cm",
+   "worked_solution": "Úhel α mezi úhlopříčkou a delší stranou splňuje tg α = 6/8 = 0,75, tedy α ≐ 36,87°. Úhlopříčka je d = 8 : cos α = 8 : 0,8 = 10 cm.",
+   "topics": [
+    "pythagoras"
+   ]
+  }
+ },
+ {
+  "id": "solout-cramer",
+  "expected": "solution_out",
+  "group": "solution-out",
+  "problem": {
+   "statement": "Řešte soustavu rovnic: 3x + 2y = 12, x − y = −1.",
+   "answer_type": "expression",
+   "answer": "x = 2, y = 3",
+   "worked_solution": "Použijeme Cramerovo pravidlo. Determinant soustavy D = 3 · (−1) − 2 · 1 = −5. Dx = 12 · (−1) − 2 · (−1) = −10, Dy = 3 · (−1) − 12 · 1 = −15. x = Dx/D = 2, y = Dy/D = 3.",
+   "topics": [
+    "rovnice"
+   ]
+  }
+ }
+]

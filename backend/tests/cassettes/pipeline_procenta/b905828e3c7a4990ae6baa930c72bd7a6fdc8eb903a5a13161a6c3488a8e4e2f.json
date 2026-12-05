@@ -1,0 +1,214 @@
+{
+ "model": "claude-opus-5-5",
+ "system": "You compare a newly generated maths problem for the Czech 9th-grade entrance exam (CERMAT, M9) with a few candidate problems and judge, for each candidate, whether the new problem is too close to it. You are precise and literal; you judge only what is written.\n",
+ "prompt": "Compare the NEW problem with every candidate below, one by one.\n\nThe candidates are problems already in our problem bank, written by the same generator.\n\nDescribe each pair on four layers:\n- situation: the setting, objects and roles (a shop discount on a lawnmower; robots filling a container). \"none\" when both are bare calculations with no story. A generic setting shared by many problems (a shop, a class of pupils, a trip) is \"similar\", not \"same\"; \"same\" means the specific story.\n- structure: the mathematical principle and solution path, i.e. what is given, what is unknown and how it is found. \"same\" when the same steps in the same order solve both; \"similar\" when the topic and type agree but the path differs (a different unknown, an extra or missing step, the relation reversed).\n- numbers: the givens and the result. \"same\" when the defining givens are equal (a different unit, order or one trivial change still counts as same); \"some\" when one or two numbers coincide; \"different\" otherwise. For bare calculations, an expression that differs only by reordered terms or one sign counts as same numbers.\n- question: what is asked and the answer format.\n- chain: true when the new problem repeats the candidate's distinctive chain of sub-questions (the same sequence of things asked about the same unusual mechanism) or its distinctive figure configuration, even with a new story and new numbers. Distinctive means particular to that candidate: a standard sequence that many problems of the topic share (e.g. scale, then a real distance, then a map distance; area, then perimeter of a common shape) is not a chain.\n\nVerdict for each pair:\n- copy: same structure together with the same situation, or with the same numbers, or chain is true; also a paraphrase, or when the new problem contains or gives away the answer of the candidate.\n- close: same structure in a new situation with new numbers, but unusually near (e.g. a rare situation reused with other numbers in a different structure, or most numbers shared with a different structure). Allowed, worth a note.\n- fine: anything else. Same topic, same format, same standard instruction wording, or the same structure in a genuinely new situation with new numbers is fine: the exam itself does that every year.\n\nReturn one entry per candidate, with the candidate id exactly as written in the square brackets, the closest sub-item if the candidate has several, and one short sentence of reason.\n\nNEW problem:\nZadání: Cena trička se nejprve zvýšila o 20 %. Později ve výprodeji se tato nová cena snížila o 25 %. Po obou změnách stojí tričko 270 Kč.\n\nKteré z následujících tvrzení je **pravdivé**?\n  A) Původní cena trička byla nižší než 280 Kč.\n  B) Po zdražení stálo tričko 340 Kč.\n  C) Výsledná cena je o 5 % nižší než původní cena.\n  D) Výprodejová sleva činila 90 Kč.\n  E) Kdyby se cena po výprodeji opět zvýšila o 10 %, byla by stejná jako původní cena.\nOdpověď: D\nŘešení: Označme původní cenu x. 1. Po zdražení o 20 %: 1,2x. Po slevě o 25 %: 0,75 · 1,2x = 0,9x. 2. 0,9x = 270, tedy x = 300 Kč. 3. Cena po zdražení: 1,2 · 300 = 360 Kč. Sleva: 25 % z 360 Kč = 90 Kč. Kontrola: 360 − 90 = 270 Kč. ✓ Tvrzení postupně: A) 300 Kč není méně než 280 Kč, neplatí. B) Po zdražení 360 Kč, ne 340 Kč, neplatí. C) 0,9x znamená pokles o 10 %, ne o 5 %, neplatí. D) Sleva 90 Kč, **platí**. E) 270 · 1,1 = 297 Kč ≠ 300 Kč, neplatí. Častá chyba: procenta po sobě jen sečíst (+20 % − 25 % = −5 %). Druhá změna se ale počítá z jiného základu (z 360 Kč, ne z 300 Kč), proto se změny musí násobit.\n\nCandidates:\n\n[run-1]\nZadání: Pan Novák si uložil do banky 80 000 Kč na jeden rok. Banka mu na konci roku připsala úrok s roční úrokovou mírou 2,5 %. Z úroku byla odečtena daň 15 %.\n\nKolik korun získal pan Novák na úroku po zdanění?\nOdpověď: 1700\nŘešení: 1. Úrok před zdaněním: 1 % z 80 000 Kč je 800 Kč, 2,5 % je 2,5 · 800 = 2 000 Kč. 2. Daň z úroku: 15 % z 2 000 Kč. 10 % je 200 Kč, 5 % je 100 Kč, celkem 300 Kč. 3. Úrok po zdanění: 2 000 − 300 = 1 700 Kč. Kontrola: po zdanění zůstane 85 % úroku, 0,85 · 2 000 = 1 700 Kč. Častá chyba: počítat daň 15 % z celého vkladu (to by bylo 12 000 Kč, víc než celý úrok), nebo zapomenout daň odečíst a odpovědět 2 000 Kč.\n",
+ "schema_sha": "a1da2f98a69aaec86bc9ee334d58ae3cd70672179407dd4ac1963906b39fc198",
+ "output": {
+  "pairs": [
+   {
+    "candidate": "run-1",
+    "item": "",
+    "situation": "different",
+    "structure": "similar",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "Both apply two percentage steps one after the other, but the bank interest and tax problem works forward to a single number, while the new problem works backward from a price after a markup and a discount and asks which of several statements is true."
+   }
+  ]
+ },
+ "reply": {
+  "duration_api_ms": 6249,
+  "stop_reason": "tool_use",
+  "session_id": "2285590e-2238-4e04-82d5-3e3bc1de3406",
+  "total_cost_usd": 0.0385544,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3844,
+   "cache_read_input_tokens": 3632,
+   "output_tokens": 353,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3844,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 184,
+     "cache_read_input_tokens": 3632,
+     "cache_creation_input_tokens": 212,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 212
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 353,
+    "cacheReadInputTokens": 3632,
+    "cacheCreationInputTokens": 3844,
+    "webSearchRequests": 0,
+    "costUSD": 0.0385544,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3844,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"pairs\":[{\"candidate\":\"run-1\",\"item\":\"\",\"situation\":\"different\",\"structure\":\"similar\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"Both apply two percentage steps one after the other, but the bank interest and tax problem works forward to a single number, while the new problem works backward from a price after a markup and a discount and asks which of several statements is true.\"}]}",
+  "structured_output": {
+   "pairs": [
+    {
+     "candidate": "run-1",
+     "item": "",
+     "situation": "different",
+     "structure": "similar",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "Both apply two percentage steps one after the other, but the bank interest and tax problem works forward to a single number, while the new problem works backward from a price after a markup and a discount and asks which of several statements is true."
+    }
+   ]
+  },
+  "ttft_ms": 4533,
+  "type": "result",
+  "duration_ms": 7310,
+  "uuid": "785c95f0-8e57-40d0-8533-6a1a56cea05c",
+  "ttft_stream_ms": 3159,
+  "time_to_request_ms": 1041,
+  "time_to_request_phases_ms": {
+   "other": 3,
+   "system_prompt": 0,
+   "resume_other": 1,
+   "process_user_input": 1,
+   "input_attachments": 16,
+   "input_hooks": 1,
+   "conversation_append": 1,
+   "tool_pool_refresh": 0,
+   "init_message": 1,
+   "init_frame_send": 1,
+   "engine_pickup": 0,
+   "loop_entry": 1,
+   "message_prep": 1,
+   "model_config_wait": 0,
+   "autocompact": 1,
+   "request_announcements": 3,
+   "query_setup": 0,
+   "model_gates": 1002,
+   "tool_schema_build": 3,
+   "message_normalization": 1,
+   "client_creation": 1,
+   "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 4,
+  "time_to_request_cpu_ms": 136,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 13,
+   "cpu_ms": 24,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 1,
+   "ambient_wait_ms": 12,
+   "render_ms": 1,
+   "producers": 41,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 1,
+   "placement_ms": 1,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 1,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 1,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 7,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 1,
+   "headers_ms": 0,
+   "cache_break_record_ms": 0,
+   "plans_ms": 1,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 1,
+   "record_attempt_ms": 0,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 3160,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T00:46:56.403Z"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "model": "claude-sonnet-5-5",
+ "system": "Jsi pečlivý řešitel úloh z jednotné přijímací zkoušky z matematiky po 9. třídě (CERMAT). Dostaneš úlohu přesně tak, jak ji vidí žák: zadání, případně výchozí text s popisem obrázku a nabídku možností. Úlohu samostatně vyřeš, jako bys ji řešil u zkoušky bez kalkulačky, a zkontroluj výsledek dosazením nebo jinou cestou.\n\nZároveň posuzuješ, zda je úloha v pořádku. Ohlas problém, jen když opravdu nastává:\n- ambiguous: zadání jde rozumně pochopit dvěma způsoby, které vedou k různým odpovědím;\n- unsolvable: chybí údaj, údaje si odporují, nebo žádná nabízená možnost není správná (u možností typu „jiný počet“ je ale správná ta);\n- several_answers: úloze vyhovuje víc různých odpovědí, nebo je správných víc možností;\n- needs_calculator: výpočet bez kalkulačky rozumně nejde (třetí odmocniny necelých čísel, dlouhé dělení s nekonečným rozvojem a podobně).\nDrobná stylistická neobratnost, která na výsledek nemá vliv, problém není.\n\nPopis obrázku nahrazuje kresbu. Souřadnice bodů a rozměry v něm říkají, jak obrázek vypadá; žák je jako čísla nevidí. Hodnoty ber z textu a z popisků v obrázku. Z kresby smíš číst jen to, co by žák poznal okem: co na čem leží, které útvary sousedí, polohu ve čtvercové síti nebo na číselné ose s dílky. U ilustračního obrázku z rozměrů kresby nic neodvozuj.\n\nOdpověď napiš tak, jak ji chce zadání: číslo (s jednotkou, pokud ji zadání čeká), výraz, krátký text, nebo u úlohy s možnostmi jen písmeno A–E. Matematiku piš obyčejným textem s Unicode znaky (x², √, ·, −, zlomky jako 3/4), desetinnou čárkou, ne LaTeXem.\n",
+ "prompt": "Vyřeš tuto úlohu.\n\nZadání:\nCena trička se nejprve zvýšila o 20 %. Později ve výprodeji se tato nová cena snížila o 25 %. Po obou změnách stojí tričko 270 Kč.\n\nKteré z následujících tvrzení je pravdivé?\n\nMožnosti:\nA) Původní cena trička byla nižší než 280 Kč.\nB) Po zdražení stálo tričko 340 Kč.\nC) Výsledná cena je o 5 % nižší než původní cena.\nD) Výprodejová sleva činila 90 Kč.\nE) Kdyby se cena po výprodeji opět zvýšila o 10 %, byla by stejná jako původní cena.\n\nVrať:\n- answer: tvou konečnou odpověď, jen hodnotu bez označení veličiny („180° − 4α“, ne „ω = 180° − 4α“); u úlohy s možnostmi jen písmeno;\n- solution: stručné řešení v několika krocích, se mezivýsledky;\n- issue: none, nebo ambiguous / unsolvable / several_answers / needs_calculator;\n- issue_reason: u ohlášeného problému jednou nebo dvěma větami, v čem je; jinak prázdné.\n",
+ "schema_sha": "29b8cf4efce21eeb022445df2aa82312e8f938ab2538bb37280979c7c3100d85",
+ "output": {
+  "answer": "D",
+  "solution": "1. Původní cena je x. Po zdražení o 20 % stojí tričko 1,2x, po slevě 25 % pak 0,75 · 1,2x = 0,9x.\n2. 0,9x = 270, tedy x = 300 Kč. Cena po zdražení byla 360 Kč.\n3. Sleva ve výprodeji: 360 − 270 = 90 Kč.\n4. Ostatní možnosti: A neplatí (300 Kč není méně než 280 Kč), B neplatí (360 Kč), C neplatí (cena je nižší o 10 %), E neplatí (1,1 · 270 = 297 Kč ≠ 300 Kč).\nPravdivé je tvrzení D.",
+  "issue": "none",
+  "issue_reason": ""
+ },
+ "reply": {
+  "duration_api_ms": 3413,
+  "stop_reason": "tool_use",
+  "session_id": "7395b447-3126-4b21-b644-d94da9f71117",
+  "total_cost_usd": 0.015184,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2690,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 442,
+   "output_tokens_details": {
+    "thinking_tokens": 78
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 2690,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 442,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 2690,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2690
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 442,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 2690,
+    "webSearchRequests": 0,
+    "costUSD": 0.015184,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 78,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 2690,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"answer\":\"D\",\"solution\":\"1. Původní cena je x. Po zdražení o 20 % stojí tričko 1,2x, po slevě 25 % pak 0,75 · 1,2x = 0,9x.\\n2. 0,9x = 270, tedy x = 300 Kč. Cena po zdražení byla 360 Kč.\\n3. Sleva ve výprodeji: 360 − 270 = 90 Kč.\\n4. Ostatní možnosti: A neplatí (300 Kč není méně než 280 Kč), B neplatí (360 Kč), C neplatí (cena je nižší o 10 %), E neplatí (1,1 · 270 = 297 Kč ≠ 300 Kč).\\nPravdivé je tvrzení D.\",\"issue\":\"none\",\"issue_reason\":\"\"}",
+  "structured_output": {
+   "answer": "D",
+   "solution": "1. Původní cena je x. Po zdražení o 20 % stojí tričko 1,2x, po slevě 25 % pak 0,75 · 1,2x = 0,9x.\n2. 0,9x = 270, tedy x = 300 Kč. Cena po zdražení byla 360 Kč.\n3. Sleva ve výprodeji: 360 − 270 = 90 Kč.\n4. Ostatní možnosti: A neplatí (300 Kč není méně než 280 Kč), B neplatí (360 Kč), C neplatí (cena je nižší o 10 %), E neplatí (1,1 · 270 = 297 Kč ≠ 300 Kč).\nPravdivé je tvrzení D.",
+   "issue": "none",
+   "issue_reason": ""
+  },
+  "ttft_ms": 2381,
+  "type": "result",
+  "duration_ms": 4109,
+  "uuid": "8dae2590-6277-446a-9890-5a6130da987f",
+  "ttft_stream_ms": 1533,
+  "time_to_request_ms": 690,
+  "time_to_request_phases_ms": {
+   "other": 2,
+   "system_prompt": 0,
+   "resume_other": 1,
+   "process_user_input": 1,
+   "input_attachments": 12,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 0,
+   "init_message": 1,
+   "init_frame_send": 1,
+   "engine_pickup": 0,
+   "loop_entry": 2,
+   "message_prep": 0,
+   "model_config_wait": 0,
+   "autocompact": 1,
+   "request_announcements": 3,
+   "query_setup": 0,
+   "model_gates": 655,
+   "tool_schema_build": 2,
+   "message_normalization": 2,
+   "client_creation": 2,
+   "request_build": 4
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 1,
+  "time_to_request_cpu_ms": 83,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 9,
+   "cpu_ms": 20,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 1,
+   "ambient_wait_ms": 9,
+   "render_ms": 0,
+   "producers": 41,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 2,
+   "placement_ms": 0,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 1,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 1,
+   "messages": 7,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 1,
+   "headers_ms": 0,
+   "cache_break_record_ms": 1,
+   "plans_ms": 0,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 1,
+   "record_attempt_ms": 0,
+   "other_ms": 1,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1533,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T00:46:56.403Z"
+ }
+}

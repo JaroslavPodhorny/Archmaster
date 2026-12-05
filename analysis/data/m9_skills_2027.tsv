@@ -1,0 +1,158 @@
+skill	name	status	note
+POC.VYR.poradi	Pořadí operací a závorky	in	
+POC.VYR.zaporna	Počítání se zápornými čísly	in	
+POC.VYR.desetinna	Počítání s desetinnými čísly	in	
+POC.VYR.mocnina	Druhá mocnina čísla	in	
+POC.VYR.odmocnina	Druhá odmocnina	in	pravidlo pro odmocninu součinu odstraněno (1a), odmocnina sama zůstává
+POC.VYR.zaokrouhleni	Zaokrouhlení na daný řád	in	
+POC.VYR.osa	Číselná osa se stejnými dílky	in	
+POC.VYR.slovy	Výraz zadaný slovy	in	
+POC.VYR.absolutni	Absolutní hodnota a opačné číslo	unsure_2027	odstraněno v B1 (šestiletá gymnázia); pro M9 neověřeno
+POC.VYR.periodicke	Periodické číslo: zápis, porovnání, převod zlomku	unsure_2027	odstraněno v B1; pro M9 neověřeno
+POC.VYR.odhady	Odhad výsledku s danou přesností	in	
+POC.DEL.delitele	Dělitelé a násobky čísla	in	
+POC.DEL.prvocisla	Prvočísla a rozklad na prvočísla	in	
+POC.DEL.zbytek	Dělení se zbytkem	in	
+POC.DEL.nasobek	Společný násobek a dělitel	partly_2027	NSN a NSD jen dvou čísel (1g)
+POC.DEL.znaky	Znaky dělitelnosti čísly 2, 3, 4, 5, 6, 8 a 10	in	
+POC.ZLOM.kraceni	Krácení, rozšiřování, základní tvar	in	
+POC.ZLOM.scitani	Sčítání a odčítání: společný jmenovatel	in	
+POC.ZLOM.nasobeni	Násobení a dělení zlomků	in	
+POC.ZLOM.slozeny	Složený zlomek	in	
+POC.ZLOM.desetinna	Převod desetinného čísla na zlomek a zpět	in	
+POC.ZLOM.mocnina	Mocnina a odmocnina zlomku	partly_2027	druhá mocnina zlomku zůstává, pravidlo pro odmocninu zlomku odstraněno (1a)
+POC.ZLOM.smisene	Smíšené číslo	in	
+POC.ZLOM.porovnani	Porovnávání zlomků	in	
+POC.JED.delka	Jednotky délky	in	
+POC.JED.obsah	Jednotky obsahu	in	
+POC.JED.objem	Jednotky objemu, litry	in	
+POC.JED.hmotnost	Jednotky hmotnosti	in	
+POC.JED.cas	Jednotky času	in	
+POC.JED.uhel	Stupně a minuty	in	
+ALG.VYR.hodnota	Dosazení čísla do výrazu	in	
+ALG.VYR.scitani	Sloučení členů, minus před závorkou	in	
+ALG.VYR.nasobeni	Násobení jednočlenů a mnohočlenů (roznásobení závorek)	in	
+ALG.VYR.umocneni	Vzorec (a ± b)²	in	umocnění dvojčlenu není mezi odstraněnými
+ALG.VYR.vytykani	Vytýkání	in	
+ALG.VYR.rozdil	Rozklad a² − b² na součin	out_2027	rozklad podle a² − b² odstraněn (1c)
+ALG.VYR.rozklad	Rozklad trojčlenu podle (a ± b)², doplnění	out_2027	rozklad podle (a ± b)² odstraněn (1c)
+ALG.ROV.upravy	Ekvivalentní úpravy rovnice	in	
+ALG.ROV.zlomky	Odstranění zlomků z rovnice	in	
+ALG.ROV.pocet-reseni	Rovnice bez řešení a s nekonečně mnoha řešeními	in	
+ALG.ROV.soustava	Soustava dvou rovnic	in	metoda už není předepsána
+VZT.CAST.cast	Zlomek z čísla	in	
+VZT.CAST.podil	Jakou částí celku je	in	
+VZT.CAST.zbytek	Zbytek celku a část ze zbytku	in	
+VZT.CAST.zlomek-ze-zlomku	Zlomek ze zlomku	in	
+VZT.CAST.celek	Celek z části	in	
+VZT.NEZ.okolik-kolikrat	„o kolik“ je rozdíl, „kolikrát“ je podíl	in	
+VZT.NEZ.o-zlomek	„o třetinu více / méně než“ jako násobení	in	
+VZT.NEZ.obraceni	Obrácení vztahu: neznámá je za „než“	in	
+VZT.PROC.cast	Procentová část	in	
+VZT.PROC.pocet	Počet procent	in	
+VZT.PROC.zaklad	Základ z procentové části	in	
+VZT.PROC.prevody	Procento, zlomek a poměr: převody	in	
+VZT.PROC.nasobitel	„o x % více / méně“ jako násobitel	in	
+VZT.PROC.zaklad-po-zmene	Základ po změně	in	
+VZT.PROC.o-kolik-procent	O kolik procent se liší dvě veličiny	in	
+VZT.PROC.postupne	Dvě změny po sobě	in	
+VZT.PROC.urok	Úrok a daň z úroku	in	
+VZT.PROC.promile	Promile	unsure_2027	odstraněno v B1; pro M9 neověřeno
+VZT.PROC.finance-pojmy	Jistina, úroková míra, úrokovací období, inflace; půjčky a úvěry	in	
+VZT.POM.pomer	Poměr: zápis, krácení	in	
+VZT.POM.deleni	Díly poměru: z celku, části nebo rozdílu	in	
+VZT.POM.meritko	Měřítko mapy a plánu	in	
+VZT.POM.obsah-meritko	Měřítko a obsah: druhá mocnina	in	
+VZT.POM.prima	Přímá úměrnost	in	
+VZT.POM.neprima	Nepřímá úměrnost	in	
+VZT.POM.prace	Společná práce: sčítají se výkony	in	
+VZT.POM.pohyb	Pohyb: s = v · t	in	
+VZT.POM.smesi	Směsi a průměrná cena	in	
+VZT.POM.postupny	Postupný a převrácený poměr, změna čísla v daném poměru	in	
+VZT.POM.graf	Přímá a nepřímá úměrnost tabulkou, rovnicí a grafem	in	
+VZT.SLOV.usudek	Rozbor textu: řetěz jednoduchých výpočtů	in	
+VZT.SLOV.vyraz	Vyjádření veličiny výrazem s proměnnou	in	
+VZT.SLOV.rovnice	Sestavení rovnice ze zadání	in	
+VZT.SLOV.dve-nezname	Dvě neznámé: dvě podmínky, součet a rozdíl	in	
+VZT.SLOV.cela-cisla	Podmínka celého čísla	in	
+DAT.GRAF.cteni	Čtení hodnot z grafu nebo diagramu	in	
+DAT.GRAF.tabulka	Třídění údajů do tabulky	in	
+DAT.GRAF.kruhovy	Kruhový diagram: části jako procenta a úhly	in	v A1 odstraněno, C1 a B1 kruhové diagramy mají
+DAT.GRAF.dilek	Graf bez stupnice: hodnota dílku z podmínky	in	
+DAT.GRAF.chybejici	Dopočet chybějícího údaje ze vztahu mezi údaji	in	
+DAT.GRAF.statistika	Statistický soubor, statistický znak, statistické šetření, četnost	in	
+DAT.GRAF.volba	Volba vhodné tabulky a diagramu, vytvoření diagramu z dat	in	
+DAT.GRAF.souradnice	Bod v pravoúhlé soustavě souřadnic	in	
+DAT.PRUM.vypocet	Aritmetický průměr	in	
+DAT.PRUM.cetnosti	Průměr z četností	in	
+DAT.PRUM.zpetne	Součet z průměru, chybějící hodnota	in	
+KON.ZAKL.kolmice	Kolmice daným bodem	in	
+KON.ZAKL.rovnobezka	Rovnoběžka daným bodem	in	
+KON.ZAKL.osa-usecky	Střed a osa úsečky	in	
+KON.ZAKL.kruznice	Kružnice: body v dané vzdálenosti, přenesení délky	in	
+KON.ZAKL.uhel	Úhel dané velikosti	in	úhly 60°/90°/45° bez úhloměru odstraněny v B1 (pro M9 neověřeno)
+KON.ZAKL.stredova	Středová souměrnost	in	
+KON.ZAKL.osova	Osová souměrnost, samodružný bod	in	samodružný bod odstraněn v B1 (pro M9 neověřeno); osová souměrnost zůstává
+KON.ZAKL.prenos-uhlu	Přenesení úhlu	in	
+KON.ZAKL.opsana	Kružnice opsaná trojúhelníku	out_2027	kružnice opsaná odstraněna (3d)
+KON.ZAKL.tecna	Tečna kružnice v jejím bodě	out_2027	konstrukce tečny odstraněna (3d)
+KON.ZAKL.obraz-utvaru	Obraz celého útvaru ve středové souměrnosti	in	
+KON.VLAST.rovnoramenny	Rovnoramenný a rovnostranný trojúhelník: shodná ramena, úhly při základně, osa	in	
+KON.VLAST.thales	Thaletova věta a kružnice	partly_2027	Thaletova kružnice v konstrukci odstraněna; věta při výpočtu nejistá (3d)
+KON.VLAST.vyska	Výška: kolmice z vrcholu na protější stranu, i vně	in	
+KON.VLAST.teznice	Těžnice	unsure_2027	pojem těžnice odstraněn v B1; pro M9 neověřeno
+KON.VLAST.nerovnost	Trojúhelníková nerovnost	in	
+KON.VLAST.rovnobeznik	Rovnoběžník: úhlopříčky se půlí	in	
+KON.VLAST.kosoctverec	Kosočtverec	in	
+KON.VLAST.obdelnik	Obdélník: shodné úhlopříčky, vrcholy na kružnici	in	
+KON.VLAST.ctverec	Čtverec	in	
+KON.VLAST.lichobeznik	Rovnoramenný a pravoúhlý lichoběžník	in	
+KON.VLAST.mnohouhelnik	Pravidelný mnohoúhelník (pěti-, šesti-, osmiúhelník)	in	konstrukce pravidelného šesti- a osmiúhelníku odstraněna v B1 (pro M9 neověřeno)
+KON.VLAST.osy	Osy souměrnosti útvaru	in	
+KON.VLAST.shodnost	Shodnost trojúhelníků	in	
+KON.VLAST.podobnost	Podobnost trojúhelníků: věty sss, sus, uu, poměr podobnosti	in	
+KON.ROZBOR.mnoziny	Podmínka jako množina bodů, bod jako průsečík dvou čar	in	
+KON.ROZBOR.dve-reseni	Všechna řešení	in	
+KON.ROZBOR.sss	Trojúhelník a čtyřúhelník ze zadaných údajů (sss, sus, usu)	in	
+GEO.UHLY.vedlejsi	Vedlejší a vrcholové úhly	in	
+GEO.UHLY.rovnobezky	Souhlasné a střídavé úhly	in	
+GEO.UHLY.trojuhelnik	Součet úhlů v trojúhelníku	in	
+GEO.UHLY.osa	Osa úhlu	in	
+GEO.PYT.veta	Pythagorova věta	in	
+GEO.PYT.najit	Nalezení pravoúhlého trojúhelníku v útvaru nebo tělese	in	
+GEO.ROV.obvod	Obvod mnohoúhelníku	in	
+GEO.ROV.obdelnik	Obsah čtverce a obdélníku	in	
+GEO.ROV.trojuhelnik	Obsah trojúhelníku	in	
+GEO.ROV.rovnobeznik	Obsah rovnoběžníku a kosočtverce	in	
+GEO.ROV.lichobeznik	Obsah lichoběžníku	in	
+GEO.ROV.zpetne	Rozměr z obsahu nebo obvodu (vzorec obráceně, i u kruhu)	in	
+GEO.ROV.slozene	Skládání a rozklad útvarů	in	
+GEO.ROV.rozestupy	Rozestupy po obvodu	in	
+GEO.ROV.sit	Obvod a obsah mnohoúhelníku ve čtvercové síti	in	
+GEO.KRUH.obvod	Obvod kruhu	in	
+GEO.KRUH.obsah	Obsah kruhu	in	
+GEO.KRUH.casti	Půlkruh, čtvrtkruh, výseč	in	
+GEO.KRUH.tecna	Vzájemná poloha kružnice a přímky: tečna, sečna, vnější přímka	in	
+GEO.KRUH.dve-kruznice	Vzájemná poloha dvou kružnic, průsečíky a body dotyku	in	
+GEO.TEL.hrany	Hrany a stěny hranolu	in	
+GEO.TEL.kvadr-objem	Objem krychle a kvádru	in	
+GEO.TEL.kvadr-povrch	Povrch krychle a kvádru	in	
+GEO.TEL.hranol-objem	Objem hranolu	in	
+GEO.TEL.hranol-povrch	Povrch hranolu	in	
+GEO.TEL.valec-objem	Objem válce	out_2027	objem válce odstraněn (3f)
+GEO.TEL.valec-povrch	Plášť a povrch válce	out_2027	povrch válce odstraněn (3f)
+GEO.TEL.zpetne	Hrana nebo výška z objemu či povrchu	in	
+GEO.TEL.sit	Síť tělesa	in	
+GEO.TEL.slepena	Slepená a rozříznutá tělesa, řez	in	
+GEO.TEL.krychlicky	Tělesa z krychliček	in	
+GEO.TEL.pohledy	Pohled na těleso shora, zepředu, zprava, zleva a zdola	in	
+GEO.TEL.nacrt	Náčrt sítě a obrazu tělesa ve volném rovnoběžném promítání	in	
+GEO.TEL.jehlan	Jehlan: rozpoznání, síť, pohledy, metrické a polohové vlastnosti	in	
+GEO.TEL.koule	Koule: poloměr a průměr ve slovních úlohách	out_2027	slovní úlohy na kouli odstraněny (3f)
+ZAK.RADA.tabulka	Pokračování pravidla po krocích	in	
+ZAK.RADA.nty-clen	Obecné pravidlo, n-tý člen	in	
+ZAK.RADA.obraceni	Obrácení pravidla	in	
+ZAK.RADA.nasobenim	Růst násobením	in	
+ZAK.RADA.cisla	Číselná řada daná pravidlem	in	
+ZAK.USUDEK.periody	Periodické děje	in	
+ZAK.USUDEK.vsechna	Systematické vypsání možností	in	

@@ -1,0 +1,1205 @@
+[
+ {
+  "id": "M9-2023-B-14",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Kolik pomlázek prodal košíkář **první den** velikonočních trhů?",
+   "answer_type": "choice",
+   "answer": "A",
+   "options": [
+    {
+     "text": "60 pomlázek"
+    },
+    {
+     "text": "45 pomlázek"
+    },
+    {
+     "text": "36 pomlázek"
+    },
+    {
+     "text": "30 pomlázek"
+    },
+    {
+     "text": "jiný počet pomlázek"
+    }
+   ],
+   "figure": {
+    "text": [
+     "Košíkář prodal během prvních dvou dnů velikonočních trhů všechny upletené pomlázky.",
+     "První den prodal pětinu všech upletených pomlázek.",
+     "Druhý den prodal o 180 pomlázek více než první den."
+    ],
+    "panels": []
+   }
+  }
+ },
+ {
+  "id": "M9-2023-A-14",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Jaká je velikost úhlu *β*?\nVelikosti úhlů neměřte, ale vypočtěte.",
+   "answer_type": "choice",
+   "answer": "B",
+   "options": [
+    {
+     "text": "100°"
+    },
+    {
+     "text": "108°"
+    },
+    {
+     "text": "116°"
+    },
+    {
+     "text": "120°"
+    },
+    {
+     "text": "jiná velikost"
+    }
+   ],
+   "figure": {
+    "text": [
+     "V rovině leží čtyři přímky, z nichž dvě jsou rovnoběžné."
+    ],
+    "illustrative": true,
+    "panels": [
+     {
+      "kind": "geometrie",
+      "points": [
+       {
+        "name": "K",
+        "x": 0,
+        "y": 0,
+        "show": "hidden"
+       },
+       {
+        "name": "L",
+        "x": 2,
+        "y": 0,
+        "show": "hidden"
+       },
+       {
+        "name": "T",
+        "x": 1,
+        "y": 3.078,
+        "show": "hidden"
+       },
+       {
+        "name": "M",
+        "x": -0.325,
+        "y": -1,
+        "show": "hidden"
+       },
+       {
+        "name": "N",
+        "x": 2.325,
+        "y": -1,
+        "show": "hidden"
+       },
+       {
+        "name": "U1",
+        "x": -2,
+        "y": 0,
+        "show": "hidden"
+       },
+       {
+        "name": "U2",
+        "x": 4,
+        "y": 0,
+        "show": "hidden"
+       },
+       {
+        "name": "W1",
+        "x": -2,
+        "y": -1,
+        "show": "hidden"
+       },
+       {
+        "name": "W2",
+        "x": 4,
+        "y": -1,
+        "show": "hidden"
+       },
+       {
+        "name": "P",
+        "x": 0.6,
+        "y": 4.309,
+        "show": "hidden"
+       },
+       {
+        "name": "Q",
+        "x": 1.4,
+        "y": 4.309,
+        "show": "hidden"
+       }
+      ],
+      "segments": [
+       {
+        "from": "U1",
+        "to": "U2",
+        "ticks": 2
+       },
+       {
+        "from": "W1",
+        "to": "W2",
+        "ticks": 2
+       }
+      ],
+      "lines": [
+       {
+        "through": [
+         "M",
+         "Q"
+        ]
+       },
+       {
+        "through": [
+         "N",
+         "P"
+        ]
+       }
+      ],
+      "angles": [
+       {
+        "at": "T",
+        "from": "Q",
+        "to": "P",
+        "label": "2α"
+       },
+       {
+        "at": "L",
+        "from": "T",
+        "to": "U1",
+        "label": "4α"
+       },
+       {
+        "at": "M",
+        "from": "W2",
+        "to": "K",
+        "label": "4α"
+       },
+       {
+        "at": "K",
+        "from": "T",
+        "to": "U1",
+        "label": "β"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M9-2023-B-13",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Jaký je objem trojbokého hranolu?",
+   "answer_type": "choice",
+   "answer": "C",
+   "options": [
+    {
+     "text": "150 cm³"
+    },
+    {
+     "text": "200 cm³"
+    },
+    {
+     "text": "300 cm³"
+    },
+    {
+     "text": "370 cm³"
+    },
+    {
+     "text": "jiný objem"
+    }
+   ],
+   "figure": {
+    "text": [
+     "Trojboký hranol je položen na jedné boční stěně.",
+     "Podstavu hranolu tvoří rovnoramenný trojúhelník, který má základnu délky 24 cm a obsah 60 cm².",
+     "Velikost *v* výšky na základnu tohoto trojúhelníku je stejná jako délka nejkratší hrany hranolu."
+    ],
+    "panels": [
+     {
+      "kind": "teleso",
+      "bodies": [
+       {
+        "shape": "hranol",
+        "base": [
+         [
+          0,
+          0
+         ],
+         [
+          24,
+          0
+         ],
+         [
+          12,
+          5
+         ]
+        ],
+        "height": 5,
+        "names": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "edge_labels": [
+         {
+          "from": "A",
+          "to": "B",
+          "text": "24 cm"
+         },
+         {
+          "from": "B",
+          "to": "E",
+          "text": "*v*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M9-2025-A-14",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Kolik žáků dostalo z testu známku 1?",
+   "answer_type": "choice",
+   "answer": "D",
+   "options": [
+    {
+     "text": "5 žáků"
+    },
+    {
+     "text": "6 žáků"
+    },
+    {
+     "text": "7 žáků"
+    },
+    {
+     "text": "8 žáků"
+    },
+    {
+     "text": "9 žáků"
+    }
+   ],
+   "figure": {
+    "text": [
+     "Test z matematiky psalo 20 žáků. Nejhorší známka byla 3. Počet jedniček a dvojek byl stejný. Aritmetický průměr známek všech žáků byl 1,8."
+    ],
+    "panels": [
+     {
+      "kind": "tabulka",
+      "rows": [
+       [
+        "Známka",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "Počet žáků",
+        "?",
+        "",
+        "",
+        "0",
+        "0"
+       ]
+      ],
+      "header_cols": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M9-2023-C-01",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Vypočtěte, kolikrát je součet čísel 0,2 a 0,5 větší než jejich součin.",
+   "answer_type": "number",
+   "answer": "7"
+  }
+ },
+ {
+  "id": "M9-2023-B-02.1",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Vypočtěte, kolikrát více se zaplatí za třídenní permanentku než za jednodenní permanentku.",
+   "answer_type": "number",
+   "answer": "2,5",
+   "figure": {
+    "text": [
+     "Třídenní lyžařská permanentka je o 150 % dražší než jednodenní permanentka.",
+     "Jednodenní permanentka stojí 600 korun."
+    ],
+    "panels": []
+   }
+  }
+ },
+ {
+  "id": "M9-2026-B-12",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Jaký je součet obou čísel doplněných do prázdných kroužků diagramu?",
+   "answer_type": "choice",
+   "answer": "D",
+   "options": [
+    {
+     "text": "11"
+    },
+    {
+     "text": "14"
+    },
+    {
+     "text": "19"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "jiný součet"
+    }
+   ],
+   "figure": {
+    "text": [
+     "V trojúhelníkovém diagramu se do prázdných kroužků doplní taková **kladná celá** čísla, aby byl **součin tří čísel** na každé straně trojúhelníku stejný."
+    ],
+    "panels": [
+     {
+      "kind": "geometrie",
+      "points": [
+       {
+        "name": "P1",
+        "x": 0,
+        "y": 4,
+        "show": "hidden"
+       },
+       {
+        "name": "P2",
+        "x": 2,
+        "y": 4,
+        "show": "hidden"
+       },
+       {
+        "name": "P3",
+        "x": 4,
+        "y": 4,
+        "show": "hidden"
+       },
+       {
+        "name": "P4",
+        "x": 1,
+        "y": 2,
+        "show": "hidden"
+       },
+       {
+        "name": "P5",
+        "x": 3,
+        "y": 2,
+        "show": "hidden"
+       },
+       {
+        "name": "P6",
+        "x": 2,
+        "y": 0,
+        "show": "hidden"
+       }
+      ],
+      "segments": [
+       {
+        "from": "P1",
+        "to": "P2"
+       },
+       {
+        "from": "P2",
+        "to": "P3"
+       },
+       {
+        "from": "P3",
+        "to": "P5"
+       },
+       {
+        "from": "P5",
+        "to": "P6"
+       },
+       {
+        "from": "P6",
+        "to": "P4"
+       },
+       {
+        "from": "P4",
+        "to": "P1"
+       }
+      ],
+      "circles": [
+       {
+        "center": "P1",
+        "radius": 0.55,
+        "fill": "white"
+       },
+       {
+        "center": "P2",
+        "radius": 0.55,
+        "fill": "white"
+       },
+       {
+        "center": "P3",
+        "radius": 0.55,
+        "fill": "white"
+       },
+       {
+        "center": "P4",
+        "radius": 0.55,
+        "fill": "white"
+       },
+       {
+        "center": "P5",
+        "radius": 0.55,
+        "fill": "white"
+       },
+       {
+        "center": "P6",
+        "radius": 0.55,
+        "fill": "white"
+       }
+      ],
+      "texts": [
+       {
+        "x": 2,
+        "y": 4,
+        "text": "6"
+       },
+       {
+        "x": 4,
+        "y": 4,
+        "text": "8"
+       },
+       {
+        "x": 1,
+        "y": 2,
+        "text": "4"
+       },
+       {
+        "x": 3,
+        "y": 2,
+        "text": "5"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M9-2025-C-14",
+  "group": "real",
+  "expect": "pass",
+  "problem": {
+   "statement": "Jaká je velikost úhlu *α*?\nVelikosti úhlů neměřte, ale vypočtěte (obrázek je pouze ilustrativní).",
+   "answer_type": "choice",
+   "answer": "C",
+   "options": [
+    {
+     "text": "22°"
+    },
+    {
+     "text": "28°"
+    },
+    {
+     "text": "34°"
+    },
+    {
+     "text": "40°"
+    },
+    {
+     "text": "jiná velikost"
+    }
+   ],
+   "figure": {
+    "text": [
+     "V obdélníku *ABCD* leží na straně *CD* bod *X*.",
+     "Přímka *o₁* je osa úhlu *BAX* a přímka *o₂* je osa úhlu *AXB*.",
+     "Velikosti některých úhlů jsou vyznačeny v obrázku."
+    ],
+    "illustrative": true,
+    "panels": [
+     {
+      "kind": "geometrie",
+      "points": [
+       {
+        "name": "A",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "name": "B",
+        "x": 10,
+        "y": 0
+       },
+       {
+        "name": "C",
+        "x": 10,
+        "y": 5.848
+       },
+       {
+        "name": "D",
+        "x": 0,
+        "y": 5.848
+       },
+       {
+        "name": "X",
+        "x": 6.056,
+        "y": 5.848
+       },
+       {
+        "name": "S",
+        "x": 5.682,
+        "y": 2.296,
+        "show": "hidden"
+       },
+       {
+        "name": "O1",
+        "x": 12.0,
+        "y": 4.848,
+        "show": "hidden"
+       },
+       {
+        "name": "O2",
+        "x": 5.473,
+        "y": 0.307,
+        "show": "hidden"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "X"
+       },
+       {
+        "from": "B",
+        "to": "X"
+       }
+      ],
+      "lines": [
+       {
+        "through": [
+         "A",
+         "O1"
+        ],
+        "name": "o₁"
+       },
+       {
+        "through": [
+         "X",
+         "O2"
+        ],
+        "name": "o₂"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "O1",
+        "to": "X",
+        "label": "22°"
+       },
+       {
+        "at": "S",
+        "from": "A",
+        "to": "O2",
+        "label": "62°"
+       },
+       {
+        "at": "B",
+        "from": "X",
+        "to": "C",
+        "label": "α"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wrong-number",
+  "group": "broken",
+  "expect": "answer-mismatch",
+  "problem": {
+   "statement": "Bunda po zlevnění o 20 % stojí 1 600 Kč. Kolik korun stála bunda před zlevněním?",
+   "answer_type": "number",
+   "answer": "1920"
+  }
+ },
+ {
+  "id": "wrong-letter",
+  "group": "broken",
+  "expect": "answer-mismatch",
+  "problem": {
+   "statement": "V trojúhelníku *ABC* má vnitřní úhel při vrcholu *A* velikost 48° a vnitřní úhel při vrcholu *B* velikost 67°. Jakou velikost má vnitřní úhel při vrcholu *C*?",
+   "answer_type": "choice",
+   "answer": "B",
+   "options": [
+    {
+     "text": "55°"
+    },
+    {
+     "text": "75°"
+    },
+    {
+     "text": "65°"
+    },
+    {
+     "text": "115°"
+    },
+    {
+     "text": "jiná velikost"
+    }
+   ]
+  }
+ },
+ {
+  "id": "two-answers",
+  "group": "broken",
+  "expect": "several_answers",
+  "problem": {
+   "statement": "V rovnoramenném trojúhelníku má jeden vnitřní úhel velikost 40°. Jakou velikost v stupních má **největší** vnitřní úhel tohoto trojúhelníku?",
+   "answer_type": "number",
+   "answer": "100"
+  }
+ },
+ {
+  "id": "missing-data",
+  "group": "broken",
+  "expect": "unsolvable",
+  "problem": {
+   "statement": "Kvádr má objem 120 cm³ a jedna jeho hrana měří 5 cm. Vypočtěte v cm² povrch kvádru.",
+   "answer_type": "number",
+   "answer": "148"
+  }
+ },
+ {
+  "id": "ambiguous",
+  "group": "broken",
+  "expect": "ambiguous",
+  "problem": {
+   "statement": "Od čísla 48 odečteme 6 a jeho třetinu. Jaké číslo dostaneme?",
+   "answer_type": "number",
+   "answer": "26"
+  }
+ },
+ {
+  "id": "wrong-chart",
+  "group": "broken",
+  "expect": "answer-mismatch",
+  "problem": {
+   "statement": "Kolik zmrzlin prodal stánek ve čtvrtek?",
+   "answer_type": "number",
+   "answer": "12",
+   "figure": {
+    "text": [
+     "Graf ukazuje, kolik zmrzlin prodal stánek v jednotlivých dnech od pondělí do pátku. Sloupec čtvrtka je zakrytý. Za těchto pět dní prodal stánek celkem 60 zmrzlin."
+    ],
+    "panels": [
+     {
+      "kind": "sloupcovy-graf",
+      "categories": [
+       "Po",
+       "Út",
+       "St",
+       "Čt",
+       "Pá"
+      ],
+      "series": [
+       {
+        "values": [
+         12,
+         15,
+         9,
+         null,
+         14
+        ]
+       }
+      ],
+      "axis_label": "počet zmrzlin",
+      "axis_step": 5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "figure-contradiction",
+  "group": "broken",
+  "expect": "unsolvable",
+  "problem": {
+   "statement": "Vypočtěte v cm obvod obdélníku *ABCD*.",
+   "answer_type": "number",
+   "answer": "26",
+   "figure": {
+    "text": [
+     "Obdélník *ABCD* má strany délek 8 cm a 5 cm."
+    ],
+    "panels": [
+     {
+      "kind": "geometrie",
+      "points": [
+       {
+        "name": "A",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "name": "B",
+        "x": 8,
+        "y": 0
+       },
+       {
+        "name": "C",
+        "x": 8,
+        "y": 5
+       },
+       {
+        "name": "D",
+        "x": 0,
+        "y": 5
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "label": "8 cm"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "label": "6 cm"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "subtle-percent",
+  "group": "broken",
+  "expect": "answer-mismatch",
+  "problem": {
+   "statement": "O kolik procent je číslo 45 větší než číslo 36?",
+   "answer_type": "number",
+   "answer": "20"
+  }
+ },
+ {
+  "id": "duplicate-option",
+  "group": "broken",
+  "expect": "several_answers",
+  "problem": {
+   "statement": "Která z možností je rovna výrazu 1/2 + 1/4?",
+   "answer_type": "choice",
+   "answer": "A",
+   "options": [
+    {
+     "text": "3/4"
+    },
+    {
+     "text": "2/6"
+    },
+    {
+     "text": "0,75"
+    },
+    {
+     "text": "1/8"
+    },
+    {
+     "text": "2/4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "data-1",
+  "group": "quiz",
+  "expect": "pass",
+  "problem": {
+   "statement": "Každý člen sportovního klubu navštěvuje právě jeden ze čtyř oddílů. Kruhový graf znázorňuje rozdělení členů do oddílů. U tří výsečí je uvedena velikost středového úhlu.\n\nTaneční oddíl má o 12 členů více než atletický.\n\nKolik členů má florbalový oddíl?",
+   "answer_type": "choice",
+   "answer": "C",
+   "options": [
+    {
+     "text": "36",
+     "why": "Tolik členů má atletický oddíl (54°), ne florbalový."
+    },
+    {
+     "text": "48",
+     "why": "Tolik členů má taneční oddíl (72°), ne florbalový."
+    },
+    {
+     "text": "60",
+     "why": "Správně: 18° odpovídá 12 členům, takže 90° odpovídá 5 · 12 = 60 členům."
+    },
+    {
+     "text": "90",
+     "why": "Číslo 90 je velikost úhlu ve stupních, ne počet členů."
+    },
+    {
+     "text": "96",
+     "why": "Tolik členů má fotbalový oddíl (144°), ne florbalový."
+    }
+   ],
+   "hint": "Dopočítejte úhel výseče atletiky a zjistěte, jaký úhel odpovídá rozdílu 12 členů.",
+   "short_explanation": "Rozdíl tance a atletiky je 72° − 54° = 18°, což odpovídá 12 členům, a 90° je pětkrát více, tedy 60 členů.",
+   "worked_solution": "Co je potřeba pochopit: počet členů je přímo úměrný středovému úhlu výseče a všechny výseče mají dohromady 360°.\n\n1. Atletika: 360° − (144° + 90° + 72°) = 360° − 306° = 54°.\n2. Rozdíl tance a atletiky: 72° − 54° = 18°. Tomu odpovídá 12 členů.\n3. Florbal má 90° = 5 · 18°, tedy 5 · 12 = 60 členů.\n\nOvěření: tanec 4 · 12 = 48, atletika 3 · 12 = 36, rozdíl 48 − 36 = 12.\n\nČastá chyba: zaměnit stupně za počet členů nebo za procenta.",
+   "topics": [
+    "data",
+    "umernost"
+   ],
+   "figure": {
+    "panels": [
+     {
+      "kind": "kruhovy-graf",
+      "slices": [
+       {
+        "label": "fotbal",
+        "value": 144,
+        "text": "144°"
+       },
+       {
+        "label": "florbal",
+        "value": 90,
+        "text": "90°"
+       },
+       {
+        "label": "tanec",
+        "value": 72,
+        "text": "72°"
+       },
+       {
+        "label": "atletika",
+        "value": 54,
+        "text": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "uhly-1",
+  "group": "quiz",
+  "expect": "pass",
+  "problem": {
+   "statement": "Jaká je velikost úhlu *φ*? Velikosti úhlů neměřte, ale vypočtěte. Výsledek uveďte ve stupních.",
+   "answer_type": "number",
+   "answer": "64",
+   "hint": "Najdi v trojúhelníku *ABC* úhel, který je střídavý k vyznačenému úhlu 52°. Pak využij shodné strany.",
+   "short_explanation": "Střídavé úhly dají úhel 52° při vrcholu A a rovnoramenný trojúhelník dá φ = (180° − 52°) : 2.",
+   "worked_solution": "Převedeme známý úhel do trojúhelníku ABC a hledaný úhel φ také.\n\n1. Přímky p a q jsou rovnoběžné a protíná je přímka AC. Úhel BAC je střídavý k úhlu 52° při vrcholu C, proto |∢BAC| = 52°.\n\n2. Platí |AB| = |AC|, trojúhelník ABC je tedy rovnoramenný s hlavním vrcholem A a základnou BC. Úhly při základně jsou shodné:\n|∢ABC| = |∢ACB| = (180° − 52°) : 2 = 64°.\n\n3. Rovnoběžky protíná také přímka BC. Úhel φ je střídavý k úhlu ABC, proto φ = 64°.\n\nOvěření: Tři úhly při bodě C nad přímkou q mají tvořit přímý úhel: 52° + 64° + 64° = 180°.\n\nČastá chyba: považovat za shodné úhly při vrcholech A a C. Shodné strany AB a AC vycházejí z vrcholu A, shodné úhly jsou proto při vrcholech B a C.",
+   "topics": [
+    "uhly",
+    "utvary"
+   ],
+   "figure": {
+    "illustrative": true,
+    "text": [
+     "Přímky *p* a *q* jsou **rovnoběžné**. Na přímce *p* leží body *A*, *B*, na přímce *q* leží bod *C*.",
+     "Platí: |*AB*| = |*AC*|."
+    ],
+    "panels": [
+     {
+      "kind": "geometrie",
+      "points": [
+       {
+        "name": "A",
+        "x": 0,
+        "y": 3,
+        "show": "dot"
+       },
+       {
+        "name": "B",
+        "x": 3.807,
+        "y": 3,
+        "show": "dot"
+       },
+       {
+        "name": "C",
+        "x": 2.344,
+        "y": 0,
+        "show": "dot"
+       },
+       {
+        "name": "K",
+        "x": -1.2,
+        "y": 0,
+        "show": "hidden"
+       },
+       {
+        "name": "L",
+        "x": 5.4,
+        "y": 0,
+        "show": "hidden"
+       }
+      ],
+      "lines": [
+       {
+        "through": [
+         "A",
+         "B"
+        ],
+        "name": "p"
+       },
+       {
+        "through": [
+         "K",
+         "L"
+        ],
+        "name": "q"
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "ticks": 1
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "ticks": 1
+       },
+       {
+        "from": "B",
+        "to": "C"
+       }
+      ],
+      "angles": [
+       {
+        "at": "C",
+        "from": "K",
+        "to": "A",
+        "label": "52°"
+       },
+       {
+        "at": "C",
+        "from": "L",
+        "to": "B",
+        "label": "φ"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "uhly-3",
+  "group": "quiz",
+  "expect": "pass",
+  "problem": {
+   "statement": "Vyjádřete velikost úhlu *ω* výrazem s proměnnou *α*. Výraz co nejvíce zjednodušte.",
+   "answer_type": "expression",
+   "answer": "180° − 4α",
+   "hint": "V obrázku jsou dva rovnoramenné trojúhelníky, *ABD* a *BCD*. Začni úhly v trojúhelníku *ABD* a pak využij vedlejší úhly při bodě *D*.",
+   "short_explanation": "Úhel BDC je 2α, v rovnoramenném trojúhelníku BCD je i úhel BCD roven 2α, na ω proto zbývá 180° − 4α.",
+   "worked_solution": "Postupně vyjádříme úhly pomocí α.\n\n1. Platí |AD| = |BD|, trojúhelník ABD je rovnoramenný se základnou AB. Proto |∢ABD| = |∢BAD| = α.\n\n2. Součet úhlů v trojúhelníku ABD: |∢ADB| = 180° − 2α.\n\n3. Úhly ADB a BDC jsou vedlejší: |∢BDC| = 180° − (180° − 2α) = 2α.\n\n4. Platí |BD| = |BC|, trojúhelník BCD je rovnoramenný se základnou CD. Proto |∢BCD| = |∢BDC| = 2α.\n\n5. Součet úhlů v trojúhelníku BCD: ω = 180° − 2α − 2α = 180° − 4α.\n\nOvěření: Pro α = 30° je |∢ABC| = α + ω = 30° + 60° = 90° a |∢BCD| = 60°. Součet úhlů v trojúhelníku ABC je 30° + 90° + 60° = 180°.\n\nČastá chyba: v kroku 3 zapomenout závorku a napsat 180° − 180° − 2α, nebo hledat shodné úhly u nesprávných vrcholů. Shodné úhly leží vždy proti shodným stranám.",
+   "topics": [
+    "uhly",
+    "vyrazy",
+    "utvary"
+   ],
+   "figure": {
+    "illustrative": true,
+    "text": [
+     "Na straně *AC* trojúhelníku *ABC* leží bod *D*.",
+     "Platí: |*AD*| = |*BD*| = |*BC*|.",
+     "Velikost úhlu *BAC* je *α*, velikost úhlu *DBC* je *ω*."
+    ],
+    "panels": [
+     {
+      "kind": "geometrie",
+      "points": [
+       {
+        "name": "A",
+        "x": 0,
+        "y": 0,
+        "show": "label"
+       },
+       {
+        "name": "B",
+        "x": 6.784,
+        "y": 0,
+        "show": "label"
+       },
+       {
+        "name": "C",
+        "x": 6.366,
+        "y": 3.978,
+        "show": "label"
+       },
+       {
+        "name": "D",
+        "x": 3.392,
+        "y": 2.12,
+        "show": "label"
+       }
+      ],
+      "polygons": [
+       {
+        "points": [
+         "A",
+         "B",
+         "C"
+        ],
+        "fill": "none"
+       }
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "D",
+        "ticks": 1
+       },
+       {
+        "from": "B",
+        "to": "D",
+        "ticks": 1
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "ticks": 1
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "D",
+        "label": "α"
+       },
+       {
+        "at": "B",
+        "from": "D",
+        "to": "C",
+        "label": "ω"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "telesa-0",
+  "group": "quiz",
+  "expect": "pass",
+  "problem": {
+   "statement": "Z osmi shodných krychliček o hraně délky 2 cm je slepena stavba na obrázku. (Pod každou krychličkou ve druhé a třetí vrstvě je další krychlička, jiné skryté krychličky ve stavbě nejsou.)\n\nZe stejných osmi krychliček slepíme jednu velkou krychli. O kolik cm² je povrch velké krychle menší než povrch stavby?",
+   "answer_type": "number",
+   "answer": "24",
+   "hint": "Spočítej stěny krychliček, které jsou vidět při pohledu shora, zepředu a zboku. Z opačné strany je jich vidět vždy stejně.",
+   "short_explanation": "Povrch stavby tvoří 30 čtverečků a povrch krychle 24 čtverečků, každý má obsah 4 cm².",
+   "worked_solution": "Co je potřeba pochopit: povrch slepeného tělesa tvoří jen ty stěny krychliček, které zůstaly venku. Objem obou těles je stejný, povrch ne.\n\n1. Stavba: shora je vidět 5 čtverečků (stavba má 5 sloupců), zepředu 3 + 2 + 1 = 6 čtverečků, zboku 3 + 1 = 4 čtverečky. Stavba nemá žádné prohlubně, proto je z opačných stran vidět totéž: 2 · (5 + 6 + 4) = 30 čtverečků.\n2. Velká krychle: 8 = 2 · 2 · 2, hranu tedy tvoří 2 krychličky. Každá ze 6 stěn má 4 čtverečky, celkem 6 · 4 = 24 čtverečků.\n3. Rozdíl je 30 − 24 = 6 čtverečků. Jeden má obsah 2 · 2 = 4 cm², rozdíl povrchů je 6 · 4 = 24 cm².\n\nOvěření: povrch stavby je 30 · 4 = 120 cm², povrch krychle s hranou 4 cm je 6 · 16 = 96 cm² a 120 − 96 = 24.\n\nČastá chyba: zapomenout na stěny vzadu a dole, nebo počítat čtvereček jako 1 cm².",
+   "topics": [
+    "telesa",
+    "prostor"
+   ],
+   "figure": {
+    "panels": [
+     {
+      "kind": "teleso",
+      "bodies": [
+       {
+        "shape": "krychle",
+        "cubes": [
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          0,
+          1,
+          2
+         ],
+         [
+          1,
+          1,
+          0
+         ],
+         [
+          1,
+          1,
+          1
+         ],
+         [
+          2,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+]

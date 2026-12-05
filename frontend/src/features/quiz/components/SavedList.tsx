@@ -2,9 +2,11 @@ import { focusRing, hint, message } from '../../../shared/controls'
 import type { SavedQuiz } from '../types'
 
 function when(created: string): string {
-  const m = created.match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/)
-  return m ? `${Number(m[3])}. ${Number(m[2])}. ${m[1]}, ${m[4]}:${m[5]}` : created
+  const d = new Date(created)
+  return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}, ${d.toTimeString().slice(0, 5)}`
 }
+
+const KIND = { bank: 'z banky', generated: 'vygenerovaný' }
 
 function problems(n: number): string {
   return n === 1 ? '1 úloha' : n < 5 ? `${n} úlohy` : `${n} úloh`
@@ -16,7 +18,7 @@ export function SavedList({ saved, onOpen }: { saved: SavedQuiz[]; onOpen: (id: 
     <div>
       <h1 className="text-title font-semibold">Kvíz</h1>
       <p className="mt-1 text-muted">
-        Vyber nahoře téma a nech si vytvořit nový kvíz (trvá to asi minutu), nebo otevři některý z dřívějších.
+        Vyber nahoře téma a sestav kvíz z banky úloh, nebo si nech od AI vygenerovat nový (trvá to asi minutu). Nebo otevři některý z dřívějších.
       </p>
       <h2 className="mt-8 mb-2 font-semibold">Uložené kvízy</h2>
       {saved.length === 0 ? (
@@ -32,7 +34,7 @@ export function SavedList({ saved, onOpen }: { saved: SavedQuiz[]; onOpen: (id: 
               >
                 <span className="block">{q.topic}</span>
                 <span className={hint}>
-                  {problems(q.count)} · {when(q.created)}
+                  {KIND[q.kind]} · {problems(q.count)} · {when(q.created_at)}
                 </span>
               </button>
             </li>

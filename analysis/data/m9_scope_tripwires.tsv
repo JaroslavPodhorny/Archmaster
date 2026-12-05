@@ -1,0 +1,39 @@
+pattern	with	strength	years	rule	note
+\b(sin|cos|tg|cotg)\b|sinus|kosinus|tangens		fail	all	3a	goniometrie
+\blog\b|logaritm		fail	all	1a	logaritmy
+faktoriál|kombinační čísl		fail	all	4b	kombinatorické vzorce
+\b\d+ ?!(?![=\w])		review	all	4b	možný faktoriál n!
+pravděpodobnost		fail	all	2a	pravděpodobnost
+medián|\bmodus\b|směrodatn		fail	all	2a	jiná statistika než průměr
+nerovnic		fail	all	1d	řešení nerovnic
+(?<!pravidelných )(?<!pravidelném )\binterval		review	all	1d	interval jako řešení
+kvadratick|diskriminant		fail	all	1d	kvadratická rovnice nebo funkce
+∛|třetí odmocnin		fail	all	1a	třetí odmocnina
+⁻|\^\s*[−-]		fail	all	1a	záporný exponent
+[⁴⁵⁶⁷⁸⁹]|\^\s*[4-9]		review	all	1a	mocnina vyšší než druhá
+(?<![A-Za-zÀ-ž])[a-ln-zA-LN-Z]³|\)³|\^\s*3		review	all	1c	třetí mocnina proměnné (u objemu krychle a³ v pořádku)
+(objem|povrch)\w*\s+(koule|kužel)		fail	all	3f	objem nebo povrch koule či kužele
+(objem|povrch)\w*\s+jehlan		review	all	3f	objem nebo povrch jehlanu není jmenován
+složen\w* úroč|složené úrokování|\bRPSN\b|anuit		fail	all	1b	úrok přes víc období vzorcem
+\bfunkc[eií]		review	all	2b	funkce (funkční vztah je v pořádku)
+směrnic|lineární funkc		fail	all	2b	lineární funkce
+\bvektor|determinant|cramer		fail	all	1e	vektory, determinanty
+\bmatic[eií]\b		review	all	1e	matice
+dvojkov|binární		fail	all	1g	jiná číselná soustava
+posloupnost		review	all	4b	posloupnost jako formální objekt
+/\s*360|360\s*°?\s*·		review	all	3d	výseč úhlem (u kruhového diagramu v pořádku)
+válec|válc	objem|povrch|plášť|litr	fail	2027	3f	objem nebo povrch válce
+válec|válc		review	2027	3f	válec
+\bkoul	poloměr|průměr|objem|povrch	fail	2027	3f	slovní úloha na kouli (poznat kouli podle tvaru v pořádku)
+opsan\w* kružnic|kružnic\w* opsan	sestroj|konstru	fail	2027	3d	konstrukce kružnice opsané
+opsan\w* kružnic|kružnic\w* opsan		review	2027	3d	kružnice opsaná (ve výpočtu v pořádku)
+sestroj\w*[^.]{0,60}tečn|tečn\w*[^.]{0,30}sestroj		fail	2027	3d	konstrukce tečny
+thalet		review	2027	3d	Thaletova kružnice nebo věta
+(rozlo|rozklad)\w* na součin(?![^.:]{0,20}(vytknutím|prvočís))		review	2027	1c	rozklad na součin (vytýkání v pořádku, vzorce OUT-27)
+(rozlo|rozklad)\w*[^.:;]{0,30}(užitím|pomocí|podle) vzorc|(užitím|pomocí|podle) vzorc\w*[^.:;]{0,30}(rozlo|rozklad)		fail	2027	1c	rozklad podle vzorce
+√\s*\(\s*\d+\s*/\s*\d+\s*\)|√\s*\d+\s*/\s*√|√\s*\d+\s*·\s*√		review	2027	1a	odmocnina zlomku nebo součinu
+absolutní hodnot		review	2027	1g	UNSURE-27
+promile|‰		review	2027	1g	UNSURE-27
+periodick|perioda		review	2027	1g	UNSURE-27 (periodické číslo; periodické děje v pořádku)
+těžnic		review	2027	3a	UNSURE-27
+samodružn		review	2027	3a	UNSURE-27

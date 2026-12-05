@@ -1,0 +1,456 @@
+{
+ "model": "claude-opus-5-5",
+ "system": "You compare a newly generated maths problem for the Czech 9th-grade entrance exam (CERMAT, M9) with a few candidate problems and judge, for each candidate, whether the new problem is too close to it. You are precise and literal; you judge only what is written.\n",
+ "prompt": "Compare the NEW problem with every candidate below, one by one.\n\nThe candidates are real tasks of published CERMAT tests. Their text was extracted from the PDF, so fractions, powers and roots are flattened (\"3 4\" may be 3/4, \"72\" may be 7²) and figure labels are mixed into the text; the solution line of each sub-item is clean.\n\nDescribe each pair on four layers:\n- situation: the setting, objects and roles (a shop discount on a lawnmower; robots filling a container). \"none\" when both are bare calculations with no story. A generic setting shared by many problems (a shop, a class of pupils, a trip) is \"similar\", not \"same\"; \"same\" means the specific story.\n- structure: the mathematical principle and solution path, i.e. what is given, what is unknown and how it is found. \"same\" when the same steps in the same order solve both; \"similar\" when the topic and type agree but the path differs (a different unknown, an extra or missing step, the relation reversed).\n- numbers: the givens and the result. \"same\" when the defining givens are equal (a different unit, order or one trivial change still counts as same); \"some\" when one or two numbers coincide; \"different\" otherwise. For bare calculations, an expression that differs only by reordered terms or one sign counts as same numbers.\n- question: what is asked and the answer format.\n- chain: true when the new problem repeats the candidate's distinctive chain of sub-questions (the same sequence of things asked about the same unusual mechanism) or its distinctive figure configuration, even with a new story and new numbers. Distinctive means particular to that candidate: a standard sequence that many problems of the topic share (e.g. scale, then a real distance, then a map distance; area, then perimeter of a common shape) is not a chain.\n\nVerdict for each pair:\n- copy: same structure together with the same situation, or with the same numbers, or chain is true; also a paraphrase, or when the new problem contains or gives away the answer of the candidate.\n- close: same structure in a new situation with new numbers, but unusually near (e.g. a rare situation reused with other numbers in a different structure, or most numbers shared with a different structure). Allowed, worth a note.\n- fine: anything else. Same topic, same format, same standard instruction wording, or the same structure in a genuinely new situation with new numbers is fine: the exam itself does that every year.\n\nReturn one entry per candidate, with the candidate id exactly as written in the square brackets, the closest sub-item if the candidate has several, and one short sentence of reason.\n\nNEW problem:\nZadání: Pan Novák si uložil do banky 80 000 Kč na jeden rok. Banka mu na konci roku připsala úrok s roční úrokovou mírou 2,5 %. Z úroku byla odečtena daň 15 %.\n\nKolik korun získal pan Novák na úroku po zdanění?\nOdpověď: 1700\nŘešení: 1. Úrok před zdaněním: 1 % z 80 000 Kč je 800 Kč, 2,5 % je 2,5 · 800 = 2 000 Kč. 2. Daň z úroku: 15 % z 2 000 Kč. 10 % je 200 Kč, 5 % je 100 Kč, celkem 300 Kč. 3. Úrok po zdanění: 2 000 − 300 = 1 700 Kč. Kontrola: po zdanění zůstane 85 % úroku, 0,85 · 2 000 = 1 700 Kč. Častá chyba: počítat daň 15 % z celého vkladu (to by bylo 12 000 Kč, víc než celý úrok), nebo zapomenout daň odečíst a odpovědět 2 000 Kč.\n\nCandidates:\n\n[M9-2024-A-16] (test 2024 A, úloha 16)\nText z PDF: \n  16.1 řešení: 20 000 · 1,135 = 22 700 Kč\n  16.2 řešení: úrok 2,5 % z 1 000 000 je 25 000 Kč; po dani zbude 85 %: 21 250 Kč\n  16.3 řešení: 20 000 · 0,9 · 1,1 = 19 800 Kč\n\n[M9-2024-B-16] (test 2024 B, úloha 16)\nText z PDF: \n  16.1 řešení: doprava desetina = 10 %, ubytování 60 %; lístek 100 − 70 = 30 %\n  16.2 řešení: sleva 500 Kč z 2 000 Kč je 25 %\n  16.3 řešení: 40 z 200 je 20 %\n\n[M9-2025-D-15] (test 2025 D, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Pan Zdeněk bydlí posledních pět osmin svého dosavadního života v Plzni, kam se přestěhoval, když mu bylo 27 let. Kolik let bydlí pan Zdeněk v Plzni? _____ 15.2 Ze tří škol v obci je nejstarší základní škola, která je v provozu již 84 let. Funguje tedy o 75 % delší dobu než gymnázium. Nejmladší školou je lyceum. Poměr doby fungování lycea a gymnázia je 2 ∶3. Kolik let funguje v obci lyceum? _____ 15.3 Součet věků dvojčat a jejich staršího bratra je 99 let. Každému z dvojčat je o 40 % méně let než jejich bratrovi. Kolik let je každému z dvojčat? _____ A) 22 let B) 27 let C) 32 let D) 45 let E) 48 let F) více než 48 let\n  15.1 řešení: před Plzní žil 3/8 života = 27 let, život 72 let; v Plzni 5/8 = 45 let\n  15.2 řešení: 84 je 175 % doby gymnázia: 84 : 1,75 = 48 let; lyceum 2/3 z toho: 32 let\n  15.3 řešení: bratr b, dvojče 0,6b: 2,2b = 99, b = 45; dvojče 27 let\n\n[M9-2022-C-15] (test 2022 C, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Když firma odvezla do spalovny 60 % odpadu, zbylo jí ještě 1 200 kg odpadu. Kolik kg odpadu firma odvezla do spalovny? _____ 15.2 Stejné dlaždice byly umístěny ve stejném počtu na dvou paletách. Již se prodaly dvě pětiny dlaždic z první palety a 10 % dlaždic z druhé palety. Hmotnost všech těchto prodaných dlaždic byla 750 kg. Kolik kg váží dosud neprodané dlaždice z obou palet? _____ 15.3 Ve sběrných surovinách vykoupili v létě 1 500 kg kovů, což je o 50 % více než na jaře a o 50 % méně než na podzim. O kolik kg kovů vykoupili na podzim více než na jaře? _____ A) 1 500 kg B) 1 800 kg C) 2 000 kg D) 2 100 kg E) 2 250 kg F) jiný počet kg\n  15.1 řešení: zbylo 40 % = 1 200 kg, celek 3 000 kg, odvezla 1 800 kg\n  15.2 řešení: 2/5 = 40 % jedné palety a 10 % druhé je dohromady polovina palety = 750 kg; obě palety 3 000 kg, neprodáno 2 250 kg\n  15.3 řešení: jaro 1 500 : 1,5 = 1 000 kg, podzim 1 500 : 0,5 = 3 000 kg; rozdíl 2 000 kg\n\n[M9-2022-B-15] (test 2022 B, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Včera stála sekačka 20 000 korun a dnes je její cena pouze 8 000 korun. O kolik procent byla snížena cena sekačky? _____ 15.2 První skupina poseče čtvrtinu louky a druhá skupina 60 % zbývající části louky. Poslední část louky zůstane neposečená. Kolik procent louky zůstane neposečeno? _____ 15.3 Nedávno byly zdraženy hřebíky. Částka, za kterou jsme dříve koupili 120 hřebíků, nyní vystačí jen na 80 hřebíků. O kolik procent byly hřebíky zdraženy? _____ A) méně než 30 % B) 30 % C) 40 % D) 50 % E) 60 % F) jiný počet procent\n  15.1 řešení: snížení o 12 000 z 20 000 je 60 %\n  15.2 řešení: zbývá 75 % louky, z toho 60 % je 45 %; neposečeno 100 − 25 − 45 = 30 %\n  15.3 řešení: za stejnou částku 80 místo 120 kusů: cena kusu je 120 : 80 = 1,5krát vyšší, o 50 %\n\n[M9-2022-D-15] (test 2022 D, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Do prosince roku 2020 prodělal covid-19 každý dvacátý Čech. Kolik procent Čechů prodělalo covid-19 do prosince roku 2020? _____ 15.2 Počet novorozenců tvořil v dubnu 26 25 počtu novorozenců v březnu. O kolik procent byl počet novorozenců v dubnu vyšší než v březnu? _____ 15.3 Teplá kapalina v nádobě po vychladnutí zmenšila svůj objem o 2 27 . O kolik procent byl objem teplé kapaliny větší než objem vychladlé _____ kapaliny? A) 4 % B) 5 % C) 6 % D) 7 % E) 8 % F) jiný počet procent\n  15.1 řešení: každý dvacátý je 1/20 = 5 %\n  15.2 řešení: 26/25 je o 1/25 více, tedy o 4 %\n  15.3 řešení: vychladlá má 25/27 objemu teplé; teplá je 27/25 vychladlé, o 2/25 = 8 % více\n\n[M9-2026-C-02] (test 2026 C, úloha 2)\nText z PDF: 2 Vypočtěte a výsledek zapište zlomkem v základním tvaru nebo celým číslem: 2.1 6 5 ∶9 15 −2 = 2.2 5 44 ⋅(−5,5) = 2.3 5 3 −3 5 8 7 ⋅14 5 = 3 celý postup řešení.\n  2.1 řešení: 6/5 · 15/9 − 2 = 2 − 2 = 0\n  2.2 řešení: 5,5 = 11/2; 5/44 · (−11/2) = −5/8\n  2.3 řešení: čitatel 25/15 − 9/15 = 16/15, jmenovatel 16/5; 16/15 · 5/16 = 1/3\n\n[M9-2022-C-06] (test 2022 C, úloha 6)\nText z PDF: V hruškovém království získal každý princ tolik zlatých hrušek, kolik si zasloužil. První princ získal nejméně hrušek. Druhý princ získal o třetinu více hrušek než první princ a třetí princ o 12 hrušek více než první princ. 6 Počet zlatých hrušek, které získal první princ, označíme 𝑥. 6.1 Vyjádřete výrazem s proměnnou 𝑥, kolik hrušek získal druhý princ. 6.2 Vyjádřete výrazem s proměnnou 𝑥, kolik hrušek získal třetí princ. 6.3 První a třetí princ získali dohromady dvakrát více hrušek než druhý princ. Vypočtěte, kolik hrušek získal první princ.\n  6.1 řešení: o třetinu více než x je 4x/3\n  6.2 řešení: x + 12\n  6.3 řešení: x + (x + 12) = 2 · 4x/3; 6x + 36 = 8x; x = 18\n\n[M9-2022-A-03] (test 2022 A, úloha 3)\nText z PDF: 3 Vypočtěte a výsledek zapište zlomkem v základním tvaru. 3.1 8 5 ⋅(5 6 ⋅7 10 −5 6) = 3.2 (4 5 −2 3) ⋅5 8 2 3 =\n  3.1 řešení: 8/5 · (7/12 − 10/12) = 8/5 · (−1/4) = −2/5\n  3.2 řešení: čitatel (12/15 − 10/15) · 5/8 = 1/12; 1/12 : 2/3 = 1/8\n\n[M9-2024-A-04] (test 2024 A, úloha 4)\nText z PDF: \n  4.1 řešení: nejdřív závorka: a − a/4 = 3a/4; (3a/4)² = 9a²/16\n  4.2 řešení: (3a)² − 4² = (3a − 4) · (3a + 4)\n  4.3 řešení: 2c − 3c² − 10 + 15c + 3c² − 7c = 10c − 10 = 10 · (c − 1)\n\n[M9-2023-B-02] (test 2023 B, úloha 2)\nText z PDF: Třídenní lyžařská permanentka je o 150 % dražší než jednodenní permanentka. Jednodenní permanentka stojí 600 korun. 2 Vypočtěte, 2.1 kolikrát více se zaplatí za třídenní permanentku než za jednodenní permanentku, 2.2 o kolik korun jsou 3 jednodenní permanentky dražší než 1 třídenní permanentka.\n  2.1 řešení: o 150 % dražší je 250 % ceny, tedy 2,5krát\n  2.2 řešení: třídenní 600 · 2,5 = 1 500 Kč, tři jednodenní 1 800 Kč; o 300 Kč\n\n[M9-2024-B-03] (test 2024 B, úloha 3)\nText z PDF: \n  3.1 řešení: 25/12 · (−8/15) = −10/9\n  3.2 řešení: čitatel 5/9 − 5/2 = −35/18, jmenovatel 8/12 + 2/12 − 7/12 = 1/4; −35/18 · 4 = −70/9\n",
+ "schema_sha": "a1da2f98a69aaec86bc9ee334d58ae3cd70672179407dd4ac1963906b39fc198",
+ "output": {
+  "pairs": [
+   {
+    "candidate": "M9-2024-A-16",
+    "item": "16.2",
+    "situation": "same",
+    "structure": "same",
+    "numbers": "some",
+    "question": "same",
+    "chain": false,
+    "verdict": "copy",
+    "reason": "Both are a bank deposit with 2.5 % annual interest taxed at 15 %, asking for the interest after tax; only the deposit amount differs (1 000 000 vs 80 000)."
+   },
+   {
+    "candidate": "M9-2024-B-16",
+    "item": "16.2",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "These are simple 'what percentage is the part' questions, not interest that is then reduced by tax."
+   },
+   {
+    "candidate": "M9-2025-D-15",
+    "item": "15.2",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "These are age and duration problems using fractions and percentages, with no bank interest or tax."
+   },
+   {
+    "candidate": "M9-2022-C-15",
+    "item": "15.1",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "These are waste-weight percentage problems where you find the whole from a part, not interest after tax."
+   },
+   {
+    "candidate": "M9-2022-B-15",
+    "item": "15.1",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "These ask for a percentage change in a price or a remaining share, unrelated to taxed bank interest."
+   },
+   {
+    "candidate": "M9-2022-D-15",
+    "item": "15.1",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "These convert fractions to percentages and compare them, with no bank interest."
+   },
+   {
+    "candidate": "M9-2026-C-02",
+    "item": "",
+    "situation": "none",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "This is a bare calculation with fractions."
+   },
+   {
+    "candidate": "M9-2022-C-06",
+    "item": "",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "This is an algebraic word problem solved with a linear equation about pears."
+   },
+   {
+    "candidate": "M9-2022-A-03",
+    "item": "",
+    "situation": "none",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "This is a bare calculation with fractions."
+   },
+   {
+    "candidate": "M9-2024-A-04",
+    "item": "",
+    "situation": "none",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "This is about simplifying algebraic expressions and factorising."
+   },
+   {
+    "candidate": "M9-2023-B-02",
+    "item": "2.2",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "This is a ski-pass price that is a percentage higher than another, compared in korunas, not interest after tax."
+   },
+   {
+    "candidate": "M9-2024-B-03",
+    "item": "",
+    "situation": "none",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "This is a bare calculation with fractions."
+   }
+  ]
+ },
+ "reply": {
+  "duration_api_ms": 11387,
+  "stop_reason": "tool_use",
+  "session_id": "39455856-ccb6-4285-882d-1cd4a5b48b9e",
+  "total_cost_usd": 0.080612,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 6923,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 1261,
+   "output_tokens_details": {
+    "thinking_tokens": 100
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6923,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1261,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 6923,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6923
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 1261,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 6923,
+    "webSearchRequests": 0,
+    "costUSD": 0.080612,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 100,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 6923,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"pairs\":[{\"candidate\":\"M9-2024-A-16\",\"item\":\"16.2\",\"situation\":\"same\",\"structure\":\"same\",\"numbers\":\"some\",\"question\":\"same\",\"chain\":false,\"verdict\":\"copy\",\"reason\":\"Both are a bank deposit with 2.5 % annual interest taxed at 15 %, asking for the interest after tax; only the deposit amount differs (1 000 000 vs 80 000).\"},{\"candidate\":\"M9-2024-B-16\",\"item\":\"16.2\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"These are simple 'what percentage is the part' questions, not interest that is then reduced by tax.\"},{\"candidate\":\"M9-2025-D-15\",\"item\":\"15.2\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"These are age and duration problems using fractions and percentages, with no bank interest or tax.\"},{\"candidate\":\"M9-2022-C-15\",\"item\":\"15.1\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"These are waste-weight percentage problems where you find the whole from a part, not interest after tax.\"},{\"candidate\":\"M9-2022-B-15\",\"item\":\"15.1\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"These ask for a percentage change in a price or a remaining share, unrelated to taxed bank interest.\"},{\"candidate\":\"M9-2022-D-15\",\"item\":\"15.1\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"These convert fractions to percentages and compare them, with no bank interest.\"},{\"candidate\":\"M9-2026-C-02\",\"item\":\"\",\"situation\":\"none\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"This is a bare calculation with fractions.\"},{\"candidate\":\"M9-2022-C-06\",\"item\":\"\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"This is an algebraic word problem solved with a linear equation about pears.\"},{\"candidate\":\"M9-2022-A-03\",\"item\":\"\",\"situation\":\"none\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"This is a bare calculation with fractions.\"},{\"candidate\":\"M9-2024-A-04\",\"item\":\"\",\"situation\":\"none\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"This is about simplifying algebraic expressions and factorising.\"},{\"candidate\":\"M9-2023-B-02\",\"item\":\"2.2\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"This is a ski-pass price that is a percentage higher than another, compared in korunas, not interest after tax.\"},{\"candidate\":\"M9-2024-B-03\",\"item\":\"\",\"situation\":\"none\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"This is a bare calculation with fractions.\"}]}",
+  "structured_output": {
+   "pairs": [
+    {
+     "candidate": "M9-2024-A-16",
+     "item": "16.2",
+     "situation": "same",
+     "structure": "same",
+     "numbers": "some",
+     "question": "same",
+     "chain": false,
+     "verdict": "copy",
+     "reason": "Both are a bank deposit with 2.5 % annual interest taxed at 15 %, asking for the interest after tax; only the deposit amount differs (1 000 000 vs 80 000)."
+    },
+    {
+     "candidate": "M9-2024-B-16",
+     "item": "16.2",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "These are simple 'what percentage is the part' questions, not interest that is then reduced by tax."
+    },
+    {
+     "candidate": "M9-2025-D-15",
+     "item": "15.2",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "These are age and duration problems using fractions and percentages, with no bank interest or tax."
+    },
+    {
+     "candidate": "M9-2022-C-15",
+     "item": "15.1",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "These are waste-weight percentage problems where you find the whole from a part, not interest after tax."
+    },
+    {
+     "candidate": "M9-2022-B-15",
+     "item": "15.1",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "These ask for a percentage change in a price or a remaining share, unrelated to taxed bank interest."
+    },
+    {
+     "candidate": "M9-2022-D-15",
+     "item": "15.1",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "These convert fractions to percentages and compare them, with no bank interest."
+    },
+    {
+     "candidate": "M9-2026-C-02",
+     "item": "",
+     "situation": "none",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "This is a bare calculation with fractions."
+    },
+    {
+     "candidate": "M9-2022-C-06",
+     "item": "",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "This is an algebraic word problem solved with a linear equation about pears."
+    },
+    {
+     "candidate": "M9-2022-A-03",
+     "item": "",
+     "situation": "none",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "This is a bare calculation with fractions."
+    },
+    {
+     "candidate": "M9-2024-A-04",
+     "item": "",
+     "situation": "none",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "This is about simplifying algebraic expressions and factorising."
+    },
+    {
+     "candidate": "M9-2023-B-02",
+     "item": "2.2",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "This is a ski-pass price that is a percentage higher than another, compared in korunas, not interest after tax."
+    },
+    {
+     "candidate": "M9-2024-B-03",
+     "item": "",
+     "situation": "none",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "This is a bare calculation with fractions."
+    }
+   ]
+  },
+  "ttft_ms": 4164,
+  "type": "result",
+  "duration_ms": 12463,
+  "uuid": "0d3057c4-703a-450d-ba19-7348af3e8732",
+  "ttft_stream_ms": 2708,
+  "time_to_request_ms": 1069,
+  "time_to_request_phases_ms": {
+   "other": 3,
+   "system_prompt": 0,
+   "resume_other": 0,
+   "process_user_input": 2,
+   "input_attachments": 10,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 1,
+   "init_message": 1,
+   "init_frame_send": 0,
+   "engine_pickup": 0,
+   "loop_entry": 2,
+   "message_prep": 0,
+   "model_config_wait": 0,
+   "autocompact": 1,
+   "request_announcements": 2,
+   "query_setup": 0,
+   "model_gates": 1039,
+   "tool_schema_build": 2,
+   "message_normalization": 1,
+   "client_creation": 2,
+   "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 3,
+  "time_to_request_cpu_ms": 107,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 8,
+   "cpu_ms": 15,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 1,
+   "ambient_wait_ms": 8,
+   "render_ms": 0,
+   "producers": 41,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 1,
+   "placement_ms": 1,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 1,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 7,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 1,
+   "headers_ms": 0,
+   "cache_break_record_ms": 0,
+   "plans_ms": 1,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 0,
+   "record_attempt_ms": 0,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 2709,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T00:46:56.403Z"
+ }
+}

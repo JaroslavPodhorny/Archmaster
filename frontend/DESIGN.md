@@ -210,8 +210,12 @@ Use the shared piece when one exists; if two features need something new, it goe
   font size and room of its place and has the figure drawn for them, with the app's look from
   `shared/figureLook.ts` (app font, theme tokens) unless the feature passes its own; nothing is scaled.
   The design rules (sizes in em, spacing in quarter-em steps, lines as dark as the letters, hierarchy
-  by tone not weight, two text sizes) are written out in `backend/core/figures/design.py`. In a quiz the
-  labels are 1.15 x the body text, in a `rounded-xl border-line` frame (`px-4 py-5`).
+  by tone not weight, two text sizes) are written out in `backend/core/figures/design.py`. A figure draws its
+  own frame (rounded, `line` grey, as the app's bordered boxes) with its starting text inside, beside or
+  above the drawing as in the tests; do not wrap it in another border. A figure with a starting text comes before the
+  question, as in the tests. Problem texts use the figures' markup (`*ABC*` a name in italic, `**slovo**`
+  semibold); show them through `shared/RichText.tsx`. In a quiz the labels are 1.05 x
+  the body text before the figure's own fluid scale.
 
 ## 5. Responsive rules
 

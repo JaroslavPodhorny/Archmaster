@@ -1,0 +1,31 @@
+# Map topic (analysis/data/m9_mapa.md) -> the tree's topics and skills (m9_topic_tree.json) it covers.
+# A tree id stands for itself and everything under it. Used by the generator's copy check to find the
+# real items of a map topic: an item belongs to a map topic when its main skill (first in principy) or
+# second skill falls under one of the listed ids. Written 5 December 2026 for the copy check.
+map_topic	tree_ids
+cisla	POC.VYR.zaporna POC.VYR.desetinna POC.VYR.zaokrouhleni POC.VYR.osa POC.VYR.absolutni POC.VYR.odhady
+delitelnost	POC.DEL
+zlomky	POC.ZLOM.kraceni POC.ZLOM.scitani POC.ZLOM.nasobeni POC.ZLOM.slozeny POC.ZLOM.desetinna POC.ZLOM.smisene POC.ZLOM.porovnani POC.VYR.periodicke VZT.CAST VZT.NEZ.o-zlomek
+mocniny	POC.VYR.mocnina POC.VYR.odmocnina POC.ZLOM.mocnina
+vyrazy-ciselne	POC.VYR.poradi POC.VYR.slovy
+pomer	VZT.POM.pomer VZT.POM.deleni VZT.POM.postupny
+procenta	VZT.PROC
+vyrazy	ALG.VYR
+rovnice	ALG.ROV
+slovni-ulohy	VZT.SLOV VZT.NEZ.okolik-kolikrat VZT.NEZ.obraceni
+jednotky	POC.JED.delka POC.JED.obsah POC.JED.objem POC.JED.hmotnost POC.JED.cas
+umernost	VZT.POM.prima VZT.POM.neprima VZT.POM.prace VZT.POM.pohyb VZT.POM.smesi VZT.POM.graf
+meritko	VZT.POM.meritko VZT.POM.obsah-meritko
+data	DAT
+uhly	GEO.UHLY POC.JED.uhel
+utvary	KON.VLAST
+obsahy	GEO.ROV
+pythagoras	GEO.PYT
+kruh	GEO.KRUH
+telesa	GEO.TEL.hrany GEO.TEL.kvadr-objem GEO.TEL.kvadr-povrch GEO.TEL.hranol-objem GEO.TEL.hranol-povrch GEO.TEL.valec-objem GEO.TEL.valec-povrch GEO.TEL.zpetne GEO.TEL.sit GEO.TEL.nacrt GEO.TEL.jehlan GEO.TEL.koule
+konstrukce	KON.ZAKL.kolmice KON.ZAKL.rovnobezka KON.ZAKL.osa-usecky KON.ZAKL.kruznice KON.ZAKL.uhel KON.ZAKL.prenos-uhlu KON.ZAKL.opsana KON.ZAKL.tecna KON.ROZBOR
+soumernost	KON.ZAKL.stredova KON.ZAKL.osova KON.ZAKL.obraz-utvaru KON.VLAST.osy
+usudek	ZAK.USUDEK.periody VZT.SLOV.usudek VZT.SLOV.cela-cisla
+zakonitosti	ZAK.RADA
+kombinatorika	ZAK.USUDEK.vsechna
+prostor	GEO.TEL.slepena GEO.TEL.krychlicky GEO.TEL.pohledy GEO.TEL.sit

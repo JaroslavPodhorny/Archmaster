@@ -1,0 +1,456 @@
+{
+ "model": "claude-opus-5-5",
+ "system": "You compare a newly generated maths problem for the Czech 9th-grade entrance exam (CERMAT, M9) with a few candidate problems and judge, for each candidate, whether the new problem is too close to it. You are precise and literal; you judge only what is written.\n",
+ "prompt": "Compare the NEW problem with every candidate below, one by one.\n\nThe candidates are real tasks of published CERMAT tests. Their text was extracted from the PDF, so fractions, powers and roots are flattened (\"3 4\" may be 3/4, \"72\" may be 7²) and figure labels are mixed into the text; the solution line of each sub-item is clean.\n\nDescribe each pair on four layers:\n- situation: the setting, objects and roles (a shop discount on a lawnmower; robots filling a container). \"none\" when both are bare calculations with no story. A generic setting shared by many problems (a shop, a class of pupils, a trip) is \"similar\", not \"same\"; \"same\" means the specific story.\n- structure: the mathematical principle and solution path, i.e. what is given, what is unknown and how it is found. \"same\" when the same steps in the same order solve both; \"similar\" when the topic and type agree but the path differs (a different unknown, an extra or missing step, the relation reversed).\n- numbers: the givens and the result. \"same\" when the defining givens are equal (a different unit, order or one trivial change still counts as same); \"some\" when one or two numbers coincide; \"different\" otherwise. For bare calculations, an expression that differs only by reordered terms or one sign counts as same numbers.\n- question: what is asked and the answer format.\n- chain: true when the new problem repeats the candidate's distinctive chain of sub-questions (the same sequence of things asked about the same unusual mechanism) or its distinctive figure configuration, even with a new story and new numbers. Distinctive means particular to that candidate: a standard sequence that many problems of the topic share (e.g. scale, then a real distance, then a map distance; area, then perimeter of a common shape) is not a chain.\n\nVerdict for each pair:\n- copy: same structure together with the same situation, or with the same numbers, or chain is true; also a paraphrase, or when the new problem contains or gives away the answer of the candidate.\n- close: same structure in a new situation with new numbers, but unusually near (e.g. a rare situation reused with other numbers in a different structure, or most numbers shared with a different structure). Allowed, worth a note.\n- fine: anything else. Same topic, same format, same standard instruction wording, or the same structure in a genuinely new situation with new numbers is fine: the exam itself does that every year.\n\nReturn one entry per candidate, with the candidate id exactly as written in the square brackets, the closest sub-item if the candidate has several, and one short sentence of reason.\n\nNEW problem:\nZadání: Cena trička se nejprve zvýšila o 20 %. Později ve výprodeji se tato nová cena snížila o 25 %. Po obou změnách stojí tričko 270 Kč.\n\nKteré z následujících tvrzení je **pravdivé**?\n  A) Původní cena trička byla nižší než 280 Kč.\n  B) Po zdražení stálo tričko 340 Kč.\n  C) Výsledná cena je o 5 % nižší než původní cena.\n  D) Výprodejová sleva činila 90 Kč.\n  E) Kdyby se cena po výprodeji opět zvýšila o 10 %, byla by stejná jako původní cena.\nOdpověď: D\nŘešení: Označme původní cenu x. 1. Po zdražení o 20 %: 1,2x. Po slevě o 25 %: 0,75 · 1,2x = 0,9x. 2. 0,9x = 270, tedy x = 300 Kč. 3. Cena po zdražení: 1,2 · 300 = 360 Kč. Sleva: 25 % z 360 Kč = 90 Kč. Kontrola: 360 − 90 = 270 Kč. ✓ Tvrzení postupně: A) 300 Kč není méně než 280 Kč, neplatí. B) Po zdražení 360 Kč, ne 340 Kč, neplatí. C) 0,9x znamená pokles o 10 %, ne o 5 %, neplatí. D) Sleva 90 Kč, **platí**. E) 270 · 1,1 = 297 Kč ≠ 300 Kč, neplatí. Častá chyba: procenta po sobě jen sečíst (+20 % − 25 % = −5 %). Druhá změna se ale počítá z jiného základu (z 360 Kč, ne z 300 Kč), proto se změny musí násobit.\n\nCandidates:\n\n[M9-2024-D-02] (test 2024 D, úloha 2)\nText z PDF: 2 Reproduktory byly před Vánocemi zlevněny z původní ceny o 150 korun, což bylo 15 % původní ceny. Po Vánocích je prodejce zlevnil ještě o 200 korun z nové ceny. O kolik procent byla konečná cena nižší než cena původní?\n  2 řešení: 150 Kč je 15 %, původní cena 1 000 Kč; konečná 1 000 − 150 − 200 = 650 Kč; nižší o 350 z 1 000, o 35 %\n\n[M9-2023-A-15] (test 2023 A, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 V roce 2020 firma vyrobila 250 výrobků. Jak v roce 2021, tak v roce 2022 vyrobila firma vždy o 20 % výrobků více než v předchozím roce. Kolik výrobků vyrobila firma v roce 2022? _____ 15.2 Roman i Jana jezdili během dovolené na kole. Roman ujel 400 km, což bylo o čtvrtinu více, než ujela Jana. Kolik km ujela na kole během dovolené Jana? _____ 15.3 Firma během krize propouštěla zaměstnance, takže jich měla na konci krize o 40 % méně než před krizí. Když firma po odeznění krize přijala 42 nových zaměstnanců, měla jich o 25 % více než na konci krize. Kolik zaměstnanců měla firma před krizí? _____ A) 280 B) 300 C) 320 D) 350 E) 360 F) jiný počet\n  15.1 řešení: 250 · 1,2 · 1,2 = 360\n  15.2 řešení: 400 je 5/4 Janiny vzdálenosti: 400 : 5 · 4 = 320 km\n  15.3 řešení: 42 je 25 % stavu na konci krize, ten je 168; 168 je 60 % stavu před krizí: 168 : 0,6 = 280\n\n[M9-2026-C-15] (test 2026 C, úloha 15)\nText z PDF: Každý z 80 prvňáků dostal školní sadu. Všechny tyto sady dohromady stály 36 000 korun. Školní sada pro prvňáky obsahuje slabikář a balíček na malování s temperami a pastelkami. 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Každý prvňák zaplatil za školní sadu 90 korun a zbytek její ceny uhradila škola. Kolik procent z ceny sady pro prvňáky uhradila škola? _____ 15.2 Poměr ceny temper ku ceně pastelek byl 3 ∶2. O kolik procent byla cena temper vyšší než cena pastelek? _____ 15.3 Cena slabikáře byla o 50 korun vyšší než cena balíčku na malování. O kolik procent byla cena slabikáře vyšší než cena balíčku na malování? _____ A) 20 % B) 25 % C) 30 % D) 40 % E) 50 % F) více než 50 %\n  15.1 řešení: sada 36 000 : 80 = 450 Kč; škola 360 ze 450, to je 80 %\n  15.2 řešení: 3 díly proti 2: o polovinu, tedy o 50 % více\n  15.3 řešení: balíček (450 − 50) : 2 = 200 Kč, slabikář 250 Kč; 50 z 200 je 25 %\n\n[M9-2024-D-07] (test 2024 D, úloha 7)\nText z PDF: V restauraci nabízejí tři různá obědová menu (polévku, hlavní jídlo a nápoj) označená písmeny A, B a C. Do restaurace přijely tři skupiny turistů po dvaceti lidech. V tabulce jsou uvedeny obědy, které si jednotlivé skupiny objednaly, a kolik za ně zaplatily. Počet obědů Celková cena za obědy A B C skupina 1 20 0 0 4 000 Kč skupina 2 10 10 0 4 800 Kč skupina 3 5 5 10 5 400 Kč 7 7.1 Jaká byla cena oběda B? 7.2 Jaká byla cena oběda C?\n  7.1 řešení: A stojí 4 000 : 20 = 200 Kč; 10 · 200 + 10 · B = 4 800, B = 280 Kč\n  7.2 řešení: 5 · 200 + 5 · 280 + 10 · C = 5 400, C = 300 Kč\n\n[M9-2022-B-15] (test 2022 B, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Včera stála sekačka 20 000 korun a dnes je její cena pouze 8 000 korun. O kolik procent byla snížena cena sekačky? _____ 15.2 První skupina poseče čtvrtinu louky a druhá skupina 60 % zbývající části louky. Poslední část louky zůstane neposečená. Kolik procent louky zůstane neposečeno? _____ 15.3 Nedávno byly zdraženy hřebíky. Částka, za kterou jsme dříve koupili 120 hřebíků, nyní vystačí jen na 80 hřebíků. O kolik procent byly hřebíky zdraženy? _____ A) méně než 30 % B) 30 % C) 40 % D) 50 % E) 60 % F) jiný počet procent\n  15.1 řešení: snížení o 12 000 z 20 000 je 60 %\n  15.2 řešení: zbývá 75 % louky, z toho 60 % je 45 %; neposečeno 100 − 25 − 45 = 30 %\n  15.3 řešení: za stejnou částku 80 místo 120 kusů: cena kusu je 120 : 80 = 1,5krát vyšší, o 50 %\n\n[M9-2024-B-16] (test 2024 B, úloha 16)\nText z PDF: \n  16.1 řešení: doprava desetina = 10 %, ubytování 60 %; lístek 100 − 70 = 30 %\n  16.2 řešení: sleva 500 Kč z 2 000 Kč je 25 %\n  16.3 řešení: 40 z 200 je 20 %\n\n[M9-2025-B-11] (test 2025 B, úloha 11)\nText z PDF: V zahradě se pěstuje 6 druhů rostlin. Diagram udává, jakou část osázené plochy zahrady zabírají jednotlivé druhy rostlin. V každé části zahrady se pěstuje pouze jeden druh rostlin. Magnolie zabírají plochu o rozloze 20 m2. V některých výsečích diagramu je uvedena velikost úhlu, který příslušnou výseč vymezuje. 11 Rozhodněte o každém z následujících tvrzení (11.1–11.3), zda je pravdivé (A), či nikoli (N). A N 11.1 Jabloně zabírají o 15 m2 větší plochu, než zabírají magnolie. 11.2 Levandule a bazalka dohromady zabírají 1,5krát větší plochu než hortenzie. 11.3 Růže zabírají plochu menší než 30 m2. 60° 105° 30° 60° 15° Magnolie Jabloň Růže Hortenzie Levandule Bazalka\n  11.1 řešení: 60° je 20 m², 15° je 5 m²; jabloň 105° je 35 m², o 15 m² více; A\n  11.2 řešení: levandule a bazalka 75°, hortenzie 30°: 2,5krát, ne 1,5krát; N\n  11.3 řešení: růže 360° − 270° = 90°, to je 30 m², ne méně; N\n\n[M9-2023-D-15] (test 2023 D, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Letos se na gymnázium přihlásilo 420 uchazečů, což je o 40 % více, než se jich přihlásilo loni. Kolik uchazečů se na gymnázium přihlásilo loni? _____ 15.2 On-line kurzu českého jazyka se zúčastnilo 180 žáků, což je o 25 % méně, než se jich zúčastnilo on-line kurzu matematiky. Kolik žáků se zúčastnilo on-line kurzu matematiky? _____ 15.3 Včera navštívilo plavecký bazén celkem 680 dospělých, mezi nimiž bylo mužů o 30 % méně než žen. Kolik mužů včera navštívilo plavecký bazén? _____ A) méně než 240 B) 240 C) 260 D) 280 E) 300 F) více než 300\n  15.1 řešení: 420 : 1,4 = 300\n  15.2 řešení: 180 : 0,75 = 240\n  15.3 řešení: ženy x, muži 0,7x: 1,7x = 680, x = 400; mužů 280\n\n[M9-2026-A-05] (test 2026 A, úloha 5)\nText z PDF: Větší sud má o třetinu větší objem než menší sud. Objem většího sudu je 360 litrů. 5 Vypočtěte v litrech objem menšího sudu.\n  5 řešení: 360 l je 4/3 menšího sudu: 360 : 4 · 3 = 270 l\n\n[M9-2025-A-04] (test 2025 A, úloha 4)\nText z PDF: 4 Řešte rovnici: 4.1 7 ⋅(4 7 −𝑥 10) −5 ⋅( 𝑥 25 −16 5 ) = 1 10 𝑥 4.2 𝑦−(𝑦+ 5) ⋅0,1 = 0,9𝑦+ 0,5\n  4.1 řešení: 4 − 7x/10 − x/5 + 16 = x/10; · 10: 200 − 7x − 2x = x; x = 20\n  4.2 řešení: 0,9y − 0,5 = 0,9y + 0,5; −0,5 = 0,5 neplatí; rovnice nemá řešení\n\n[M9-2026-B-06] (test 2026 B, úloha 6)\nText z PDF: Na vánočním jarmarku prodávali ve stánku pouze čaj a punč. Čaj prodávali za 40 korun a cena punče byla o 75 % vyšší než cena čaje. 6 6.1 Vypočtěte v korunách cenu jednoho punče. 6.2 Počet čajů, které dnes ve stánku prodali, označíme 𝑥. Vyjádřete výrazem s proměnnou 𝑥, kolik korun dnes ve stánku utržili za všechny prodané čaje. 6.3 Ve stánku dnes prodali celkem 510 nápojů a utržili za ně dohromady 29 700 korun. Vypočtěte, kolik čajů prodali dnes ve stánku.\n  6.1 řešení: 40 · 1,75 = 70 Kč\n  6.2 řešení: 40x\n  6.3 řešení: punčů 510 − x: 40x + 70 · (510 − x) = 29 700; −30x = −6 000; x = 200\n\n[M9-2023-C-15] (test 2023 C, úloha 15)\nText z PDF: 15 Přiřaďte ke každé úloze (15.1–15.3) odpovídající výsledek (A–F). 15.1 Encyklopedie má o 25 % více stran než atlas, který má 200 stran. Kolik stran má encyklopedie? _____ 15.2 Róza čte knihu, která má 500 stran. Počet stran, které Róza již přečetla, je o 50 % větší než počet stran, které dosud nepřečetla. Kolik stran knihy Róza dosud nepřečetla? _____ 15.3 V knihovně jsou některé knihy psané německy, jiné anglicky a ostatní česky. Německy psaných je 30 knih, což je 10 % všech knih v knihovně. Anglicky psané knihy tvoří pětinu všech knih v knihovně. Kolik je v knihovně česky psaných knih? _____ A) méně než 210 B) 210 C) 220 D) 240 E) 250 F) jiný počet\n  15.1 řešení: 200 · 1,25 = 250\n  15.2 řešení: nepřečetla x, přečetla 1,5x: 2,5x = 500, x = 200\n  15.3 řešení: 30 je 10 %, všech 300; anglicky 60; česky 300 − 30 − 60 = 210\n",
+ "schema_sha": "a1da2f98a69aaec86bc9ee334d58ae3cd70672179407dd4ac1963906b39fc198",
+ "output": {
+  "pairs": [
+   {
+    "candidate": "M9-2024-D-02",
+    "item": "2",
+    "situation": "similar",
+    "structure": "similar",
+    "numbers": "different",
+    "question": "similar",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "Both have two price changes in a row, but the candidate uses fixed koruna discounts and asks for the overall percent, while the new problem works backwards from the final price using percentages that multiply."
+   },
+   {
+    "candidate": "M9-2023-A-15",
+    "item": "15.3",
+    "situation": "different",
+    "structure": "similar",
+    "numbers": "some",
+    "question": "similar",
+    "chain": false,
+    "verdict": "close",
+    "reason": "15.3 also works back to the original value from two successive percentage changes, and the 20 %, 25 %, 280, 300 and 360 from this task all show up in the new problem, though the setting and the solution path differ."
+   },
+   {
+    "candidate": "M9-2026-C-15",
+    "item": "15.3",
+    "situation": "similar",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate asks for percentage comparisons of prices in a school kit, not a chain of percentage changes worked backwards."
+   },
+   {
+    "candidate": "M9-2024-D-07",
+    "item": "7.2",
+    "situation": "similar",
+    "structure": "different",
+    "numbers": "some",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate is a lunch-price system solved from a table; the 280 and 300 matching the new problem is a coincidence."
+   },
+   {
+    "candidate": "M9-2022-B-15",
+    "item": "15.1",
+    "situation": "similar",
+    "structure": "different",
+    "numbers": "different",
+    "question": "similar",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate asks for a single percent decrease from two given prices, with no chain of changes."
+   },
+   {
+    "candidate": "M9-2024-B-16",
+    "item": "16.2",
+    "situation": "similar",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate's items are simple percent-of-whole calculations."
+   },
+   {
+    "candidate": "M9-2025-B-11",
+    "item": "11.1",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate is about a pie chart of plant areas; the only shared feature is judging statements as true or false."
+   },
+   {
+    "candidate": "M9-2023-D-15",
+    "item": "15.1",
+    "situation": "different",
+    "structure": "similar",
+    "numbers": "some",
+    "question": "similar",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate reverses one percentage change at a time (420 : 1.4 = 300, 180 : 0.75), whereas the new problem reverses two changes combined."
+   },
+   {
+    "candidate": "M9-2026-A-05",
+    "item": "5",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "some",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate finds a barrel volume from a fraction relation; the shared 270 and 360 are coincidental."
+   },
+   {
+    "candidate": "M9-2025-A-04",
+    "item": "4.2",
+    "situation": "none",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate is bare equation solving, not a percentage word problem."
+   },
+   {
+    "candidate": "M9-2026-B-06",
+    "item": "6.1",
+    "situation": "similar",
+    "structure": "different",
+    "numbers": "different",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate has one percentage increase and then a revenue equation, with no chain of changes."
+   },
+   {
+    "candidate": "M9-2023-C-15",
+    "item": "15.1",
+    "situation": "different",
+    "structure": "different",
+    "numbers": "some",
+    "question": "different",
+    "chain": false,
+    "verdict": "fine",
+    "reason": "The candidate's items are percent-more and part-whole comparisons about books, not successive price changes."
+   }
+  ]
+ },
+ "reply": {
+  "duration_api_ms": 17627,
+  "stop_reason": "tool_use",
+  "session_id": "a69ffe9d-399a-4252-812d-7fb63eb7593e",
+  "total_cost_usd": 0.098688,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 7800,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 1814,
+   "output_tokens_details": {
+    "thinking_tokens": 494
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7800,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1814,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 7800,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 7800
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 1814,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 7800,
+    "webSearchRequests": 0,
+    "costUSD": 0.098688,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 494,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 7800,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"pairs\":[{\"candidate\":\"M9-2024-D-02\",\"item\":\"2\",\"situation\":\"similar\",\"structure\":\"similar\",\"numbers\":\"different\",\"question\":\"similar\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"Both have two price changes in a row, but the candidate uses fixed koruna discounts and asks for the overall percent, while the new problem works backwards from the final price using percentages that multiply.\"},{\"candidate\":\"M9-2023-A-15\",\"item\":\"15.3\",\"situation\":\"different\",\"structure\":\"similar\",\"numbers\":\"some\",\"question\":\"similar\",\"chain\":false,\"verdict\":\"close\",\"reason\":\"15.3 also works back to the original value from two successive percentage changes, and the 20 %, 25 %, 280, 300 and 360 from this task all show up in the new problem, though the setting and the solution path differ.\"},{\"candidate\":\"M9-2026-C-15\",\"item\":\"15.3\",\"situation\":\"similar\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate asks for percentage comparisons of prices in a school kit, not a chain of percentage changes worked backwards.\"},{\"candidate\":\"M9-2024-D-07\",\"item\":\"7.2\",\"situation\":\"similar\",\"structure\":\"different\",\"numbers\":\"some\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate is a lunch-price system solved from a table; the 280 and 300 matching the new problem is a coincidence.\"},{\"candidate\":\"M9-2022-B-15\",\"item\":\"15.1\",\"situation\":\"similar\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"similar\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate asks for a single percent decrease from two given prices, with no chain of changes.\"},{\"candidate\":\"M9-2024-B-16\",\"item\":\"16.2\",\"situation\":\"similar\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate's items are simple percent-of-whole calculations.\"},{\"candidate\":\"M9-2025-B-11\",\"item\":\"11.1\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate is about a pie chart of plant areas; the only shared feature is judging statements as true or false.\"},{\"candidate\":\"M9-2023-D-15\",\"item\":\"15.1\",\"situation\":\"different\",\"structure\":\"similar\",\"numbers\":\"some\",\"question\":\"similar\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate reverses one percentage change at a time (420 : 1.4 = 300, 180 : 0.75), whereas the new problem reverses two changes combined.\"},{\"candidate\":\"M9-2026-A-05\",\"item\":\"5\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"some\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate finds a barrel volume from a fraction relation; the shared 270 and 360 are coincidental.\"},{\"candidate\":\"M9-2025-A-04\",\"item\":\"4.2\",\"situation\":\"none\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate is bare equation solving, not a percentage word problem.\"},{\"candidate\":\"M9-2026-B-06\",\"item\":\"6.1\",\"situation\":\"similar\",\"structure\":\"different\",\"numbers\":\"different\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate has one percentage increase and then a revenue equation, with no chain of changes.\"},{\"candidate\":\"M9-2023-C-15\",\"item\":\"15.1\",\"situation\":\"different\",\"structure\":\"different\",\"numbers\":\"some\",\"question\":\"different\",\"chain\":false,\"verdict\":\"fine\",\"reason\":\"The candidate's items are percent-more and part-whole comparisons about books, not successive price changes.\"}]}",
+  "structured_output": {
+   "pairs": [
+    {
+     "candidate": "M9-2024-D-02",
+     "item": "2",
+     "situation": "similar",
+     "structure": "similar",
+     "numbers": "different",
+     "question": "similar",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "Both have two price changes in a row, but the candidate uses fixed koruna discounts and asks for the overall percent, while the new problem works backwards from the final price using percentages that multiply."
+    },
+    {
+     "candidate": "M9-2023-A-15",
+     "item": "15.3",
+     "situation": "different",
+     "structure": "similar",
+     "numbers": "some",
+     "question": "similar",
+     "chain": false,
+     "verdict": "close",
+     "reason": "15.3 also works back to the original value from two successive percentage changes, and the 20 %, 25 %, 280, 300 and 360 from this task all show up in the new problem, though the setting and the solution path differ."
+    },
+    {
+     "candidate": "M9-2026-C-15",
+     "item": "15.3",
+     "situation": "similar",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate asks for percentage comparisons of prices in a school kit, not a chain of percentage changes worked backwards."
+    },
+    {
+     "candidate": "M9-2024-D-07",
+     "item": "7.2",
+     "situation": "similar",
+     "structure": "different",
+     "numbers": "some",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate is a lunch-price system solved from a table; the 280 and 300 matching the new problem is a coincidence."
+    },
+    {
+     "candidate": "M9-2022-B-15",
+     "item": "15.1",
+     "situation": "similar",
+     "structure": "different",
+     "numbers": "different",
+     "question": "similar",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate asks for a single percent decrease from two given prices, with no chain of changes."
+    },
+    {
+     "candidate": "M9-2024-B-16",
+     "item": "16.2",
+     "situation": "similar",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate's items are simple percent-of-whole calculations."
+    },
+    {
+     "candidate": "M9-2025-B-11",
+     "item": "11.1",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate is about a pie chart of plant areas; the only shared feature is judging statements as true or false."
+    },
+    {
+     "candidate": "M9-2023-D-15",
+     "item": "15.1",
+     "situation": "different",
+     "structure": "similar",
+     "numbers": "some",
+     "question": "similar",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate reverses one percentage change at a time (420 : 1.4 = 300, 180 : 0.75), whereas the new problem reverses two changes combined."
+    },
+    {
+     "candidate": "M9-2026-A-05",
+     "item": "5",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "some",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate finds a barrel volume from a fraction relation; the shared 270 and 360 are coincidental."
+    },
+    {
+     "candidate": "M9-2025-A-04",
+     "item": "4.2",
+     "situation": "none",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate is bare equation solving, not a percentage word problem."
+    },
+    {
+     "candidate": "M9-2026-B-06",
+     "item": "6.1",
+     "situation": "similar",
+     "structure": "different",
+     "numbers": "different",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate has one percentage increase and then a revenue equation, with no chain of changes."
+    },
+    {
+     "candidate": "M9-2023-C-15",
+     "item": "15.1",
+     "situation": "different",
+     "structure": "different",
+     "numbers": "some",
+     "question": "different",
+     "chain": false,
+     "verdict": "fine",
+     "reason": "The candidate's items are percent-more and part-whole comparisons about books, not successive price changes."
+    }
+   ]
+  },
+  "ttft_ms": 8558,
+  "type": "result",
+  "duration_ms": 18737,
+  "uuid": "48e4119d-f11f-4867-a1a3-17bac7039d1f",
+  "ttft_stream_ms": 3321,
+  "time_to_request_ms": 1102,
+  "time_to_request_phases_ms": {
+   "other": 2,
+   "system_prompt": 0,
+   "resume_other": 0,
+   "process_user_input": 2,
+   "input_attachments": 10,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 0,
+   "init_message": 1,
+   "init_frame_send": 1,
+   "engine_pickup": 0,
+   "loop_entry": 1,
+   "message_prep": 1,
+   "model_config_wait": 0,
+   "autocompact": 1,
+   "request_announcements": 2,
+   "query_setup": 1,
+   "model_gates": 1072,
+   "tool_schema_build": 2,
+   "message_normalization": 1,
+   "client_creation": 1,
+   "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 4,
+  "time_to_request_cpu_ms": 109,
+  "time_to_request_major_faults": 2,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 8,
+   "cpu_ms": 15,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 1,
+   "ambient_wait_ms": 7,
+   "render_ms": 0,
+   "producers": 41,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 1,
+   "placement_ms": 1,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 1,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 7,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 1,
+   "headers_ms": 0,
+   "cache_break_record_ms": 0,
+   "plans_ms": 1,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 0,
+   "record_attempt_ms": 1,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 3321,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T00:46:56.403Z"
+ }
+}

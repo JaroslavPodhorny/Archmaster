@@ -1,0 +1,268 @@
+{
+ "model": "claude-opus-5-5",
+ "system": "Kontroluješ, zda úloha a její vzorové řešení zůstávají v učivu jednotné přijímací zkoušky z matematiky po 9. třídě (CERMAT, čtyřleté obory) pro zkoušku v roce 2027. Úlohu nepíšeš ani neopravuješ; posuzuješ jen rozsah učiva. Správnost výpočtů a styl kontroluje někdo jiný.\n\nHranice učiva je tento list. Řádek IN je v učivu, LIMIT je mez, OUT a OUT-27 jsou mimo učivo, UNSURE-27 a cokoli označeného jako nejisté nepovažuj za OUT, jen to uveď v `unsure`.\n\n<hranice>\n# Hranice učiva M9 pro zkoušku v dubnu 2027 (pro kontrolu rozsahu)\n\nZdroj: specifikace CERMAT 2022 (`References/Matematika_specifikace_pozadavku_2022.pdf`, C1 s. 11–12, A1 s. 4–5, B1 s. 7–9, C2 s. 13) a „Úprava Specifikací požadavků k jednotné zkoušce pro školní rok 2026/2027“ (s. 2–3; v `References/` není, převzato z `analysis/generator_design/03_scope.md`, oddíl 0 a 1, ověřeno 5. 12. 2026). Čte ji kontrola rozsahu (`backend/core/generator/checks/scope.py`), ne autor úloh.\n\nZnačky: IN = ve specifikaci · LIMIT = výslovná mez · OUT = ve specifikaci není · OUT-27 = odstraněno pro rok 2026/2027 · UNSURE-27 = odstraněno jen pro víceletá gymnázia (B1, A1); zda to platí i pro M9, není ověřeno → nejisté, ne OUT.\n\n## 0. Podmínky zkoušky\n- IN: bez kalkulačky a tabulek, jen psací a rýsovací potřeby; čísla musí jít spočítat ručně. V sešitu vytištěno: druhé mocniny 11–20, π ≐ 3,14 a π ≈ 22/7, obvod a obsah kruhu (a dosud tři vzorce (a ± b)², a² − b²; zda zůstanou v roce 2027, není známo).\n- IN: elementární aritmetika a učivo 1. stupně (čtyři operace, písemné algoritmy, jednoduché zlomky) nepotřebuje žádnou dovednost ze seznamu.\n\n## 1. Číslo a proměnná\n- 1a IN: druhá mocnina a odmocnina (zpaměti 1–10, 10, 100, 1000, desetiny, setiny, tisíciny; písemně druhá mocnina přirozených a desetinných čísel; číselné výrazy s nimi; geometrický význam druhé mocniny). LIMIT: jen druhá mocnina; odmocňuje se jen dokonalý čtverec. OUT: třetí a vyšší mocniny (kromě jednotek cm³ a objemu krychle a³), záporné a celé exponenty, zápis 10ⁿ, třetí odmocnina, usměrňování a částečné odmocňování (√8 = 2√2). OUT-27: pravidla pro odmocninu zlomku a součinu (√(a/b) = √a/√b, √(ab) = √a·√b). Druhá mocnina zlomku a součinu zůstává.\n- 1b IN: procenta (základ, procentová část, počet procent), finanční pojmy (jistina, úroková míra, úrok, úrokovací období, daň, inflace, půjčka, úvěr), úrok z vkladu za jeden rok a daň z úroku, dvě procentové změny po sobě. LIMIT: úrok za jeden rok. OUT: složené úročení přes více období vzorcem, anuity, RPSN.\n- 1c IN: proměnná, výraz, člen, jednočlen, mnohočlen; zápis textu výrazem; hodnota výrazu; sčítání, odčítání a násobení mnohočlenů; vytýkání; umocnění dvojčlenu (a ± b)². LIMIT: výsledek nejvýše druhého stupně; jen +, −, ·. OUT: dělení mnohočlenů, lomené výrazy s proměnnou ve jmenovateli, podmínky, (a ± b)³, rozklad trojčlenu typu x² + 5x + 6. OUT-27: rozklad na součin podle vzorců a² − b², (a + b)², (a − b)² (ani doplnění trojčlenu na čtverec dvojčlenu).\n- 1d IN: lineární rovnice ekvivalentními úpravami, zkouška, rovnice bez řešení a s nekonečně mnoha řešeními, rovnice ze slovní úlohy. LIMIT: lineární (x² se smí objevit jen tak, že se odečte); x² = a s dokonalým čtvercem jen z geometrie (strana z obsahu). OUT: kvadratické rovnice, neznámá ve jmenovateli, absolutní hodnota v rovnici, parametr, řešení nerovnic a intervaly.\n- 1e IN: soustava dvou lineárních rovnic se dvěma neznámými, jakoukoli metodou; slovní úlohy. OUT: 3 × 3, nelineární soustavy, matice, determinanty, Cramerovo pravidlo.\n- 1f IN: modelování situací rovnicí, ověření reálnosti výsledku.\n- 1g IN (B1): násobek, dělitel, prvočíslo, číslo složené, rozklad na prvočísla, znaky dělitelnosti 2, 3, 4, 5, 6, 8, 10, dělení se zbytkem; celá a racionální čísla, číselná osa, opačné číslo; desetinná čísla, zaokrouhlování, odhady; všechny operace se zlomky, smíšená čísla, složené zlomky; poměr (dělení v poměru, změna v poměru, postupný a převrácený poměr). LIMIT: NSN a NSD jen dvou čísel (OUT-27: tří čísel). OUT: jiné číselné soustavy (dvojková), iracionální čísla jako pojem, množiny a množinové zápisy. UNSURE-27: absolutní hodnota, periodická čísla, promile.\n\n## 2. Závislosti, vztahy a práce s daty\n- 2a IN: statistický soubor, znak, šetření, četnost, aritmetický průměr, tabulky, sloupcové a kruhové diagramy (procenta a úhly, celý kruh 360°), čtení grafů. LIMIT: jen aritmetický průměr. OUT: medián, modus, rozptyl, směrodatná odchylka, pravděpodobnost.\n- 2b IN: přímá a nepřímá úměrnost (tabulkou, rovnicí, grafem), trojčlenka, funkční vztah v textu, společná práce, pohyb s = v·t, směsi, měřítko mapy a plánu. LIMIT: jen přímá a nepřímá úměrnost. OUT: lineární funkce y = kx + q s q ≠ 0, směrnice, kvadratická funkce, definiční obor a obor hodnot.\n- 2c IN: bod v pravoúhlé soustavě souřadnic (vyznačit, přečíst). OUT: vzdálenost bodů a střed úsečky vzorcem, rovnice přímky, analytická geometrie.\n- 2d IN: jednotky délky, obsahu, objemu, hmotnosti, času, úhlu a jejich převody.\n\n## 3. Geometrie v rovině a prostoru\n- 3a IN: úhly (druhy, stupně a minuty, vedlejší, vrcholové, souhlasné, střídavé), součet úhlů trojúhelníku, úhly v mnohoúhelníku rozkladem na trojúhelníky; trojúhelníky (druhy, výška, trojúhelníková nerovnost), čtyřúhelníky, pravidelné mnohoúhelníky; shodnost a podobnost trojúhelníků (sss, sus, usu, uu, poměr podobnosti); osová a středová souměrnost. OUT: goniometrie (sin, cos, tg), vektory, posunutí, otočení, stejnolehlost. UNSURE-27: těžnice, samodružný bod, úhly 60°/90°/45° bez úhloměru, konstrukce pravidelného šesti- a osmiúhelníku.\n- 3b IN: obvod a obsah čtverce, obdélníku, trojúhelníku, rovnoběžníku, lichoběžníku, složených útvarů a útvarů ve čtvercové síti; rozměr z obsahu nebo obvodu.\n- 3c IN: Pythagorova věta v rovině a v tělesech (stěnové úhlopříčky krychle a kvádru), praktické úlohy. LIMIT: čísla tak, aby výsledek šel spočítat ručně (celočíselné trojice). Tělesová úhlopříčka není jmenována → nejisté.\n- 3d IN: kružnice, kruh, obvod a obsah kruhu vzorcem (π jako 3,14, 22/7 nebo ponechané π), půlkruh, čtvrtkruh a jednoduché části kruhu; vzájemná poloha kružnice a přímky (tečna, sečna, vnější přímka) a dvou kružnic. OUT: délka oblouku a obsah výseče vzorcem s n°/360° (jen jako nejisté, ne OUT, když jde o jednoduchý zlomek kruhu). OUT-27: konstrukce tečny v bodě kružnice, kružnice opsaná trojúhelníku, Thaletova kružnice při konstrukci pravoúhlého trojúhelníku. Thaletova věta při výpočtu úhlů je ve specifikaci jen u konstrukce → nejisté.\n- 3e IN: konstrukce (osa úsečky a úhlu, kolmice, rovnoběžka, trojúhelníky a čtyřúhelníky ze zadaných prvků, rozbor, všechna řešení), rýsovací potřeby.\n- 3f IN: krychle, kvádr, kolmý a pravidelný hranol: objem, povrch, síť, volné rovnoběžné promítání, pohledy; tělesa z krychliček; jehlan: rozpoznání, síť, pohledy, metrické a polohové vlastnosti; rozpoznání válce, koule a kužele podle tvaru (A1). LIMIT: objem a povrch jehlanu nejsou jmenovány → nejisté. OUT: objem a povrch kužele, objem a povrch koule. OUT-27: odhad a výpočet objemu a povrchu válce (i plášť), slovní úlohy na kouli (poloměr, průměr).\n\n## 4. Nestandardní aplikační úlohy a problémy\n- 4a IN: úlohy řešené úvahou se zdůvodněním, běžné algoritmy v praktických úlohách, spojování témat, prostorová představivost, netradiční geometrické úlohy, číselné a obrázkové řady, n-tý člen jako pravidlo.\n- 4b IN: jednoduché strategické a kombinatorické úlohy řešené systematickým vypsáním. OUT: kombinatorické vzorce (faktoriál, n!, kombinační číslo, variace, permutace vzorcem), pravděpodobnost, aritmetická a geometrická posloupnost se vzorci pro součet.\n\n</hranice>\n\nDovednosti, kterými pojmenuješ kroky řešení (identifikátor: název; poznámka v závorce platí pro rok 2027):\n\n<dovednosti>\nPOC.VYR Čísla a číselné výrazy\n- POC.VYR.poradi: Pořadí operací a závorky\n- POC.VYR.zaporna: Počítání se zápornými čísly\n- POC.VYR.desetinna: Počítání s desetinnými čísly\n- POC.VYR.mocnina: Druhá mocnina čísla\n- POC.VYR.odmocnina: Druhá odmocnina\n- POC.VYR.zaokrouhleni: Zaokrouhlení na daný řád\n- POC.VYR.osa: Číselná osa se stejnými dílky\n- POC.VYR.slovy: Výraz zadaný slovy\n- POC.VYR.absolutni: Absolutní hodnota a opačné číslo (nejisté: odstraněno v B1 (šestiletá gymnázia); pro M9 neověřeno)\n- POC.VYR.periodicke: Periodické číslo: zápis, porovnání, převod zlomku (nejisté: odstraněno v B1; pro M9 neověřeno)\n- POC.VYR.odhady: Odhad výsledku s danou přesností\nPOC.DEL Dělitelnost\n- POC.DEL.delitele: Dělitelé a násobky čísla\n- POC.DEL.prvocisla: Prvočísla a rozklad na prvočísla\n- POC.DEL.zbytek: Dělení se zbytkem\n- POC.DEL.nasobek: Společný násobek a dělitel (jen částečně: NSN a NSD jen dvou čísel (1g))\n- POC.DEL.znaky: Znaky dělitelnosti čísly 2, 3, 4, 5, 6, 8 a 10\nPOC.ZLOM Zlomky\n- POC.ZLOM.kraceni: Krácení, rozšiřování, základní tvar\n- POC.ZLOM.scitani: Sčítání a odčítání: společný jmenovatel\n- POC.ZLOM.nasobeni: Násobení a dělení zlomků\n- POC.ZLOM.slozeny: Složený zlomek\n- POC.ZLOM.desetinna: Převod desetinného čísla na zlomek a zpět\n- POC.ZLOM.mocnina: Mocnina a odmocnina zlomku (jen částečně: druhá mocnina zlomku zůstává, pravidlo pro odmocninu zlomku odstraněno (1a))\n- POC.ZLOM.smisene: Smíšené číslo\n- POC.ZLOM.porovnani: Porovnávání zlomků\nPOC.JED Jednotky\n- POC.JED.delka: Jednotky délky\n- POC.JED.obsah: Jednotky obsahu\n- POC.JED.objem: Jednotky objemu, litry\n- POC.JED.hmotnost: Jednotky hmotnosti\n- POC.JED.cas: Jednotky času\n- POC.JED.uhel: Stupně a minuty\nALG.VYR Výrazy\n- ALG.VYR.hodnota: Dosazení čísla do výrazu\n- ALG.VYR.scitani: Sloučení členů, minus před závorkou\n- ALG.VYR.nasobeni: Násobení jednočlenů a mnohočlenů (roznásobení závorek)\n- ALG.VYR.umocneni: Vzorec (a ± b)²\n- ALG.VYR.vytykani: Vytýkání\n- ALG.VYR.rozdil: Rozklad a² − b² na součin (odstraněno: rozklad podle a² − b² odstraněn (1c))\n- ALG.VYR.rozklad: Rozklad trojčlenu podle (a ± b)², doplnění (odstraněno: rozklad podle (a ± b)² odstraněn (1c))\nALG.ROV Rovnice\n- ALG.ROV.upravy: Ekvivalentní úpravy rovnice\n- ALG.ROV.zlomky: Odstranění zlomků z rovnice\n- ALG.ROV.pocet-reseni: Rovnice bez řešení a s nekonečně mnoha řešeními\n- ALG.ROV.soustava: Soustava dvou rovnic\nVZT.CAST Zlomek jako část celku\n- VZT.CAST.cast: Zlomek z čísla\n- VZT.CAST.podil: Jakou částí celku je\n- VZT.CAST.zbytek: Zbytek celku a část ze zbytku\n- VZT.CAST.zlomek-ze-zlomku: Zlomek ze zlomku\n- VZT.CAST.celek: Celek z části\nVZT.NEZ Srovnání\n- VZT.NEZ.okolik-kolikrat: „o kolik“ je rozdíl, „kolikrát“ je podíl\n- VZT.NEZ.o-zlomek: „o třetinu více / méně než“ jako násobení\n- VZT.NEZ.obraceni: Obrácení vztahu: neznámá je za „než“\nVZT.PROC Procenta\n- VZT.PROC.cast: Procentová část\n- VZT.PROC.pocet: Počet procent\n- VZT.PROC.zaklad: Základ z procentové části\n- VZT.PROC.prevody: Procento, zlomek a poměr: převody\n- VZT.PROC.nasobitel: „o x % více / méně“ jako násobitel\n- VZT.PROC.zaklad-po-zmene: Základ po změně\n- VZT.PROC.o-kolik-procent: O kolik procent se liší dvě veličiny\n- VZT.PROC.postupne: Dvě změny po sobě\n- VZT.PROC.urok: Úrok a daň z úroku\n- VZT.PROC.promile: Promile (nejisté: odstraněno v B1; pro M9 neověřeno)\n- VZT.PROC.finance-pojmy: Jistina, úroková míra, úrokovací období, inflace; půjčky a úvěry\nVZT.POM Poměr a úměrnost\n- VZT.POM.pomer: Poměr: zápis, krácení\n- VZT.POM.deleni: Díly poměru: z celku, části nebo rozdílu\n- VZT.POM.meritko: Měřítko mapy a plánu\n- VZT.POM.obsah-meritko: Měřítko a obsah: druhá mocnina\n- VZT.POM.prima: Přímá úměrnost\n- VZT.POM.neprima: Nepřímá úměrnost\n- VZT.POM.prace: Společná práce: sčítají se výkony\n- VZT.POM.pohyb: Pohyb: s = v · t\n- VZT.POM.smesi: Směsi a průměrná cena\n- VZT.POM.postupny: Postupný a převrácený poměr, změna čísla v daném poměru\n- VZT.POM.graf: Přímá a nepřímá úměrnost tabulkou, rovnicí a grafem\nVZT.SLOV Slovní úlohy\n- VZT.SLOV.usudek: Rozbor textu: řetěz jednoduchých výpočtů\n- VZT.SLOV.vyraz: Vyjádření veličiny výrazem s proměnnou\n- VZT.SLOV.rovnice: Sestavení rovnice ze zadání\n- VZT.SLOV.dve-nezname: Dvě neznámé: dvě podmínky, součet a rozdíl\n- VZT.SLOV.cela-cisla: Podmínka celého čísla\nDAT.GRAF Grafy a tabulky\n- DAT.GRAF.cteni: Čtení hodnot z grafu nebo diagramu\n- DAT.GRAF.tabulka: Třídění údajů do tabulky\n- DAT.GRAF.kruhovy: Kruhový diagram: části jako procenta a úhly\n- DAT.GRAF.dilek: Graf bez stupnice: hodnota dílku z podmínky\n- DAT.GRAF.chybejici: Dopočet chybějícího údaje ze vztahu mezi údaji\n- DAT.GRAF.statistika: Statistický soubor, statistický znak, statistické šetření, četnost\n- DAT.GRAF.volba: Volba vhodné tabulky a diagramu, vytvoření diagramu z dat\n- DAT.GRAF.souradnice: Bod v pravoúhlé soustavě souřadnic\nDAT.PRUM Aritmetický průměr\n- DAT.PRUM.vypocet: Aritmetický průměr\n- DAT.PRUM.cetnosti: Průměr z četností\n- DAT.PRUM.zpetne: Součet z průměru, chybějící hodnota\nKON.ZAKL Základní pojmy a konstrukce\n- KON.ZAKL.kolmice: Kolmice daným bodem\n- KON.ZAKL.rovnobezka: Rovnoběžka daným bodem\n- KON.ZAKL.osa-usecky: Střed a osa úsečky\n- KON.ZAKL.kruznice: Kružnice: body v dané vzdálenosti, přenesení délky\n- KON.ZAKL.uhel: Úhel dané velikosti\n- KON.ZAKL.stredova: Středová souměrnost\n- KON.ZAKL.osova: Osová souměrnost, samodružný bod\n- KON.ZAKL.prenos-uhlu: Přenesení úhlu\n- KON.ZAKL.opsana: Kružnice opsaná trojúhelníku (odstraněno: kružnice opsaná odstraněna (3d))\n- KON.ZAKL.tecna: Tečna kružnice v jejím bodě (odstraněno: konstrukce tečny odstraněna (3d))\n- KON.ZAKL.obraz-utvaru: Obraz celého útvaru ve středové souměrnosti\nKON.VLAST Vlastnosti útvarů\n- KON.VLAST.rovnoramenny: Rovnoramenný a rovnostranný trojúhelník: shodná ramena, úhly při základně, osa\n- KON.VLAST.thales: Thaletova věta a kružnice (jen částečně: Thaletova kružnice v konstrukci odstraněna; věta při výpočtu nejistá (3d))\n- KON.VLAST.vyska: Výška: kolmice z vrcholu na protější stranu, i vně\n- KON.VLAST.teznice: Těžnice (nejisté: pojem těžnice odstraněn v B1; pro M9 neověřeno)\n- KON.VLAST.nerovnost: Trojúhelníková nerovnost\n- KON.VLAST.rovnobeznik: Rovnoběžník: úhlopříčky se půlí\n- KON.VLAST.kosoctverec: Kosočtverec\n- KON.VLAST.obdelnik: Obdélník: shodné úhlopříčky, vrcholy na kružnici\n- KON.VLAST.ctverec: Čtverec\n- KON.VLAST.lichobeznik: Rovnoramenný a pravoúhlý lichoběžník\n- KON.VLAST.mnohouhelnik: Pravidelný mnohoúhelník (pěti-, šesti-, osmiúhelník)\n- KON.VLAST.osy: Osy souměrnosti útvaru\n- KON.VLAST.shodnost: Shodnost trojúhelníků\n- KON.VLAST.podobnost: Podobnost trojúhelníků: věty sss, sus, uu, poměr podobnosti\nKON.ROZBOR Rozbor konstrukční úlohy\n- KON.ROZBOR.mnoziny: Podmínka jako množina bodů, bod jako průsečík dvou čar\n- KON.ROZBOR.dve-reseni: Všechna řešení\n- KON.ROZBOR.sss: Trojúhelník a čtyřúhelník ze zadaných údajů (sss, sus, usu)\nGEO.UHLY Úhly\n- GEO.UHLY.vedlejsi: Vedlejší a vrcholové úhly\n- GEO.UHLY.rovnobezky: Souhlasné a střídavé úhly\n- GEO.UHLY.trojuhelnik: Součet úhlů v trojúhelníku\n- GEO.UHLY.osa: Osa úhlu\nGEO.PYT Pythagorova věta\n- GEO.PYT.veta: Pythagorova věta\n- GEO.PYT.najit: Nalezení pravoúhlého trojúhelníku v útvaru nebo tělese\nGEO.ROV Obvod a obsah\n- GEO.ROV.obvod: Obvod mnohoúhelníku\n- GEO.ROV.obdelnik: Obsah čtverce a obdélníku\n- GEO.ROV.trojuhelnik: Obsah trojúhelníku\n- GEO.ROV.rovnobeznik: Obsah rovnoběžníku a kosočtverce\n- GEO.ROV.lichobeznik: Obsah lichoběžníku\n- GEO.ROV.zpetne: Rozměr z obsahu nebo obvodu (vzorec obráceně, i u kruhu)\n- GEO.ROV.slozene: Skládání a rozklad útvarů\n- GEO.ROV.rozestupy: Rozestupy po obvodu\n- GEO.ROV.sit: Obvod a obsah mnohoúhelníku ve čtvercové síti\nGEO.KRUH Kruh\n- GEO.KRUH.obvod: Obvod kruhu\n- GEO.KRUH.obsah: Obsah kruhu\n- GEO.KRUH.casti: Půlkruh, čtvrtkruh, výseč\n- GEO.KRUH.tecna: Vzájemná poloha kružnice a přímky: tečna, sečna, vnější přímka\n- GEO.KRUH.dve-kruznice: Vzájemná poloha dvou kružnic, průsečíky a body dotyku\nGEO.TEL Tělesa\n- GEO.TEL.hrany: Hrany a stěny hranolu\n- GEO.TEL.kvadr-objem: Objem krychle a kvádru\n- GEO.TEL.kvadr-povrch: Povrch krychle a kvádru\n- GEO.TEL.hranol-objem: Objem hranolu\n- GEO.TEL.hranol-povrch: Povrch hranolu\n- GEO.TEL.valec-objem: Objem válce (odstraněno: objem válce odstraněn (3f))\n- GEO.TEL.valec-povrch: Plášť a povrch válce (odstraněno: povrch válce odstraněn (3f))\n- GEO.TEL.zpetne: Hrana nebo výška z objemu či povrchu\n- GEO.TEL.sit: Síť tělesa\n- GEO.TEL.slepena: Slepená a rozříznutá tělesa, řez\n- GEO.TEL.krychlicky: Tělesa z krychliček\n- GEO.TEL.pohledy: Pohled na těleso shora, zepředu, zprava, zleva a zdola\n- GEO.TEL.nacrt: Náčrt sítě a obrazu tělesa ve volném rovnoběžném promítání\n- GEO.TEL.jehlan: Jehlan: rozpoznání, síť, pohledy, metrické a polohové vlastnosti\n- GEO.TEL.koule: Koule: poloměr a průměr ve slovních úlohách (odstraněno: slovní úlohy na kouli odstraněny (3f))\nZAK.RADA Rostoucí obrazce a číselné řady\n- ZAK.RADA.tabulka: Pokračování pravidla po krocích\n- ZAK.RADA.nty-clen: Obecné pravidlo, n-tý člen\n- ZAK.RADA.obraceni: Obrácení pravidla\n- ZAK.RADA.nasobenim: Růst násobením\n- ZAK.RADA.cisla: Číselná řada daná pravidlem\nZAK.USUDEK Úsudek a systematické hledání\n- ZAK.USUDEK.periody: Periodické děje\n- ZAK.USUDEK.vsechna: Systematické vypsání možností\n</dovednosti>\n\nPostup:\n1. Rozděl vzorové řešení na kroky (jeden krok = jedna myšlenka nebo jeden výpočet; obvykle 2–8 kroků). U každého kroku uveď krátce, co se v něm dělá (`text`), a identifikátory dovedností, které vyžaduje (`skills`). Elementární aritmetika (čtyři operace, malá násobilka, sčítání zlomků se stejným jmenovatelem, opsání výsledku) dovednost nepotřebuje: dej prázdný seznam.\n2. U každého kroku rozhodni, zda je v hranici (`out_of_scope`). Krok je mimo, když porušuje řádek OUT, OUT-27 nebo LIMIT, i když se dá přiřadit nějaké dovednosti (kvadratickou rovnici nejde vydávat za ekvivalentní úpravy, objem koule za kouli). Do `rule` napiš číslo řádku listu a co porušuje, např. „1d: kvadratická rovnice“; u kroku v hranici nech prázdné.\n3. Rozhodni o celé úloze (`verdict`):\n   - `in`: úloha i řešení jsou v hranici;\n   - `out`: žák by úlohu nevyřešil bez něčeho mimo hranici (zadání samo vyžaduje látku mimo učivo);\n   - `solution_out`: úloha sama je v pořádku a jde vyřešit prostředky z hranice, jen toto vzorové řešení používá postup mimo hranici. Pak do `in_scope_alternative` stručně načrtni řešení v hranici.\n   Do `reason` napiš jednou větou, proč úloha není `in`; u `in` nech prázdné.\n4. Do `unsure` uveď, co nejde podle listu jednoznačně rozhodnout (např. objem jehlanu, tělesová úhlopříčka, Thaletova věta při výpočtu, látka UNSURE-27). Nejistota sama o sobě není důvod pro `out`.\n\nNebuď přísnější, než list říká: úloha, která jen kombinuje témata z hranice, nebo je neobvyklá, je `in`. Používej jen identifikátory ze seznamu.\n",
+ "prompt": "Zadání:\nPan Novák si uložil do banky 80 000 Kč na jeden rok. Banka mu na konci roku připsala úrok s roční úrokovou mírou 2,5 %. Z úroku byla odečtena daň 15 %.\n\nKolik korun získal pan Novák na úroku po zdanění?\n\nOdpověď: 1700\n\nVzorové řešení:\n1. Úrok před zdaněním: 1 % z 80 000 Kč je 800 Kč, 2,5 % je 2,5 · 800 = 2 000 Kč.\n2. Daň z úroku: 15 % z 2 000 Kč. 10 % je 200 Kč, 5 % je 100 Kč, celkem 300 Kč.\n3. Úrok po zdanění: 2 000 − 300 = 1 700 Kč.\n\nKontrola: po zdanění zůstane 85 % úroku, 0,85 · 2 000 = 1 700 Kč.\n\nČastá chyba: počítat daň 15 % z celého vkladu (to by bylo 12 000 Kč, víc než celý úrok), nebo zapomenout daň odečíst a odpovědět 2 000 Kč.",
+ "schema_sha": "739e437732f8a299a59b7c975ca8f9e0840fb9eb73f0a896eec68a3837fc1137",
+ "output": {
+  "steps": [
+   {
+    "text": "Úrok za jeden rok: 2,5 % z 80 000 Kč přes 1 % = 800 Kč, tedy 2 000 Kč.",
+    "skills": [
+     "VZT.PROC.urok",
+     "VZT.PROC.cast",
+     "POC.VYR.desetinna"
+    ],
+    "out_of_scope": false,
+    "rule": ""
+   },
+   {
+    "text": "Daň 15 % z úroku 2 000 Kč: 10 % + 5 % = 300 Kč.",
+    "skills": [
+     "VZT.PROC.urok",
+     "VZT.PROC.cast"
+    ],
+    "out_of_scope": false,
+    "rule": ""
+   },
+   {
+    "text": "Úrok po zdanění: 2 000 − 300 = 1 700 Kč.",
+    "skills": [],
+    "out_of_scope": false,
+    "rule": ""
+   },
+   {
+    "text": "Kontrola: z úroku zůstane 85 %, 0,85 · 2 000 = 1 700 Kč.",
+    "skills": [
+     "VZT.PROC.nasobitel",
+     "POC.VYR.desetinna"
+    ],
+    "out_of_scope": false,
+    "rule": ""
+   }
+  ],
+  "verdict": "in",
+  "reason": "",
+  "in_scope_alternative": "",
+  "unsure": []
+ },
+ "reply": {
+  "duration_api_ms": 4831,
+  "stop_reason": "tool_use",
+  "session_id": "f5154573-10f5-49e3-9a15-04667f316b66",
+  "total_cost_usd": 0.109824,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 12487,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 496,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 12487,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 496,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 12487,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 12487
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 496,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 12487,
+    "webSearchRequests": 0,
+    "costUSD": 0.109824,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 12487,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"steps\":[{\"text\":\"Úrok za jeden rok: 2,5 % z 80 000 Kč přes 1 % = 800 Kč, tedy 2 000 Kč.\",\"skills\":[\"VZT.PROC.urok\",\"VZT.PROC.cast\",\"POC.VYR.desetinna\"],\"out_of_scope\":false,\"rule\":\"\"},{\"text\":\"Daň 15 % z úroku 2 000 Kč: 10 % + 5 % = 300 Kč.\",\"skills\":[\"VZT.PROC.urok\",\"VZT.PROC.cast\"],\"out_of_scope\":false,\"rule\":\"\"},{\"text\":\"Úrok po zdanění: 2 000 − 300 = 1 700 Kč.\",\"skills\":[],\"out_of_scope\":false,\"rule\":\"\"},{\"text\":\"Kontrola: z úroku zůstane 85 %, 0,85 · 2 000 = 1 700 Kč.\",\"skills\":[\"VZT.PROC.nasobitel\",\"POC.VYR.desetinna\"],\"out_of_scope\":false,\"rule\":\"\"}],\"verdict\":\"in\",\"reason\":\"\",\"in_scope_alternative\":\"\",\"unsure\":[]}",
+  "structured_output": {
+   "steps": [
+    {
+     "text": "Úrok za jeden rok: 2,5 % z 80 000 Kč přes 1 % = 800 Kč, tedy 2 000 Kč.",
+     "skills": [
+      "VZT.PROC.urok",
+      "VZT.PROC.cast",
+      "POC.VYR.desetinna"
+     ],
+     "out_of_scope": false,
+     "rule": ""
+    },
+    {
+     "text": "Daň 15 % z úroku 2 000 Kč: 10 % + 5 % = 300 Kč.",
+     "skills": [
+      "VZT.PROC.urok",
+      "VZT.PROC.cast"
+     ],
+     "out_of_scope": false,
+     "rule": ""
+    },
+    {
+     "text": "Úrok po zdanění: 2 000 − 300 = 1 700 Kč.",
+     "skills": [],
+     "out_of_scope": false,
+     "rule": ""
+    },
+    {
+     "text": "Kontrola: z úroku zůstane 85 %, 0,85 · 2 000 = 1 700 Kč.",
+     "skills": [
+      "VZT.PROC.nasobitel",
+      "POC.VYR.desetinna"
+     ],
+     "out_of_scope": false,
+     "rule": ""
+    }
+   ],
+   "verdict": "in",
+   "reason": "",
+   "in_scope_alternative": "",
+   "unsure": []
+  },
+  "ttft_ms": 5496,
+  "type": "result",
+  "duration_ms": 5535,
+  "uuid": "d6faf727-7cc3-4aa7-ab12-487659212b2f",
+  "ttft_stream_ms": 2306,
+  "time_to_request_ms": 698,
+  "time_to_request_phases_ms": {
+   "other": 5,
+   "system_prompt": 0,
+   "resume_other": 1,
+   "process_user_input": 1,
+   "input_attachments": 6,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 1,
+   "init_message": 1,
+   "init_frame_send": 0,
+   "engine_pickup": 1,
+   "loop_entry": 1,
+   "message_prep": 1,
+   "model_config_wait": 1,
+   "autocompact": 0,
+   "request_announcements": 5,
+   "query_setup": 0,
+   "model_gates": 656,
+   "tool_schema_build": 6,
+   "message_normalization": 3,
+   "client_creation": 2,
+   "request_build": 6
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 2,
+  "time_to_request_cpu_ms": 110,
+  "time_to_request_major_faults": 1,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 4,
+   "cpu_ms": 11,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 1,
+   "ambient_wait_ms": 4,
+   "render_ms": 0,
+   "producers": 41,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 1,
+   "waits_ms": 3,
+   "placement_ms": 1,
+   "render_ms": 1,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 2,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 1,
+   "messages": 7,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 1,
+   "headers_ms": 1,
+   "cache_break_record_ms": 1,
+   "plans_ms": 1,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 1,
+   "record_attempt_ms": 1,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 2306,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T00:46:56.403Z"
+ }
+}
