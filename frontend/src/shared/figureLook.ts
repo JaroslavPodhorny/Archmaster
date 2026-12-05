@@ -1,7 +1,7 @@
 // The data a figure is and the look it is drawn in; the Figure component draws it.
 
 /** A figure as data (backend/core/figures/spec.py): what is in it, not how it looks. */
-export type FigureData = { panels: unknown[]; illustrative?: boolean }
+export type FigureData = { panels: unknown[]; text?: string[]; illustrative?: boolean }
 
 /** How a figure is drawn (backend/core/figures/design.py, Params), apart from its label size and room,
  *  which the component measures. Every size follows from these by the backend's design rules. */
@@ -11,8 +11,9 @@ export type FigureLook = {
   font?: string
   /** points and variables; the label font when left out */
   nameFont?: string
-  /** 'modern' or 'exam' (the conventions of the printed tests) */
-  marks?: 'modern' | 'exam'
+  /** 'modern' or 'exam' (the conventions of the printed tests), or the conventions one by one, e.g.
+   *  { base: 'exam', frame: 'none' } for a figure that sits in a box of its own */
+  marks?: 'modern' | 'exam' | ({ base?: 'modern' | 'exam' } & Record<string, string | number | boolean>)
   palette?: Partial<Record<'ink' | 'muted' | 'faint' | 'grid' | 'page' | 'light' | 'mid' | 'dark', string>>
 }
 

@@ -26,14 +26,18 @@ The rules (one place, so the look is consistent and can be argued about):
    sides grow with the size of the drawing (`mark_sizes`), between limits set in em so they stay legible
    when it is small and quiet when it is large, and never take more than a third of the side they sit on.
    A fixed-size mark looks lost on a large figure and crowds a small one.
+8. Points and labels stay with the text: a point is 0.1 em plus a little of the line; a label sits 1.5 u
+   from what it labels, where it touches nothing (canvas.place_labels).
 9. Fluid scale: a figure is drawn as large as its room allows, between a minimum and a maximum scale
    (FIGURE_SCALE), so it never shrinks to a stamp nor swells across a wide page. Its labels follow it only
    partly (the scale to the power LABEL_DAMPING, within LABEL_RANGE of the page's text size): a figure
    squeezed to 60 % keeps labels at about 86 % instead of shrinking them to an unreadable 60 %, and one
    given lots of room gets labels only a little larger, not huge ones. Lines and marks follow the labels
    and the figure as the rules above say, so the proportions hold at every size.
-8. Points and labels stay with the text: a point is 0.1 em plus a little of the line; a label sits 1.5 u
-   from what it labels, where it touches nothing (canvas.place_labels).
+10. Text in a figure (the starting text in its frame, a note) is set like the labels: the same size, 1.4 em
+   line height, 2 u between paragraphs, names italic, never wider than 34 em a line. A frame keeps 3 u
+   of room inside; the text (at least 16 em wide) sits beside the drawing when both fit without shrinking the drawing below
+   0.75 of its ideal size, otherwise above it (layout.Beside).
 """
 from __future__ import annotations
 
@@ -71,11 +75,13 @@ class Marks:
     rounded: bool = True            # rounded bars, tables and grids
     outline_data: bool = False      # bars, slices and cells outlined in ink (print), or set off by gaps (screen)
     shading: float = 0.8            # how much the faces of bodies are shaded (0 = flat)
+    frame: str = 'soft'             # the box around a figure and its text: 'soft' (rounded, grey), 'rule'
+                                    # (square, in ink, as in the tests) or 'none'
 
 
 MODERN = Marks()
 EXAM = Marks(right_angle='arc-dot', ticks='slanted', wedge=False, halo=False, rounded=False, outline_data=True,
-             shading=0.0)           # the printed CERMAT tests
+             shading=0.0, frame='rule')           # the printed CERMAT tests
 MARKS = {'modern': MODERN, 'exam': EXAM}
 
 
@@ -99,6 +105,7 @@ class Params:
 class Tokens:
     """Every size, colour and convention the drawing code uses: derived from Params, never set by hand."""
     unit: str
+    text: float                     # the page's text size the figure was asked for (Params.text)
     font: str
     name_font: str
     label: float
@@ -126,6 +133,10 @@ class Tokens:
     colors: dict
     target: tuple[float, float]
     budget: float
+    frame: str
+    frame_pad: float
+    frame_corner: float
+    leading: float                  # line height of running text
 
 
 def _r(v: float, step: float = 0.05) -> float:
@@ -158,6 +169,7 @@ def derive(p: Params) -> Tokens:
     line = em * (0.075 + 0.055 * w)
     return Tokens(
         unit=p.unit,
+        text=p.text,
         font=p.font,
         name_font=name_font,
         label=em,
@@ -186,7 +198,18 @@ def derive(p: Params) -> Tokens:
         # a lone panel is sized in em, so shapes and labels keep their proportion; the room only caps it
         target=(IDEAL_W * p.text * scale, IDEAL_H * p.text * scale),
         budget=p.width,
+        frame=p.marks.frame if p.marks.frame in ('soft', 'rule') else 'none',
+        frame_pad=3 * u,
+        frame_corner=3 * u if p.marks.frame == 'soft' else 0,
+        leading=em * 1.4,
     )
+
+
+def within(tk: Tokens, width: float) -> Tokens:
+    """The tokens for a part of the figure that has only `width` of the room (a figure beside its text):
+    the same text and lines, the figure's size by rule 9 for that room."""
+    s = fluid_scale(tk.text, width)
+    return replace(tk, target=(IDEAL_W * tk.text * s, IDEAL_H * tk.text * s), budget=width)
 
 
 def params_from(data: dict | None) -> Params:
@@ -199,8 +222,9 @@ def params_from(data: dict | None) -> Params:
     marks = data.get('marks')
     if isinstance(marks, str):
         out['marks'] = MARKS[marks]
-    elif isinstance(marks, dict):
-        out['marks'] = Marks(**{k: v for k, v in marks.items() if k in Marks.__dataclass_fields__})
+    elif isinstance(marks, dict):     # changes to 'base' ('modern' when left out)
+        base = MARKS.get(marks.get('base'), MODERN)
+        out['marks'] = replace(base, **{k: v for k, v in marks.items() if k in Marks.__dataclass_fields__})
     if out.get('unit') not in (None, 'px', 'pt'):
         raise ValueError('unit must be px or pt')
     return Params(**out)

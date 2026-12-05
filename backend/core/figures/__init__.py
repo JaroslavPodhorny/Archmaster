@@ -10,8 +10,12 @@ pass their own `Params` (label size, room, units, weight, fonts, `Palette`, `Mar
 `design.derive` turn those into every size and colour. `MODERN` and `EXAM` are the two sets of mark
 conventions (screen, and the printed CERMAT tests); `PAPER` is black on white.
 
+A figure is drawn as a box like the tests' own: its starting text (`text`) beside or above the drawing,
+in a frame whose look is a mark convention. The parts are blocks (`layout`) that measure themselves for
+a width, so a new part is one more block.
+
 Modules: spec (schema, normalize, emphasize), check, design (parameters and rules), canvas (SVG writer,
-label placement), plane, solids, charts (the kinds), render.
+label placement), plane, solids, charts (the kinds), text (running text), layout (blocks), render.
 """
 from .check import all_issues, check
 from .design import EXAM, MARKS, MODERN, PAPER, SANS, SANS_EXAM, SERIF_MATH, Marks, Palette, Params, derive, params_from

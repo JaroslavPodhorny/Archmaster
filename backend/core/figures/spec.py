@@ -126,6 +126,11 @@ FIGURE_SCHEMA = {
     'type': 'object',
     'description': 'Obrázek k úloze, popsaný daty; nakreslí ho program.',
     'properties': {
+        'text': {'type': 'array', 'items': {'type': 'string'},
+                 'description': 'Výchozí text v rámečku s obrázkem, jako v testu: krátké odstavce o tom, co obrázek '
+                                'ukazuje a co je dáno („Přímky *p* a *q* jsou rovnoběžné.“). Názvy bodů, přímek a '
+                                'proměnných mezi hvězdičkami (*ABC*, *x*), slovo, které žák nesmí přehlédnout, '
+                                '**tučně**. Bez otázky; ta patří do zadání. Prázdné, když obrázek mluví sám za sebe.'},
         'panels': {'type': 'array', 'items': PANEL_SCHEMA, 'description': 'Jeden nebo více obrázků vedle sebe.'},
         'illustrative': {'type': 'boolean',
                          'description': 'true: obrázek je jen ilustrační, rozměry a úhly v něm neodpovídají popiskům '
