@@ -1,0 +1,1148 @@
+{
+ "meta": {
+  "variant": "baseline",
+  "config": {
+   "writer": "baseline"
+  },
+  "date": "2026-12-05",
+  "requests": [
+   {
+    "topic": "procenta",
+    "run": 1,
+    "count": 3
+   },
+   {
+    "topic": "telesa",
+    "run": 1,
+    "count": 3
+   }
+  ],
+  "checks": [
+   "code",
+   "figure",
+   "solve",
+   "scope",
+   "copy",
+   "repeat"
+  ],
+  "year": 2027,
+  "experiment_id": null,
+  "run_config": {
+   "prompts": {
+    "writer_system": "553281a636db44a5ec5b0a0d99a9a1e472700a6cc27429bf061e582d804af6b7",
+    "writer": "6fde96ab045c1f6c04216f64228f0dfa9a2a21044c382df6abefeea25e69552d",
+    "figure_guide": "0624957a0912389d070c8ca277a4ec8be55cace2bb8413d2da3aed28927a81c8",
+    "repair_figures": "a12ec6fa38e5b2b65fde39dde09e9e2b31ddeacf396339e5136f22f3bd19df93",
+    "solver_system": "73243ebfbb86c0b44653c84b486e33b8e1aeec91c821289c10aedb31e303227e",
+    "solver": "f013f8b657ae43168cb8726aeea12f9730eea2f4e0cae7ff12c66b329db46d6f",
+    "scope": "9bdc8399ba12caa95dd8a9143292fc82aa852329f8ae8d9a6e0bb090b073a4a5",
+    "copy_system": "c39c7d38e0ca155024a158bc826917a9b587c5320ba07fce5df2096d5c6d2d2a",
+    "copy": "fd2d59b4f8f9f234aaacdfa5618b74c30bcd2176f8fcb8aba68aaf045b7d0223",
+    "rewrite": "dcbed025f4a9d73a23966f2682d1779351c4526fc18040eb25b253b070b9aa8a"
+   },
+   "models": {
+    "write": "claude-opus-5-5",
+    "solve": "claude-sonnet-5-5",
+    "judges": "claude-opus-5-5",
+    "rewrite": "claude-opus-5-5"
+   },
+   "checks": [
+    "code",
+    "figure",
+    "solve",
+    "scope",
+    "copy",
+    "repeat"
+   ],
+   "year": 2027
+  },
+  "git_commit": "07d8a65cc2835169a3b14c9846a1e6dc3f155edf-dirty"
+ },
+ "runs": [
+  {
+   "topic": "procenta",
+   "run": 1,
+   "count": 3,
+   "run_id": "f6370680-e9cd-4375-8c9a-dedbe566007a",
+   "error": null,
+   "problems": 3,
+   "seconds": 54.5,
+   "cost_usd": 0.4752467,
+   "input_tokens": 24,
+   "output_tokens": 10579,
+   "cache_read_tokens": 50986,
+   "cache_write_tokens": 35017,
+   "cost_by_step": {
+    "write": 0.0735,
+    "check": 0.4018,
+    "rewrite": 0
+   }
+  },
+  {
+   "topic": "telesa",
+   "run": 1,
+   "count": 3,
+   "run_id": "26375f5c-7b57-46e6-8c6c-b04b7a83fe4b",
+   "error": null,
+   "problems": 3,
+   "seconds": 80.5,
+   "cost_usd": 0.6448176999999999,
+   "input_tokens": 26,
+   "output_tokens": 13782,
+   "cache_read_tokens": 49601,
+   "cache_write_tokens": 49003,
+   "cost_by_step": {
+    "write": 0.1127,
+    "check": 0.4275,
+    "rewrite": 0.1046
+   }
+  }
+ ],
+ "problems": [
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 1,
+   "draft": {
+    "statement": "O kolik více žáků zvolilo florbal než tenis?",
+    "answer_type": "number",
+    "answer": "48",
+    "hint": "Nejdřív dopočítej, kolik procent připadá na tenis. Všechny výseče dohromady tvoří 100 %.",
+    "short_explanation": "Tenis má 100 − 85 = 15 %, rozdíl 25 % − 15 % = 10 % ze 480 je 48 žáků.",
+    "worked_solution": "1) Všechny výseče grafu dávají dohromady 100 %. Známé výseče: 30 + 25 + 20 + 10 = 85 %. Na tenis tedy připadá 100 − 85 = 15 %.\n2) Florbal zvolilo 25 % žáků, tenis 15 %. Rozdíl je 10 % ze všech žáků.\n3) 10 % ze 480 = 480 : 10 = 48.\nOvěření: florbal 25 % ze 480 = 120 žáků, tenis 15 % ze 480 = 72 žáků, 120 − 72 = 48.\nČastá chyba: žák odečte jen procenta a odpoví „10“. Ptáme se ale na počet žáků, ne na procenta.",
+    "topics": [
+     "procenta",
+     "data"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "fotbal",
+         "value": 30,
+         "text": "30 %"
+        },
+        {
+         "label": "florbal",
+         "value": 25,
+         "text": "25 %"
+        },
+        {
+         "label": "plavání",
+         "value": 20,
+         "text": "20 %"
+        },
+        {
+         "label": "tenis",
+         "value": 15,
+         "text": "?"
+        },
+        {
+         "label": "jiný sport",
+         "value": 10,
+         "text": "10 %"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Ankety se zúčastnilo 480 žáků. Každý žák zvolil právě jeden oblíbený sport.",
+      "Kruhový diagram ukazuje, kolik procent žáků zvolilo který sport. Údaj u tenisu chybí."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "48"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 2,
+   "draft": {
+    "statement": "Cena bundy se nejprve **zvýšila** o 20 %. Potom se nová cena **snížila** o 25 %. Které tvrzení o konečné ceně bundy ve srovnání s původní cenou platí?",
+    "answer_type": "choice",
+    "answer": "C",
+    "options": [
+     {
+      "text": "Konečná cena je stejná jako původní cena.",
+      "why": "Snížení o 25 % se počítá z vyšší ceny, než ze které se počítalo zvýšení, takže se změny nevyruší."
+     },
+     {
+      "text": "Konečná cena je o 5 % nižší než původní cena.",
+      "why": "To vyjde, když se procenta jen odečtou (20 − 25), ale každá změna se počítá z jiného základu."
+     },
+     {
+      "text": "Konečná cena je o 10 % nižší než původní cena.",
+      "why": "Správně: 1,2 · 0,75 = 0,9, konečná cena je tedy 90 % původní ceny."
+     },
+     {
+      "text": "Konečná cena je o 5 % vyšší než původní cena.",
+      "why": "Snížení o 25 % je větší než zvýšení o 20 %, takže cena nemůže vzrůst."
+     },
+     {
+      "text": "Konečná cena je o 10 % vyšší než původní cena.",
+      "why": "Cena se celkově snížila, protože 1,2 · 0,75 = 0,9 je méně než 1."
+     }
+    ],
+    "hint": "Zvol si původní cenu, třeba 100 Kč, a proveď obě změny postupně.",
+    "short_explanation": "Konečná cena je 1,2 · 0,75 = 0,9 původní ceny, tedy o 10 % nižší.",
+    "worked_solution": "Pochopit je potřeba, že druhá změna se počítá z **nové** ceny, ne z původní.\n1) Zvolme původní cenu 100 Kč.\n2) Zvýšení o 20 %: 100 + 20 = 120 Kč.\n3) Snížení o 25 % ze 120 Kč: 25 % ze 120 je 30 Kč, takže 120 − 30 = 90 Kč.\n4) 90 Kč je 90 % ze 100 Kč, cena je tedy o 10 % nižší než původní.\nObecně: 1,2 · 0,75 = 0,9.\nČastá chyba: procenta se jen sečtou nebo odečtou (+20 − 25 = −5 %), a pak vyjde chybná odpověď B.",
+    "topics": [
+     "procenta"
+    ]
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "C"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 3,
+   "draft": {
+    "statement": "Pan Král uložil do banky celkem 50 000 Kč na dva různé účty. Na prvním účtu je roční úroková míra 3 %, na druhém 5 %. Z úroků se odvádí daň 15 %. Po jednom roce dostal pan Král z obou účtů dohromady úrok **po zdanění** 1 700 Kč.\n\nKolik korun uložil pan Král na účet s úrokovou mírou 3 %?",
+    "answer_type": "number",
+    "answer": "25000",
+    "hint": "Úrok po zdanění je 85 % úroku před zdaněním. Nejdřív zjisti, jaký byl úrok před zdaněním, a potom sestav rovnici s neznámou x pro částku na prvním účtu.",
+    "short_explanation": "Úrok před zdaněním je 1 700 : 0,85 = 2 000 Kč a z rovnice 0,03x + 0,05(50 000 − x) = 2 000 vyjde x = 25 000.",
+    "worked_solution": "1) Daň 15 % se strhne z úroku, takže pan Král dostal 85 % úroku. Úrok před zdaněním: 1 700 : 0,85 = 2 000 Kč.\n2) Na účet s 3 % uložil x Kč, na účet s 5 % tedy (50 000 − x) Kč.\n3) Úroky před zdaněním: 0,03x + 0,05 · (50 000 − x) = 2 000.\n4) Vyřešíme: 0,03x + 2 500 − 0,05x = 2 000, tedy −0,02x = −500, x = 25 000.\nOvěření: 3 % z 25 000 = 750 Kč, 5 % z 25 000 = 1 250 Kč, dohromady 2 000 Kč. Daň 15 % z 2 000 Kč je 300 Kč, po zdanění zbývá 1 700 Kč. ✓\nČastá chyba: dosadit do rovnice rovnou 1 700 Kč a zapomenout, že daň snížila úrok. Pak vyjde x = 40 000, a to je špatně.",
+    "topics": [
+     "procenta",
+     "slovni-ulohy",
+     "rovnice"
+    ]
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations",
+      "kc"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "25 000 Kč"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "telesa",
+   "run": 1,
+   "position": 1,
+   "draft": {
+    "statement": "Do akvária přilijeme ještě 9 litrů vody. V jaké výšce nade dnem bude potom hladina? Výsledek uveďte v centimetrech.",
+    "answer_type": "number",
+    "answer": "30",
+    "hint": "Převeďte litry na cm³ (1 l = 1 000 cm³) a zjistěte, jak vysokou vrstvu vody tento objem vytvoří nad dnem 60 cm × 30 cm.",
+    "short_explanation": "9 l = 9 000 cm³ a 9 000 : (60 · 30) = 5 cm, takže hladina stoupne z 25 cm na 30 cm.",
+    "worked_solution": "Přilitá voda vytvoří nad původní hladinou vrstvu ve tvaru kvádru, jehož podstava je stejná jako dno akvária.\n\n1. Převedeme jednotky: 9 l = 9 dm³ = 9 000 cm³.\n2. Obsah dna je 60 · 30 = 1 800 cm².\n3. Výška přidané vrstvy: 9 000 : 1 800 = 5 cm.\n4. Nová výška hladiny: 25 + 5 = 30 cm. Akvárium je vysoké 40 cm, voda tedy nepřeteče.\n\nOvěření: voda vysoká 30 cm má objem 60 · 30 · 30 = 54 000 cm³ = 54 l. Původně bylo v akváriu 60 · 30 · 25 = 45 000 cm³ = 45 l a 45 + 9 = 54 ✓.\n\nČastá chyba: 1 l se převede na 100 cm³ místo 1 000 cm³. Pak by vyšlo, že hladina stoupla jen o 0,5 cm.",
+    "topics": [
+     "telesa",
+     "jednotky"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "teleso",
+       "bodies": [
+        {
+         "shape": "kvadr",
+         "a": 60,
+         "b": 30,
+         "c": 40,
+         "fill": "none",
+         "labels": {
+          "a": "60 cm",
+          "b": "30 cm",
+          "c": "40 cm"
+         }
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Akvárium má tvar kvádru. Dno má rozměry 60 cm a 30 cm, výška akvária je 40 cm.",
+      "V akváriu je voda, její hladina je ve výšce 25 cm nade dnem."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "fail",
+     "reasons": [
+      {
+       "code": "final-value-mismatch",
+       "message": "Podrobné řešení končí větou „Akvárium je vysoké 40 cm, voda tedy nepřeteče.“, ve které není hodnota odpovědi; řešení má skončit výsledkem, který je v odpovědi."
+      }
+     ],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "30 cm"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2025-A-06"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": true,
+   "final_answer": "30"
+  },
+  {
+   "topic": "telesa",
+   "run": 1,
+   "position": 2,
+   "draft": {
+    "statement": "Které z následujících tvrzení o hranolu je pravdivé?",
+    "answer_type": "choice",
+    "answer": "B",
+    "options": [
+     {
+      "text": "Objem hranolu je 96 cm³.",
+      "why": "Nepravda: obsah trojúhelníkové podstavy je 3 · 4 : 2 = 6 cm², takže objem je 6 · 8 = 48 cm³. Číslo 96 vyjde, když zapomenete dělit dvěma."
+     },
+     {
+      "text": "Povrch hranolu je 108 cm².",
+      "why": "Pravda: podstavy mají dohromady 2 · 6 = 12 cm², plášť má (3 + 4 + 5) · 8 = 96 cm² a 12 + 96 = 108 cm²."
+     },
+     {
+      "text": "Obsah pláště hranolu je 56 cm².",
+      "why": "Nepravda: 56 cm² vyjde, když vynecháte stěnu nad přeponou BC. Plášť má (3 + 4 + 5) · 8 = 96 cm²."
+     },
+     {
+      "text": "Hranol má 9 vrcholů.",
+      "why": "Nepravda: trojboký hranol má 6 vrcholů. Číslo 9 je počet jeho hran."
+     },
+     {
+      "text": "Hranol má 6 hran.",
+      "why": "Nepravda: hranol má 3 hrany v každé podstavě a 3 boční hrany, tedy 9 hran."
+     }
+    ],
+    "hint": "Nejdřív spočítejte délku přepony BC podle Pythagorovy věty. Plášť tvoří tři obdélníky, každý s výškou 8 cm.",
+    "short_explanation": "Přepona BC = 5 cm, povrch je 2 · 6 + (3 + 4 + 5) · 8 = 108 cm².",
+    "worked_solution": "Podstava je pravoúhlý trojúhelník s odvěsnami 4 cm a 3 cm.\n\n1. Přepona podle Pythagorovy věty: BC² = 4² + 3² = 16 + 9 = 25, tedy BC = 5 cm.\n2. Obsah podstavy: 4 · 3 : 2 = 6 cm².\n3. Objem: V = 6 · 8 = 48 cm³. Tvrzení A neplatí.\n4. Plášť tvoří tři obdélníky 4 × 8, 3 × 8 a 5 × 8, takže má obsah (4 + 3 + 5) · 8 = 96 cm². Tvrzení C neplatí.\n5. Povrch: S = 2 · 6 + 96 = 108 cm². Tvrzení B platí.\n6. Trojboký hranol má 6 vrcholů a 9 hran. Tvrzení D a E neplatí.\n\nČastá chyba: obsah trojúhelníku se počítá jako 4 · 3 bez dělení dvěma, nebo se do pláště zapomene započítat stěna nad přeponou.",
+    "topics": [
+     "telesa",
+     "pythagoras"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "teleso",
+       "bodies": [
+        {
+         "shape": "hranol",
+         "base": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           0,
+           3
+          ]
+         ],
+         "height": 8,
+         "fill": "none",
+         "names": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "edge_labels": [
+          {
+           "from": "A",
+           "to": "B",
+           "text": "4 cm"
+          },
+          {
+           "from": "A",
+           "to": "C",
+           "text": "3 cm"
+          },
+          {
+           "from": "A",
+           "to": "D",
+           "text": "8 cm"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Podstavou kolmého trojbokého hranolu *ABCDEF* je pravoúhlý trojúhelník *ABC* s pravým úhlem u vrcholu *A*.",
+      "Odvěsny měří |*AB*| = 4 cm a |*AC*| = 3 cm, výška hranolu je 8 cm."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "B"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "telesa",
+   "run": 1,
+   "position": 3,
+   "draft": {
+    "statement": "Kolik krychliček má natřenou **právě jednu** stěnu?",
+    "answer_type": "number",
+    "answer": "22",
+    "hint": "Krychlička má natřenou právě jednu stěnu, když leží na jedné stěně kvádru, ale ne na žádné jeho hraně. U každé stěny kvádru proto odeberte krajní řady krychliček.",
+    "short_explanation": "Na každé stěně se započítají jen vnitřní krychličky: 2 · (1 · 2) + 2 · (1 · 3) + 2 · (2 · 3) = 4 + 6 + 12 = 22.",
+    "worked_solution": "Právě jednu natřenou stěnu mají krychličky, které leží uvnitř některé stěny kvádru, tedy ne na jeho hraně.\n\nKdyž u stěny o rozměrech m × n odebereme krajní řady, zůstane (m − 2) · (n − 2) krychliček:\n- dvě stěny 5 × 3: (5 − 2) · (3 − 2) = 3 · 1 = 3, dohromady 6,\n- dvě stěny 5 × 4: (5 − 2) · (4 − 2) = 3 · 2 = 6, dohromady 12,\n- dvě stěny 3 × 4: (3 − 2) · (4 − 2) = 1 · 2 = 2, dohromady 4.\n\nCelkem 6 + 12 + 4 = 22 krychliček.\n\nOvěření (všech krychliček musí být 60):\n- bez nátěru, tedy uvnitř kvádru: 3 · 1 · 2 = 6,\n- se dvěma natřenými stěnami, tedy na hranách bez rohů: 4 · (3 + 1 + 2) = 24,\n- se třemi natřenými stěnami, tedy v rozích: 8.\nA skutečně 6 + 22 + 24 + 8 = 60 ✓.\n\nČastá chyba: započítat celé stěny (např. 5 · 3 = 15) včetně krychliček na hranách, které mají natřené dvě nebo tři stěny.",
+    "topics": [
+     "telesa",
+     "prostor"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "teleso",
+       "bodies": [
+        {
+         "shape": "krychle",
+         "fill": "light",
+         "cubes": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           0
+          ],
+          [
+           2,
+           0,
+           0
+          ],
+          [
+           3,
+           0,
+           0
+          ],
+          [
+           4,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ],
+          [
+           2,
+           1,
+           0
+          ],
+          [
+           3,
+           1,
+           0
+          ],
+          [
+           4,
+           1,
+           0
+          ],
+          [
+           0,
+           2,
+           0
+          ],
+          [
+           1,
+           2,
+           0
+          ],
+          [
+           2,
+           2,
+           0
+          ],
+          [
+           3,
+           2,
+           0
+          ],
+          [
+           4,
+           2,
+           0
+          ],
+          [
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           2,
+           0,
+           1
+          ],
+          [
+           3,
+           0,
+           1
+          ],
+          [
+           4,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           1
+          ],
+          [
+           2,
+           1,
+           1
+          ],
+          [
+           3,
+           1,
+           1
+          ],
+          [
+           4,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           1,
+           2,
+           1
+          ],
+          [
+           2,
+           2,
+           1
+          ],
+          [
+           3,
+           2,
+           1
+          ],
+          [
+           4,
+           2,
+           1
+          ],
+          [
+           0,
+           0,
+           2
+          ],
+          [
+           1,
+           0,
+           2
+          ],
+          [
+           2,
+           0,
+           2
+          ],
+          [
+           3,
+           0,
+           2
+          ],
+          [
+           4,
+           0,
+           2
+          ],
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           1,
+           1,
+           2
+          ],
+          [
+           2,
+           1,
+           2
+          ],
+          [
+           3,
+           1,
+           2
+          ],
+          [
+           4,
+           1,
+           2
+          ],
+          [
+           0,
+           2,
+           2
+          ],
+          [
+           1,
+           2,
+           2
+          ],
+          [
+           2,
+           2,
+           2
+          ],
+          [
+           3,
+           2,
+           2
+          ],
+          [
+           4,
+           2,
+           2
+          ],
+          [
+           0,
+           0,
+           3
+          ],
+          [
+           1,
+           0,
+           3
+          ],
+          [
+           2,
+           0,
+           3
+          ],
+          [
+           3,
+           0,
+           3
+          ],
+          [
+           4,
+           0,
+           3
+          ],
+          [
+           0,
+           1,
+           3
+          ],
+          [
+           1,
+           1,
+           3
+          ],
+          [
+           2,
+           1,
+           3
+          ],
+          [
+           3,
+           1,
+           3
+          ],
+          [
+           4,
+           1,
+           3
+          ],
+          [
+           0,
+           2,
+           3
+          ],
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           2,
+           2,
+           3
+          ],
+          [
+           3,
+           2,
+           3
+          ],
+          [
+           4,
+           2,
+           3
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Kvádr s rozměry 5 cm, 3 cm a 4 cm je složený z 60 stejných krychliček s hranou 1 cm.",
+      "Celý povrch kvádru natřeli barvou a potom kvádr rozložili zpět na jednotlivé krychličky."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "22"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  }
+ ],
+ "metrics": {
+  "overall": {
+   "problems": 6,
+   "runs": 2,
+   "runs_failed": 0,
+   "status_after_rewrite": {
+    "ok": 6,
+    "review": 0,
+    "rejected": 0
+   },
+   "rewritten": 1,
+   "gates": {
+    "wrong_answers": 0,
+    "wrong_by": {},
+    "copies": 0,
+    "close_to_real": 1
+   },
+   "solution_not_ending_at_answer": 1,
+   "ill_posed": {},
+   "ill_posed_problems": 0,
+   "check_errors": {},
+   "checks_not_run": {},
+   "drafts_passing_all": 5,
+   "scope": {
+    "in": 6,
+    "solution_out": 0,
+    "out": 0,
+    "not_run": 0
+   },
+   "scope_reasons": {},
+   "code": {
+    "failed": 1,
+    "by_reason": {
+     "final-value-mismatch": 1
+    }
+   },
+   "style": {
+    "words_mean": 26,
+    "words_median": 20.5,
+    "answer_types": {
+     "number": 4,
+     "choice": 2
+    },
+    "notes": {
+     "calculations": 6,
+     "kc": 1
+    }
+   },
+   "figures": {
+    "with_figure": 4,
+    "with_issues": 0
+   },
+   "diversity": {
+    "repeat_within_run": 0,
+    "repeat_across_runs": 0,
+    "later_problems": 0,
+    "repeat_rate_across_runs": null,
+    "repeat_pairs": 0,
+    "statement_similarity_within_run": 0.031,
+    "statement_similarity_across_runs": null,
+    "answer_similarity_across_runs": null,
+    "same_answer_across_runs": 0
+   },
+   "cost": {
+    "usd": 1.1201,
+    "tokens": 209018,
+    "seconds": 135.0,
+    "usd_per_problem": 0.1867,
+    "seconds_per_problem": 22.5,
+    "usd_per_ok": 0.1867,
+    "by_step": {
+     "write": 0.1862,
+     "check": 0.8293,
+     "rewrite": 0.1046
+    }
+   }
+  },
+  "topics": {
+   "procenta": {
+    "problems": 3,
+    "runs": 1,
+    "runs_failed": 0,
+    "status_after_rewrite": {
+     "ok": 3,
+     "review": 0,
+     "rejected": 0
+    },
+    "rewritten": 0,
+    "gates": {
+     "wrong_answers": 0,
+     "wrong_by": {},
+     "copies": 0,
+     "close_to_real": 0
+    },
+    "solution_not_ending_at_answer": 0,
+    "ill_posed": {},
+    "ill_posed_problems": 0,
+    "check_errors": {},
+    "checks_not_run": {},
+    "drafts_passing_all": 3,
+    "scope": {
+     "in": 3,
+     "solution_out": 0,
+     "out": 0,
+     "not_run": 0
+    },
+    "scope_reasons": {},
+    "code": {
+     "failed": 0,
+     "by_reason": {}
+    },
+    "style": {
+     "words_mean": 36,
+     "words_median": 46,
+     "answer_types": {
+      "number": 2,
+      "choice": 1
+     },
+     "notes": {
+      "calculations": 3,
+      "kc": 1
+     }
+    },
+    "figures": {
+     "with_figure": 1,
+     "with_issues": 0
+    },
+    "diversity": {
+     "repeat_within_run": 0,
+     "repeat_across_runs": 0,
+     "later_problems": 0,
+     "repeat_rate_across_runs": null,
+     "repeat_pairs": 0,
+     "statement_similarity_within_run": 0.043,
+     "statement_similarity_across_runs": null,
+     "answer_similarity_across_runs": null,
+     "same_answer_across_runs": 0
+    },
+    "cost": {
+     "usd": 0.4752,
+     "tokens": 96606,
+     "seconds": 54.5,
+     "usd_per_problem": 0.1584,
+     "seconds_per_problem": 18.2,
+     "usd_per_ok": 0.1584,
+     "by_step": {
+      "write": 0.0735,
+      "check": 0.4018,
+      "rewrite": 0
+     }
+    }
+   },
+   "telesa": {
+    "problems": 3,
+    "runs": 1,
+    "runs_failed": 0,
+    "status_after_rewrite": {
+     "ok": 3,
+     "review": 0,
+     "rejected": 0
+    },
+    "rewritten": 1,
+    "gates": {
+     "wrong_answers": 0,
+     "wrong_by": {},
+     "copies": 0,
+     "close_to_real": 1
+    },
+    "solution_not_ending_at_answer": 1,
+    "ill_posed": {},
+    "ill_posed_problems": 0,
+    "check_errors": {},
+    "checks_not_run": {},
+    "drafts_passing_all": 2,
+    "scope": {
+     "in": 3,
+     "solution_out": 0,
+     "out": 0,
+     "not_run": 0
+    },
+    "scope_reasons": {},
+    "code": {
+     "failed": 1,
+     "by_reason": {
+      "final-value-mismatch": 1
+     }
+    },
+    "style": {
+     "words_mean": 16,
+     "words_median": 16,
+     "answer_types": {
+      "number": 2,
+      "choice": 1
+     },
+     "notes": {
+      "calculations": 3
+     }
+    },
+    "figures": {
+     "with_figure": 3,
+     "with_issues": 0
+    },
+    "diversity": {
+     "repeat_within_run": 0,
+     "repeat_across_runs": 0,
+     "later_problems": 0,
+     "repeat_rate_across_runs": null,
+     "repeat_pairs": 0,
+     "statement_similarity_within_run": 0.018,
+     "statement_similarity_across_runs": null,
+     "answer_similarity_across_runs": null,
+     "same_answer_across_runs": 0
+    },
+    "cost": {
+     "usd": 0.6448,
+     "tokens": 112412,
+     "seconds": 80.5,
+     "usd_per_problem": 0.2149,
+     "seconds_per_problem": 26.8,
+     "usd_per_ok": 0.2149,
+     "by_step": {
+      "write": 0.1127,
+      "check": 0.4275,
+      "rewrite": 0.1046
+     }
+    }
+   }
+  }
+ }
+}
