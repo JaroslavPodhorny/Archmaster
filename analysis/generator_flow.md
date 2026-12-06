@@ -8,14 +8,23 @@ Written 5 December 2026, rewritten the same day when the checking pipeline was b
  /banka „Vygenerovat do banky“ (POST /api/bank/generate) or try_gen.py run
                          |
                          v
- WRITE   baseline writer, unchanged: one AI call writes `count` problems
-         (system: writer_system.md + the 2027 map; request: writer.md + figure_guide.md)
+ PLAN    code sets the limits: skills the set must contain (the topic's 2027 skills the bank has
+         least of, against how often CERMAT tests them), kinds of situation used up in the bank
+         one AI call (planner.md) sees the topic profile, the bank's problems and the limits, and
+         returns one brief per problem: skill (+ second skill), situation, direction, format, move
+         code checks the plan; broken rules go back once, briefs still breaking them are dropped
+                         |
+                         v
+ WRITE   one AI call writes one problem per brief (writer_briefs.md; system: writer_system.md +
+         the 2027 map; the writer never sees the profile); each problem keeps its brief
+         (--no-plan / plan=False: the baseline writer, writer.md, one call for the topic)
          figure check → one figure repair call (repair_figures.md)
                          |
                          v   each problem (3 at once)
  CHECK   code checks, no AI:  code (schema, numbers, SymPy calculations, answer vs solution,
                               closed formats, style)   figure (figure against its labels)
-         AI checks in parallel threads:
+         AI checks in parallel threads (default: copy and repeat; solve and scope on request,
+         and always in the evaluation):
              solve   a fresh AI call solves from what the student sees; SymPy compares answers
              scope   AI audit of every solution step against the 2027 scope sheet + skill names,
                      then code: tripwire words, skills removed in 2027
@@ -52,7 +61,9 @@ The on-the-spot quiz („Vygenerovat“ on `/kviz`, `quiz.generate`) still uses 
 | Copy / repeat | `checks/copy.py`, `analysis/data/m9_map_topics_tree.tsv` | Candidates by code (shared distinctive numbers, text similarity with the task and its solution line, topic); a Sonnet judge; code enforces the copy rule (§8.2 of the plan). A candidate the judge leaves out → error. |
 | Pipeline | `generator/pipeline.py` | `generate(...)` and `save(...)` as in §1; `decide(...)` is the whole decision rule. |
 | Trace | `generator/trace.py`, `backend/db/005_gen_trace.sql` | `DbTrace(conn)` or `MemoryTrace()`; `traced(ask, …)` records an AI call; `replay_step(conn, step_id, ask, prompt_file=, model=)` re-runs one step with a changed prompt or model. |
-| Evaluation | `generator/evaluate.py`, `analysis/generator_eval/` | Runs a variant on the fixed test set (6 topics × runs × problems). It measures the **first draft** (before any rewrite): wrong answers and copies as gates, scope, code reasons, style statistics, figure issues, diversity (repeat check across runs + character 3-gram similarity), and cost. `compare` applies the rules of 01 §4. Only the variant `baseline` exists. |
+| Evaluation | `generator/evaluate.py`, `analysis/generator_eval/` | Runs a variant on the fixed test set (6 topics × runs × problems). It measures the **first draft** (before any rewrite): wrong answers and copies as gates, scope, code reasons, style statistics, figure issues, diversity (repeat check across runs + character 3-gram similarity), and cost. `compare` applies the rules of 01 §4. Variants: `baseline` and `planned`. |
+| Topic profiles | `generator/profiles.py`, `analysis/data/m9_profiles/<topic>.md` | How CERMAT tests a map topic, for the planner (not used by the pipeline yet; 08). Counted from analysis/data: the topic's skills on the 2027 list with item counts, formats, positions, success rates, skills of other topics they are combined with. Optional hand notes per topic, each claim citing the items it was checked on in the PDFs (only `procenta` so far). Never a real task's wording, situation or numbers. |
+| Planner | `generator/planner.py`, `prompts/planner*.md`, `prompts/writer_briefs.md` | `limits` (code), `plan` (AI + `check_plan`), `write` (one problem per brief). The brief is stored on the problem in its trace candidate; `problem_bank` reads it back as `brief`, so the next plan counts what the bank holds. Bank problems written before the planner have no brief and are shown to the planner by their statement only. |
 | Script | `backend/try_gen.py` | `run`, `show <run_id>`, `replay <step_id>`, `eval`, `eval --compare`. |
 
 ## 3. Measured so far (5 December 2026)
@@ -68,7 +79,7 @@ The on-the-spot quiz („Vygenerovat“ on `/kviz`, `quiz.generate`) still uses 
 
 ## 4. Known gaps
 
-1. The writer repeats itself across runs. For procenta the pipeline runs gave the same three problem types (a chart difference, a price raised then cut, interest after tax). The repeat check catches this against the bank; the writer still produces it. A variant (planning in code, the bank summary) is the next experiment, once the baseline is measured.
+1. The writer repeats itself across runs. For procenta the pipeline runs gave the same three problem types (a chart difference, a price raised then cut, interest after tax). The repeat check catches this against the bank; the writer still produces it. In the 20 real tests, two changes in a row appear in 4 of 81 percentage items and interest in 2. The fix being built (generator_design/08): a planner that sees the topic profile and the bank and designs the set, within limits set by code, before the writer writes.
 2. Every check was validated only on small hand-made sets; the plan wants ~140/115 scope cases and ~80 copy pairs.
 3. The 32 tasks of 2024 A and B have no extracted text in the problem database, so the copy check compares generated problems with them only through their solution lines. (The recorded test run's rejection of a deposit-with-tax problem as a copy of 2024 A 16 was checked by hand and is correct: same situation, two of three numbers.)
 4. No problem format with parts, no solution blocks, no difficulty, no debug page (needs a mockup), no owner rating of problems.
@@ -89,3 +100,5 @@ uv run --project backend pytest backend/tests -k gen                            
 - 30 November 2026: figures as data, the figure check and the one repair round.
 - 5 December 2026: restructured into generator → problem bank → quizzes. `generate_problems` only writes problems, and the caller stores them with an origin.
 - 5 December 2026: `generator.py` became the package `generator/`. Added a clean-context AI call, prompts in files, tracing, code / solve / scope / copy / repeat checks, the decide–rewrite–save pipeline with a status per problem, the evaluation harness, and the 2027 map and scope sheet.
+- 6 December 2026: topic profiles (`profiles.py`, notes for procenta), the first piece of the planner from generator_design/08.
+- 6 December 2026: the planner (`planner.py`): code limits, an AI plan of briefs, one problem per brief. It is now the default for the bank, with only the code, copy and repeat checks; solve and scope run on request and in the evaluation. First run (procenta, 5 problems, 129 s, $1.09): five different skills, situations and directions, all ok.

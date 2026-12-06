@@ -3,13 +3,17 @@
     candidates = generate('procenta', 3, ask=claude_cli, trace=MemoryTrace())
     ids = save(conn, 'procenta', candidates, trace)
 
-1. WRITE: the baseline writer, unchanged (one AI call for `count` problems), with its figure repair.
+1. PLAN and WRITE (default): the planner (planner.py) designs the set within limits set by code and
+   returns one brief per problem; the writer writes one problem per brief in one call, with its figure
+   repair. With plan=False, the baseline writer instead (one call for `count` problems, no briefs).
 2. CHECK each problem (problems in parallel): the code checks first, no AI: `code` (schema, numbers,
    calculations, style) and `figure` (the figure against its own labels). A problem that fails them
    unfixably (no statement) stops there. Then the AI checks in parallel threads, each traced into its
-   own step: `solve` (blind solve), `scope` (curriculum of the exam year), `copy` (against real CERMAT
-   items) and `repeat` (against the bank's problems and the problems written earlier in this run).
-   No check sees another check's output.
+   own step: `copy` (against real CERMAT items) and `repeat` (against the bank's problems and the
+   problems written earlier in this run); on request also `solve` (blind solve) and `scope`
+   (curriculum of the exam year). No check sees another check's output. The default leaves solve and
+   scope out: wrong or out-of-scope problems were not what went wrong in practice, sameness was, so
+   the time goes to planning (generator_design/08); the evaluation still runs every check.
 3. DECIDE in code (`decide`): all pass → 'ok'. An unfixable failure (a copy of a real item, scope
    `out`, an empty problem) → 'rejected', never rewritten. A fixable failure → ONE REWRITE: the AI
    gets the problem and only the failing reasons and returns the whole problem, which becomes a new
@@ -38,30 +42,31 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from backend.core import figures, problem_bank
-from backend.core.generator import ai, baseline, prompts
+from backend.core.generator import ai, baseline, planner, prompts
 from backend.core.generator.checks import copy, reason, result, solve
 from backend.core.generator.checks.code import check_code
 from backend.core.generator.checks.scope import check_scope
 from backend.core.generator.trace import DbTrace, Trace, config, traced
 
 ALL = ('code', 'figure', 'solve', 'scope', 'copy', 'repeat')
+DEFAULT_CHECKS = ('code', 'figure', 'copy', 'repeat')
 CODE_CHECKS = ('code', 'figure')
-VARIANT = 'checked'
 PROBLEMS_AT_ONCE = 3        # with 4 AI checks each: at most 12 AI calls at once
 ITEM_SCHEMA = baseline.PROBLEM_SCHEMA['properties']['problems']['items']
-PROMPTS = ['writer_system', 'writer', 'figure_guide', 'repair_figures', 'solver_system', 'solver', 'scope',
+PROMPTS = ['planner_system', 'planner', 'writer_briefs', 'writer_system', 'writer', 'figure_guide', 'repair_figures', 'solver_system', 'solver', 'scope',
            'copy_system', 'copy', 'rewrite']
 
 
 def generate(topic_id: str, count: int, *, ask: ai.Ask, trace: Trace, solve_ask: ai.Ask | None = None,
-             bank_problems=(), db_path: str | Path = copy.DB_PATH, checks=ALL, year: int = 2027,
-             note: str = '', trigger: str = 'script') -> list[dict]:
+             bank_problems=(), db_path: str | Path = copy.DB_PATH, checks=DEFAULT_CHECKS, year: int = 2027,
+             note: str = '', trigger: str = 'script', plan: bool = True) -> list[dict]:
     """Write `count` problems on a topic and check them. Returns one candidate per problem written:
     {problem, status 'ok' | 'review' | 'rejected', results [check results], rewritten, cid}.
 
     `ask` writes, rewrites and runs the scope and copy judges; `solve_ask` solves blind (default: `ask`
     bound to the solver's model when it takes a `model` keyword). `bank_problems` are the bank's
-    problems of the topic (problem_bank.list_problems rows) for the repeat check. Raises ValueError
+    problems of the topic (problem_bank.list_problems rows, with their briefs) for the planner and
+    the repeat check. `note` goes to the baseline writer only. Raises ValueError
     for an unknown topic or check and RuntimeError when the writer fails."""
     unknown = set(checks) - set(ALL)
     if unknown:
@@ -71,12 +76,17 @@ def generate(topic_id: str, count: int, *, ask: ai.Ask, trace: Trace, solve_ask:
         raise ValueError(f'unknown topic {topic_id!r}')
     run = _Run(topic, trace, ask, solve_ask or _with_model(ask, solve.MODEL), list(bank_problems),
                str(db_path), [c for c in ALL if c in checks], year)
-    request = {'topic': topic_id, 'count': count, 'note': note, 'checks': run.checks, 'year': year}
+    request = {'topic': topic_id, 'count': count, 'note': note, 'checks': run.checks, 'year': year, 'plan': plan}
     models = {'write': ai.bound(ask, 'model'), 'solve': ai.bound(run.solve_ask, 'model'),
               'judges': ai.bound(ask, 'model'), 'rewrite': ai.bound(ask, 'model')}
     with trace.run(request, config(PROMPTS, models, checks=run.checks, year=year), topic_id=topic_id,
-                   variant=VARIANT, trigger=trigger):
-        drafts = baseline.generate_problems(topic_id, count, ask=_writer_ask(ask, trace), note=note)
+                   variant='planned' if plan else 'checked', trigger=trigger):
+        if plan:
+            briefs, _ = planner.plan(topic_id, count, ask, run.bank,
+                                     traced_ask=lambda inputs: traced(ask, trace, 'planner', inputs, kind='plan'))
+            drafts = planner.write(topic_id, briefs, _writer_ask(ask, trace, 'writer_briefs'))
+        else:
+            drafts = baseline.generate_problems(topic_id, count, ask=_writer_ask(ask, trace), note=note)
         earlier = [dict(p, id=f'run-{n}') for n, p in enumerate(drafts, 1)]
         with ThreadPoolExecutor(PROBLEMS_AT_ONCE) as pool:
             return list(pool.map(lambda n: run.candidate(drafts[n - 1], n, earlier[:n - 1]),
@@ -197,7 +207,7 @@ class _Run:
     def rewrite(self, problem: dict, results: list[dict], cid: str) -> dict | None:
         """One AI call that gets the problem and the failing reasons; the whole corrected problem, or
         None when the call fails."""
-        shown = {k: v for k, v in problem.items() if k not in ('figure_issues', 'id')}
+        shown = {k: v for k, v in problem.items() if k not in ('figure_issues', 'id', 'brief')}
         inputs = {'topic_name': self.topic['name'], 'topic_id': self.topic['id'],
                   'reasons': _reasons_text(results), 'problem': json.dumps(shown, ensure_ascii=False, indent=1)}
         system = prompts.render('writer_system', map=baseline.load_map())[0]
@@ -209,6 +219,8 @@ class _Run:
             return None
         known = {t['id'] for t in baseline.topics()}
         new['topics'] = [t for t in new.get('topics') or [] if t in known] or problem.get('topics') or [self.topic['id']]
+        if problem.get('brief'):
+            new['brief'] = problem['brief']
         return new
 
 
@@ -230,9 +242,9 @@ def _reasons_text(results: list[dict]) -> str:
     return '\n'.join(lines)
 
 
-def _writer_ask(ask: ai.Ask, trace: Trace) -> ai.Ask:
-    """The baseline's ask, traced: the writer call as step 'write', the figure repair as 'figure-repair'."""
-    write = traced(ask, trace, 'writer', kind='write')
+def _writer_ask(ask: ai.Ask, trace: Trace, prompt: str = 'writer') -> ai.Ask:
+    """The writer's ask, traced: the writer call as step 'write', the figure repair as 'figure-repair'."""
+    write = traced(ask, trace, prompt, kind='write')
     repair = traced(ask, trace, 'repair_figures', kind='figure-repair')
     return lambda system, prompt, schema: (repair if schema is baseline.FIX_SCHEMA else write)(system, prompt, schema)
 

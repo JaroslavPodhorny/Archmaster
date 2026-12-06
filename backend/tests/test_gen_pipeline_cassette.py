@@ -19,7 +19,7 @@ def test_recorded_run_replays_offline(db_path):
     candidates = pipeline.generate(
         'procenta', 2, trace=trace, db_path=db_path,
         ask=ai.RecordingAsk(None, CASSETTES, 'replay'),
-        solve_ask=ai.RecordingAsk(None, CASSETTES, 'replay', model=solve.MODEL))
+        solve_ask=ai.RecordingAsk(None, CASSETTES, 'replay', model=solve.MODEL), checks=pipeline.ALL, plan=False)
     missing = [r['message'] for s in trace.steps for r in s.get('reasons') or [] if 'MissingCassette' in r['message']]
     assert not missing, f'a request was not recorded (prompt or code changed?): {missing}'
     assert [(c['status'], c['rewritten']) for c in candidates] == [('rejected', False), ('ok', False)]

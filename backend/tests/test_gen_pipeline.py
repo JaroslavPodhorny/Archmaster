@@ -60,7 +60,7 @@ class Fake:
 
 def run(fake, count=1, checks=NO_CHECKS_NEEDING_SQLITE, **kw):
     trace = MemoryTrace()
-    return pipeline.generate('procenta', count, ask=fake, trace=trace, checks=checks, **kw), trace
+    return pipeline.generate('procenta', count, ask=fake, trace=trace, checks=checks, **{'plan': False, **kw}), trace
 
 
 def test_all_checks_pass_is_ok():
@@ -172,7 +172,7 @@ def test_save_stores_status_and_run_and_students_get_only_ok(pg_url):
     with db.connect(pg_url) as conn:
         trace = DbTrace(conn)
         fake = Fake([GOOD, wrong, dict(GOOD, statement='')], solver=['100'], rewrite=wrong)
-        candidates = pipeline.generate('procenta', 3, ask=fake, trace=trace, checks=NO_CHECKS_NEEDING_SQLITE)
+        candidates = pipeline.generate('procenta', 3, ask=fake, trace=trace, checks=NO_CHECKS_NEEDING_SQLITE, plan=False)
         assert [c['status'] for c in candidates] == ['ok', 'review', 'rejected']
         ids = pipeline.save(conn, 'procenta', candidates, trace)
         assert len(ids) == 2 and candidates[2].get('problem_id') is None

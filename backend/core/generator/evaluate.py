@@ -19,10 +19,12 @@ What it measures, and why so:
   points the same way in at least 5 of 6 topics (the same share of fewer topics); else "no difference".
   Style statistics are information, never a score (01 §2.4a).
 
-A variant is a name and a config; the config says which writer to use. Only 'baseline' exists.
+A variant is a name and a config; the config says which writer to use: 'baseline' (one writer call
+for the topic) or 'planned' (the planner's briefs, then one problem per brief; generator_design/08).
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import re
@@ -41,8 +43,10 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = ROOT / 'analysis' / 'generator_eval'
 TOPICS = ('procenta', 'zlomky', 'slovni-ulohy', 'telesa', 'data', 'usudek')   # 01 §1
 RUNS, PER_RUN = 2, 5
-VARIANTS = {'baseline': {'writer': 'baseline'}}
-WRITERS = {'baseline': pipeline.generate}     # the seam for later writers: same signature as pipeline.generate
+VARIANTS = {'baseline': {'writer': 'baseline'}, 'planned': {'writer': 'planned'}}
+# the seam for writers: same signature as pipeline.generate
+WRITERS = {'baseline': functools.partial(pipeline.generate, plan=False),
+           'planned': functools.partial(pipeline.generate, plan=True)}
 
 # code-check reasons that mean the stored answer or a calculation is wrong (the correctness gate)
 WRONG_CODE = ('calculation-wrong', 'key-mismatch')
@@ -50,7 +54,7 @@ WRONG_CODE = ('calculation-wrong', 'key-mismatch')
 # small run: 'final-value-mismatch' on a right answer the solver confirmed), so counted apart
 LOOSE_CODE = ('answer-not-in-solution', 'final-value-mismatch')
 ILL_POSED = ('ambiguous', 'unsolvable', 'several_answers', 'needs_calculator')
-STEP_GROUPS = {'write': ('write', 'figure-repair'), 'check': pipeline.ALL, 'rewrite': ('rewrite',)}
+STEP_GROUPS = {'write': ('plan', 'write', 'figure-repair'), 'check': pipeline.ALL, 'rewrite': ('rewrite',)}
 
 
 # ---------------------------------------------------------------- the test set

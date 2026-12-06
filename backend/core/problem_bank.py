@@ -5,6 +5,8 @@ generated for the bank, 'quiz' for problems generated with a quiz on the spot (q
 A bank problem also has the status the generator's checks gave it (generator/pipeline.py): 'ok', or
 'review' when the owner should look at it first, and the run that made it (gen_runs). Students get
 only 'ok' problems (quizzes from the bank, the counts); the bank page lists 'ok' and 'review'.
+A problem written from a planner brief (generator/planner.py) gets the brief back as `brief`, read
+from its trace candidate (gen_candidates), so the next plan knows what the bank holds.
 """
 from __future__ import annotations
 
@@ -20,11 +22,13 @@ _SELECT = '''
 select p.id::text as id, p.topic_id, p.topics, p.statement, p.answer_type, p.options, p.answer, p.figure,
        p.figure_issues, p.origin, p.status, p.run_id::text as run_id, p.model, p.created_at,
        s.hint, s.short_explanation, s.worked_solution, c.reasons as review_reasons,
-       coalesce(c.rewritten, false) as rewritten
+       coalesce(c.rewritten, false) as rewritten, b.brief
 from problems p
 left join lateral (select * from solutions s where s.problem_id = p.id order by s.created_at limit 1) s on true
 left join lateral (select c.reasons, c.parent_id is not null as rewritten from gen_candidates c
                    where c.problem_id = p.id and p.status = 'review' limit 1) c on true
+left join lateral (select c.problem -> 'brief' as brief from gen_candidates c
+                   where c.problem_id = p.id order by c.attempt desc limit 1) b on true
 '''
 
 

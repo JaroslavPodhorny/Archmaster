@@ -1,6 +1,6 @@
 """Throwaway script: run the checking generator (generator/pipeline.py) and look at its trace.
 
-    uv run --project backend python backend/try_gen.py run procenta --count 3 [--checks code,solve] [--db]
+    uv run --project backend python backend/try_gen.py run procenta --count 3 [--checks code,solve] [--no-plan] [--db]
     uv run --project backend python backend/try_gen.py show <run_id>
     uv run --project backend python backend/try_gen.py replay <step_id> [--prompt-file F] [--model M]
     uv run --project backend python backend/try_gen.py eval --variant baseline [--runs 2] [--per-run 5] [--topics a,b]
@@ -36,19 +36,22 @@ def print_candidate(n: int, c: dict) -> None:
     for letter, o in zip('ABCDE', p.get('options') or []):
         print(f'  {letter}) {o["text"]}')
     print(f'Odpověď: {p.get("answer")}')
+    if b := p.get('brief'):
+        print(f'Brief: {b["skill"]}{" + " + b["second_skill"] if b.get("second_skill") else ""}; '
+              f'{b["situation_kind"]}; {b["direction"]}; {b["format"]}')
     print('Kontroly: ' + ', '.join(f'{r["check"]} {r["verdict"]}' for r in c['results']))
     for r in pipeline.failing_reasons(c['results']):
         print(f'  - [{r["check"]}] {r["code"]}: {r["message"]}')
 
 
 def cmd_run(args) -> None:
-    checks = tuple(args.checks.split(',')) if args.checks else pipeline.ALL
+    checks = tuple(args.checks.split(',')) if args.checks else pipeline.DEFAULT_CHECKS
     started = time.time()
     conn = db.connect() if args.db else None
     t = trace.DbTrace(conn) if conn else trace.MemoryTrace()
     bank = problem_bank.list_problems(conn, args.topic) if conn else []
     candidates = pipeline.generate(args.topic, args.count, ask=generator.claude_cli, trace=t, bank_problems=bank,
-                                   checks=checks, note=args.note)
+                                   checks=checks, note=args.note, plan=not args.no_plan)
     for n, c in enumerate(candidates, 1):
         print_candidate(n, c)
     if conn:
@@ -113,8 +116,9 @@ def main() -> None:
     run = sub.add_parser('run', help='write and check problems on a topic')
     run.add_argument('topic')
     run.add_argument('--count', type=int, default=3)
-    run.add_argument('--checks', default='', help=f'comma-separated, from {",".join(pipeline.ALL)} (default all)')
-    run.add_argument('--note', default='', help='an extra instruction for the writer')
+    run.add_argument('--checks', default='', help=f'comma-separated, from {",".join(pipeline.ALL)} (default {",".join(pipeline.DEFAULT_CHECKS)})')
+    run.add_argument('--no-plan', action='store_true', help='the baseline writer instead of planner + briefs')
+    run.add_argument('--note', default='', help='an extra instruction for the baseline writer')
     run.add_argument('--db', action='store_true', help='trace into DATABASE_URL and save to the bank')
     show = sub.add_parser('show', help='the timeline of a run stored in the database')
     show.add_argument('run_id')

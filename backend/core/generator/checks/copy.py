@@ -35,6 +35,7 @@ from pathlib import Path
 from backend.core.generator import prompts
 from backend.core.generator.ai import Ask
 from backend.core.generator.checks import reason, result, seen_text
+from backend.core.generator.profiles import map_topics
 
 ROOT = Path(__file__).resolve().parents[4]
 DB_PATH = ROOT / 'backend' / 'data' / 'problems.sqlite'
@@ -142,13 +143,6 @@ class _Index:
 
 # ---------- the real items ----------
 
-def _map_topics(analysis_dir: Path) -> dict[str, list[str]]:
-    rows = [line.rstrip('\n').split('\t') for line in
-            (analysis_dir / 'm9_map_topics_tree.tsv').read_text(encoding='utf-8').splitlines()
-            if line and not line.startswith('#')]
-    return {topic: ids.split() for topic, ids in rows[1:]}
-
-
 def _item_segment(text: str, item: str, items: list[str]) -> str:
     """The part of a task's text that belongs to one sub-item ("15.2 … " up to "15.3 ")."""
     def at(name):
@@ -167,7 +161,7 @@ def real_tasks(db_path: str = str(DB_PATH), analysis_dir: str = str(ANALYSIS_DAT
     {id, test, task, text, items: [{item, segment, reseni, principy}], topics, numbers}."""
     analysis = Path(analysis_dir)
     solutions = json.loads((analysis / 'm9_item_solutions.json').read_text(encoding='utf-8'))
-    topic_ids = _map_topics(analysis)
+    topic_ids = map_topics(analysis)
     if not Path(db_path).exists():
         raise FileNotFoundError(f'no problem database at {db_path}: build it with '
                                 '`uv run --project backend python backend/try_problem_db.py build`')

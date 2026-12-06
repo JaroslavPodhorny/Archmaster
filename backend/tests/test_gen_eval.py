@@ -119,7 +119,7 @@ def test_a_failed_run_is_recorded_and_the_others_go_on():
 
 def test_unknown_writer():
     with pytest.raises(ValueError, match='unknown writer'):
-        evaluate.run_variant('x', {'writer': 'planned'}, Fake([GOOD]))
+        evaluate.run_variant('x', {'writer': 'nonsense'}, Fake([GOOD]))
 
 
 def _p(topic='procenta', run=1, position=1, statement='Kolik je 20 % z 500?', answer='100', **checks):

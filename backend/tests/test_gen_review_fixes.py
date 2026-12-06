@@ -52,7 +52,7 @@ def test_a_rewrite_with_a_new_answer_is_solved_again():
     pass must not approve it; every check runs again and the solver's 100 ≠ 125 sends it to review."""
     ask = fake([GOOD], [SOLUTION_OUT, IN], rewrite=CHANGED_ANSWER)
     trace = MemoryTrace()
-    [c] = pipeline.generate('procenta', 1, ask=ask, trace=trace, checks=('code', 'figure', 'solve', 'scope'))
+    [c] = pipeline.generate('procenta', 1, ask=ask, trace=trace, checks=('code', 'figure', 'solve', 'scope'), plan=False)
     assert c['rewritten'] and c['problem']['answer'] == '125'
     assert c['status'] == 'review'
     assert {r['check']: r['verdict'] for r in c['results']}['solve'] == 'fail'
@@ -70,7 +70,7 @@ def test_one_failing_problem_does_not_end_the_others():
 
     ask = fake([GOOD, dict(GOOD, statement=GOOD['statement'].replace('500', '400'), answer='80',
                            worked_solution='Pětina z 400 korun: 400 : 5 = 80. Ušetříme 80 korun.')], [IN], solver='80')
-    first, second = pipeline.generate('procenta', 2, ask=ask, trace=Flaky(), checks=('code', 'solve', 'scope'))
+    first, second = pipeline.generate('procenta', 2, ask=ask, trace=Flaky(), checks=('code', 'solve', 'scope'), plan=False)
     assert first['status'] == 'review' and first['cid'] is None
     assert first['results'][0]['verdict'] == 'error' and 'database went away' in first['results'][0]['reasons'][0]['message']
     assert second['status'] == 'ok'
