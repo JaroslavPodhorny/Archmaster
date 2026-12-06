@@ -1,0 +1,1441 @@
+{
+ "meta": {
+  "variant": "baseline",
+  "config": {
+   "writer": "baseline"
+  },
+  "date": "2026-12-06",
+  "requests": [
+   {
+    "topic": "procenta",
+    "run": 1,
+    "count": 3
+   },
+   {
+    "topic": "procenta",
+    "run": 2,
+    "count": 3
+   },
+   {
+    "topic": "data",
+    "run": 1,
+    "count": 3
+   },
+   {
+    "topic": "data",
+    "run": 2,
+    "count": 3
+   }
+  ],
+  "checks": [
+   "code",
+   "figure",
+   "solve",
+   "scope",
+   "copy",
+   "repeat"
+  ],
+  "year": 2027,
+  "experiment_id": null,
+  "run_config": {
+   "prompts": {
+    "planner_system": "6c764ece2f36d8ccdd432a61eb624793022f0db1b0276948b7c2dff0b17b4665",
+    "planner": "bb83ffb3006a91ab062d91ef8867d606ada345e4de199f3b8fcbddc55dea4fe7",
+    "writer_briefs": "26eaa7fc82dc9a3f44f34e998259812f898b2a7c68e5d520ab1f70ac85f13899",
+    "writer_system": "553281a636db44a5ec5b0a0d99a9a1e472700a6cc27429bf061e582d804af6b7",
+    "writer": "6fde96ab045c1f6c04216f64228f0dfa9a2a21044c382df6abefeea25e69552d",
+    "figure_guide": "072a13ef024324d6865fb44815dc418c236e688869b9102272a3dc2134d82eaa",
+    "repair_figures": "a12ec6fa38e5b2b65fde39dde09e9e2b31ddeacf396339e5136f22f3bd19df93",
+    "solver_system": "73243ebfbb86c0b44653c84b486e33b8e1aeec91c821289c10aedb31e303227e",
+    "solver": "f013f8b657ae43168cb8726aeea12f9730eea2f4e0cae7ff12c66b329db46d6f",
+    "scope": "9bdc8399ba12caa95dd8a9143292fc82aa852329f8ae8d9a6e0bb090b073a4a5",
+    "copy_system": "c39c7d38e0ca155024a158bc826917a9b587c5320ba07fce5df2096d5c6d2d2a",
+    "copy": "fd2d59b4f8f9f234aaacdfa5618b74c30bcd2176f8fcb8aba68aaf045b7d0223",
+    "rewrite": "dcbed025f4a9d73a23966f2682d1779351c4526fc18040eb25b253b070b9aa8a"
+   },
+   "models": {
+    "write": "claude-opus-5-5",
+    "solve": "claude-sonnet-5-5",
+    "judges": "claude-opus-5-5",
+    "rewrite": "claude-opus-5-5"
+   },
+   "checks": [
+    "code",
+    "figure",
+    "solve",
+    "scope",
+    "copy",
+    "repeat"
+   ],
+   "year": 2027
+  },
+  "git_commit": "c79305024e59609299da6015de4d92446698f0f0-dirty"
+ },
+ "runs": [
+  {
+   "topic": "procenta",
+   "run": 1,
+   "count": 3,
+   "run_id": "16afc797-0c08-4815-937e-0d0c7f8935fe",
+   "error": null,
+   "problems": 3,
+   "seconds": 53.2,
+   "cost_usd": 0.7641870000000001,
+   "input_tokens": 24,
+   "output_tokens": 10762,
+   "cache_read_tokens": 12115,
+   "cache_write_tokens": 73743,
+   "cost_by_step": {
+    "write": 0.0851,
+    "check": 0.6791,
+    "rewrite": 0
+   }
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "count": 3,
+   "run_id": "b3edfedf-ff47-4436-8868-cf1215e02920",
+   "error": null,
+   "problems": 3,
+   "seconds": 53.0,
+   "cost_usd": 0.5956738,
+   "input_tokens": 26,
+   "output_tokens": 12852,
+   "cache_read_tokens": 51763,
+   "cache_write_tokens": 44983,
+   "cost_by_step": {
+    "write": 0.0785,
+    "check": 0.5172,
+    "rewrite": 0
+   }
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "count": 3,
+   "run_id": "4fd3be6e-7268-4f9a-9a47-8a6a24bee665",
+   "error": null,
+   "problems": 3,
+   "seconds": 62.6,
+   "cost_usd": 0.590964,
+   "input_tokens": 26,
+   "output_tokens": 13811,
+   "cache_read_tokens": 58644,
+   "cache_write_tokens": 42266,
+   "cost_by_step": {
+    "write": 0.0896,
+    "check": 0.5014,
+    "rewrite": 0
+   }
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "count": 3,
+   "run_id": "74dfd753-d484-4280-80e5-6e724e23ba40",
+   "error": null,
+   "problems": 3,
+   "seconds": 99.1,
+   "cost_usd": 1.1656521999999998,
+   "input_tokens": 50,
+   "output_tokens": 25981,
+   "cache_read_tokens": 109971,
+   "cache_write_tokens": 84944,
+   "cost_by_step": {
+    "write": 0.0795,
+    "check": 0.9604,
+    "rewrite": 0.1258
+   }
+  }
+ ],
+ "problems": [
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 1,
+   "draft": {
+    "statement": "Kolik dotázaných žáků zvolilo tenis?",
+    "answer_type": "number",
+    "answer": "60",
+    "hint": "Nejdřív zjisti, kolik procent připadá na tenis. Všechny výseče dohromady dávají 100 %.",
+    "short_explanation": "Na tenis zbývá 100 % − 40 % − 20 % − 15 % = 25 % a 25 % z 240 je 60.",
+    "worked_solution": "Celý kruh odpovídá 100 % dotázaných, tedy všem 240 žákům.\n\n1. Kolik procent připadá na tenis: 100 % − 40 % − 20 % − 15 % = 25 %.\n2. 25 % je čtvrtina celku. Čtvrtina z 240 je 240 : 4 = 60.\n\nOvěření: fotbal 40 % z 240 = 96, hokej 20 % z 240 = 48, ostatní 15 % z 240 = 36, tenis 60. Dohromady 96 + 48 + 36 + 60 = 240 ✓.\n\nČastá chyba: žák spočítá jen chybějící procenta (25) a odpoví 25, místo aby je přepočítal na počet žáků.",
+    "topics": [
+     "procenta",
+     "data"
+    ],
+    "figure": {
+     "text": [
+      "Ve škole se zeptali 240 žáků, jaký sport mají nejraději. Každý žák zvolil právě jednu možnost.",
+      "Kruhový diagram ukazuje, kolik procent žáků zvolilo jednotlivé možnosti. Údaj u tenisu chybí."
+     ],
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "fotbal",
+         "value": 40,
+         "text": "40 %"
+        },
+        {
+         "label": "hokej",
+         "value": 20,
+         "text": "20 %"
+        },
+        {
+         "label": "tenis",
+         "value": 25,
+         "text": "?"
+        },
+        {
+         "label": "ostatní",
+         "value": 15,
+         "text": "15 %"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "60"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 2,
+   "draft": {
+    "statement": "Obchod nejprve zdražil kolo o 25 %. Po měsíci novou cenu kola snížil o 20 %. Které z následujících tvrzení o konečné ceně kola platí?",
+    "answer_type": "choice",
+    "answer": "B",
+    "options": [
+     {
+      "text": "Konečná cena je o 5 % vyšší než původní.",
+      "why": "Procenta nelze jen odečíst (25 − 20), každá změna se počítá z jiného základu."
+     },
+     {
+      "text": "Konečná cena je stejná jako původní.",
+      "why": "Správně: 1,25 · 0,8 = 1, takže cena se vrátila na původní hodnotu."
+     },
+     {
+      "text": "Konečná cena je o 5 % nižší než původní.",
+      "why": "Zlevnění o 20 % se počítá z vyšší ceny, a vyrovná tak přesně zdražení o 25 %; cena neklesla."
+     },
+     {
+      "text": "Konečná cena je o 45 % vyšší než původní.",
+      "why": "Zlevnění cenu snižuje, procenta se tu nesčítají."
+     },
+     {
+      "text": "Konečná cena je o 1 % nižší než původní.",
+      "why": "Tak by to vyšlo při zdražení i zlevnění o stejných 10 %, tady ale 1,25 · 0,8 = 1."
+     }
+    ],
+    "hint": "Zvol si původní cenu, například 100 Kč, a proveď obě změny po sobě. Druhá změna se počítá z nové ceny.",
+    "short_explanation": "Zdražení o 25 % znamená ×1,25, zlevnění o 20 % znamená ×0,8 a 1,25 · 0,8 = 1.",
+    "worked_solution": "Každá změna se počítá z ceny, která platila právě v tu chvíli.\n\n1. Ať kolo původně stálo 100 %, třeba 10 000 Kč.\n2. Zdražení o 25 %: 10 000 + 2 500 = 12 500 Kč.\n3. Zlevnění o 20 % z nové ceny: 20 % z 12 500 je 2 500 Kč, takže 12 500 − 2 500 = 10 000 Kč.\n\nKonečná cena je stejná jako původní. Obecně: 1,25 · 0,8 = 1.\n\nČastá chyba: odečíst procenta (25 % − 20 % = 5 %) a zvolit A. Jenže 20 % se počítá z vyšší ceny, a je to proto víc korun než 20 % z původní ceny.",
+    "topics": [
+     "procenta",
+     "zlomky"
+    ]
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "B"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 3,
+   "draft": {
+    "statement": "Paní Malá uložila peníze na účet na jeden rok s roční úrokovou mírou 3 %. Z úroku banka strhla daň 15 %. Po roce měla paní Malá na účtu i s úrokem po zdanění celkem 61 530 Kč. Žádné jiné peníze na účet nevložila ani z něj nevybrala.\n\nKolik korun paní Malá na účet uložila?",
+    "answer_type": "number",
+    "answer": "60000",
+    "hint": "Zjisti, kolik procent vkladu tvoří úrok, který zůstane po zdanění. Pak sestav rovnici pro neznámý vklad x.",
+    "short_explanation": "Čistý úrok je 85 % ze 3 %, tedy 2,55 % vkladu, takže 1,0255 · x = 61 530 a x = 60 000 Kč.",
+    "worked_solution": "Daň se platí jen z úroku, ne z celého vkladu.\n\n1. Po zdanění zůstane 85 % úroku. Čistý úrok je tedy 0,85 · 3 % = 2,55 % vkladu.\n2. Vklad označíme x. Po roce je na účtu x + 0,0255x = 1,0255x.\n3. Rovnice: 1,0255x = 61 530, po vynásobení 10 000: 10 255x = 615 300 000.\n4. x = 615 300 000 : 10 255 = 60 000, protože 10 255 · 6 = 61 530.\n\nZkouška: úrok 3 % z 60 000 = 1 800 Kč, daň 15 % z 1 800 = 270 Kč, čistý úrok 1 530 Kč, na účtu 60 000 + 1 530 = 61 530 Kč ✓.\n\nČastá chyba: odečíst 3 % od 61 530 nebo odečíst daň 15 % od celého vkladu. Daň se počítá jen z úroku a úrok se počítá z původního vkladu, ne z konečné částky.",
+    "topics": [
+     "procenta",
+     "rovnice"
+    ]
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "decimals-in-solution",
+      "decimals-in-solution",
+      "decimals-in-solution",
+      "decimals-in-solution",
+      "inexact-division",
+      "calculations",
+      "kc"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "60 000"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2024-A-16"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "position": 1,
+   "draft": {
+    "statement": "Pan Novák uložil do banky 80 000 Kč na jeden rok s roční úrokovou mírou 2,5 %. Z úroku se platí daň 15 %. Kolik korun mu banka po roce připíše na účet jako úrok po zdanění?",
+    "answer_type": "number",
+    "answer": "1700",
+    "hint": "Nejdřív spočítej celý úrok za rok, potom z něj odečti daň.",
+    "short_explanation": "Úrok je 2,5 % z 80 000 Kč = 2 000 Kč, po odečtení 15% daně zbude 85 % z 2 000 Kč = 1 700 Kč.",
+    "worked_solution": "1. Úrok za jeden rok: 1 % z 80 000 Kč je 800 Kč, takže 2,5 % je 2,5 · 800 = 2 000 Kč.\n2. Daň z úroku: 15 % z 2 000 Kč. 10 % je 200 Kč, 5 % je 100 Kč, celkem 300 Kč.\n3. Úrok po zdanění: 2 000 − 300 = 1 700 Kč.\n(Jinak: po zdanění zbude 85 % úroku, 0,85 · 2 000 = 1 700 Kč.)\n\nOvěření: 1 700 + 300 = 2 000 Kč, a to je 2,5 % z 80 000 Kč.\n\nČastá chyba: počítat daň 15 % z celého vkladu 80 000 Kč místo z úroku, nebo zapomenout daň odečíst a odpovědět 2 000 Kč.",
+    "topics": [
+     "procenta"
+    ]
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations",
+      "kc"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "1700"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "r1-3"
+     ],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "fail",
+     "reasons": [
+      {
+       "code": "copy",
+       "message": "Příliš blízko skutečné úloze M9-2024-A-16 16.2: 16.2 is the same task: a one-year bank deposit at 2.5 % with 15 % tax on the interest, solved by taking 85 % of the interest; only the deposit amount is different."
+      }
+     ],
+     "close": [],
+     "matched": [
+      "M9-2024-A-16"
+     ]
+    }
+   },
+   "status": "rejected",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "position": 2,
+   "draft": {
+    "statement": "Kolik žáků uvedlo možnost „jiný sport“?",
+    "answer_type": "number",
+    "answer": "60",
+    "hint": "Celý kruh má 360°. Kolik procent z celku odpovídá výseči 54°?",
+    "short_explanation": "Tenis má 54° z 360°, tedy 15 %, na jiný sport zbývá 100 − 35 − 25 − 15 = 25 % z 240 žáků, to je 60 žáků.",
+    "worked_solution": "1. Výseč tenisu má 54°. Celý kruh má 360°, takže tenis tvoří 54/360 = 3/20 = 15 % všech žáků.\n2. Na jiný sport zbývá 100 % − 35 % − 25 % − 15 % = 25 %.\n3. 25 % z 240 žáků je čtvrtina z 240, tedy 60 žáků.\n\nOvěření: fotbal 84, basketbal 60, tenis 36, jiný sport 60 žáků; 84 + 60 + 36 + 60 = 240.\n\nČastá chyba: brát 54° jako 54 % nebo jako 54 žáků. Stupně je potřeba nejdřív převést na podíl z celého kruhu.",
+    "topics": [
+     "procenta",
+     "data"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "fotbal",
+         "value": 35,
+         "text": "35 %"
+        },
+        {
+         "label": "basketbal",
+         "value": 25,
+         "text": "25 %"
+        },
+        {
+         "label": "tenis",
+         "value": 15,
+         "text": "54°"
+        },
+        {
+         "label": "jiný sport",
+         "value": 25,
+         "text": "?"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Ve škole se zeptali všech 240 žáků, jaký sport mají nejraději. Každý žák vybral právě jednu možnost.",
+      "Kruhový diagram ukazuje výsledky. U výseče tenisu je místo procent uvedena velikost jejího středového úhlu."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "denominator-in-solution",
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "60"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "r1-1"
+     ],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "error",
+     "reasons": [
+      {
+       "code": "error",
+       "message": "ValueError: the judge rated no pair for M9-2025-C-15"
+      }
+     ],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "review",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "position": 3,
+   "draft": {
+    "statement": "Výrobek stál v obchodech *A* i *B* stejně, 2 000 Kč. V obchodě *A* cenu nejprve zvýšili o 20 % a potom nově vzniklou cenu snížili o 20 %. V obchodě *B* cenu dvakrát po sobě snížili, pokaždé o 10 % z aktuální ceny.\n\nKteré z následujících tvrzení je pravdivé?",
+    "answer_type": "choice",
+    "answer": "C",
+    "options": [
+     {
+      "text": "V obchodě A stojí výrobek nakonec stejně jako na začátku.",
+      "why": "Snížení o 20 % se počítá z vyšší ceny 2 400 Kč, takže výsledná cena je 1 920 Kč, ne 2 000 Kč."
+     },
+     {
+      "text": "V obchodě B zlevnil výrobek celkem o 20 %.",
+      "why": "Druhé snížení se počítá z nižší ceny 1 800 Kč, cena je 1 620 Kč, výrobek tedy zlevnil o 19 %."
+     },
+     {
+      "text": "Výrobek je nakonec v obchodě A o 300 Kč dražší než v obchodě B.",
+      "why": "Správně: 1 920 Kč − 1 620 Kč = 300 Kč."
+     },
+     {
+      "text": "Výrobek je nakonec v obchodě B o 15 % levnější než v obchodě A.",
+      "why": "15 % z 1 920 Kč je 288 Kč, rozdíl cen je ale 300 Kč, takže to není přesně 15 %."
+     },
+     {
+      "text": "V obchodě A zlevnil výrobek celkem o 2 %.",
+      "why": "Výrobek zlevnil o 80 Kč, a to jsou 4 % z 2 000 Kč."
+     }
+    ],
+    "hint": "Každou další změnu počítej z ceny, která platila právě v tu chvíli, ne z původních 2 000 Kč.",
+    "short_explanation": "V A je cena 2 000 · 1,2 · 0,8 = 1 920 Kč, v B je 2 000 · 0,9 · 0,9 = 1 620 Kč, rozdíl je 300 Kč.",
+    "worked_solution": "Obchod A:\n- po zdražení o 20 %: 2 000 · 1,2 = 2 400 Kč,\n- po zlevnění o 20 %: 2 400 · 0,8 = 1 920 Kč.\nVýrobek zlevnil o 80 Kč, to jsou 80/2 000 = 4 %.\n\nObchod B:\n- po prvním zlevnění: 2 000 · 0,9 = 1 800 Kč,\n- po druhém zlevnění: 1 800 · 0,9 = 1 620 Kč.\nVýrobek zlevnil o 380 Kč, to je 19 %.\n\nTvrzení jedno po druhém:\nA) 1 920 ≠ 2 000, neplatí.\nB) zlevnění o 19 %, ne o 20 %, neplatí.\nC) 1 920 − 1 620 = 300 Kč, **platí**.\nD) 15 % z 1 920 Kč je 288 Kč, ne 300 Kč, neplatí.\nE) zlevnění o 4 %, ne o 2 %, neplatí.\n\nČastá chyba: procenta prostě sečíst (+20 % − 20 % = 0 %, −10 % − 10 % = −20 %). Druhá změna se ale vždy počítá z jiného základu než ta první.",
+    "topics": [
+     "procenta",
+     "usudek"
+    ]
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "denominator-in-solution",
+      "calculations",
+      "kc"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "C"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "r1-2"
+     ],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "position": 1,
+   "draft": {
+    "statement": "Kolik zmrzlin prodal stánek ve **středu**?",
+    "answer_type": "number",
+    "answer": "21",
+    "hint": "Z průměru zjistíš, kolik zmrzlin se prodalo za všech pět dní dohromady.",
+    "short_explanation": "Celkem se prodalo 5 · 18 = 90 zmrzlin, za čtyři známé dny 69, na středu zbývá 21.",
+    "worked_solution": "Průměr je celkový počet vydělený počtem dní, takže celkový počet = průměr · počet dní.\n\n1. Za pět dní se prodalo celkem 5 · 18 = 90 zmrzlin.\n2. Za pondělí, úterý, čtvrtek a pátek se prodalo 15 + 20 + 12 + 22 = 69 zmrzlin.\n3. Na středu zbývá 90 − 69 = 21 zmrzlin.\n\nOvěření: (15 + 20 + 21 + 12 + 22) : 5 = 90 : 5 = 18. ✓\n\nČastá chyba: dopočítat chybějící hodnotu jako průměr ostatních čtyř dnů (69 : 4) nebo zapomenout, že průměr se počítá z pěti dnů, ne ze čtyř.",
+    "topics": [
+     "data"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "sloupcovy-graf",
+       "categories": [
+        "Po",
+        "Út",
+        "St",
+        "Čt",
+        "Pá"
+       ],
+       "series": [
+        {
+         "name": "počet zmrzlin",
+         "values": [
+          15,
+          20,
+          null,
+          12,
+          22
+         ]
+        }
+       ],
+       "axis_step": 5,
+       "axis_values": true,
+       "axis_label": "počet prodaných zmrzlin"
+      }
+     ],
+     "text": [
+      "Graf ukazuje, kolik zmrzlin prodal stánek v jednotlivých dnech od pondělí do pátku. Sloupec pro středu chybí.",
+      "Průměrně stánek prodal za den 18 zmrzlin."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "21"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2022-B-07"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "position": 2,
+   "draft": {
+    "statement": "Které z následujících tvrzení je pravdivé?",
+    "answer_type": "choice",
+    "answer": "C",
+    "options": [
+     {
+      "text": "Plavání si vybrala více než třetina všech žáků.",
+      "why": "Výseč plavání má 360° − 90° − 90° − 60° = 120°, což je přesně třetina, ne více."
+     },
+     {
+      "text": "Fotbal si vybralo 90 žáků.",
+      "why": "90° je úhel výseče, ne počet žáků; fotbal si vybrala čtvrtina, tedy 60 žáků."
+     },
+     {
+      "text": "Fotbal a volejbal si vybral stejný počet žáků.",
+      "why": "Správně: 25 % odpovídá čtvrtině kruhu, tedy 90°, stejně jako u fotbalu (oba po 60 žácích)."
+     },
+     {
+      "text": "Ostatní sporty si vybralo 15 % žáků.",
+      "why": "60° je šestina kruhu, tj. asi 16,7 % (40 žáků), ne 15 %."
+     },
+     {
+      "text": "Plavání si vybralo o 50 % více žáků než fotbal.",
+      "why": "Plavání 80 žáků, fotbal 60 žáků; 80 je o 20 více, to je o třetinu (asi 33 %) více, ne o 50 %."
+     }
+    ],
+    "hint": "Nejdřív převeď všechny údaje na stupně a dopočítej výseč plavání; celý kruh má 360° a odpovídá 240 žákům.",
+    "short_explanation": "25 % kruhu je 90°, takže fotbal i volejbal mají stejně velkou výseč a stejný počet žáků.",
+    "worked_solution": "Celý kruh 360° odpovídá všem 240 žákům, tedy 1° odpovídá 240 : 360 = 2/3 žáka.\n\n1. Volejbal: 25 % z 360° = 90°.\n2. Plavání: 360° − 90° − 90° − 60° = 120°.\n3. Počty žáků: fotbal 90/360 = 1/4 z 240 = 60, volejbal také 60, plavání 120/360 = 1/3 z 240 = 80, ostatní 60/360 = 1/6 z 240 = 40. Kontrola: 60 + 60 + 80 + 40 = 240. ✓\n\nPosouzení tvrzení:\nA – plavání je přesně třetina, ne více → neplatí.\nB – fotbal 60 žáků, ne 90 → neplatí.\nC – fotbal 60, volejbal 60 → platí.\nD – 40 z 240 je 1/6 ≈ 16,7 % → neplatí.\nE – 80 : 60 = 4/3, tedy o třetinu více → neplatí.\n\nČastá chyba: zaměnit počet stupňů za počet žáků nebo počítat „o kolik procent více“ z rozdílu vůči většímu číslu.",
+    "topics": [
+     "data",
+     "procenta",
+     "zlomky"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "fotbal",
+         "value": 90,
+         "text": "90°"
+        },
+        {
+         "label": "volejbal",
+         "value": 90,
+         "text": "25 %"
+        },
+        {
+         "label": "plavání",
+         "value": 120,
+         "text": ""
+        },
+        {
+         "label": "ostatní sporty",
+         "value": 60,
+         "text": "60°"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Všech 240 žáků školy si vybralo jeden sportovní kroužek. Kruhový diagram ukazuje, jak se rozhodli. U výseče plavání údaj chybí."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "denominator-in-solution",
+      "denominator-in-solution",
+      "denominator-in-solution",
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "C"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "position": 3,
+   "draft": {
+    "statement": "Kolik žáků celkem psalo písemku?",
+    "answer_type": "number",
+    "answer": "22",
+    "hint": "Označ počet žáků se dvojkou *x*. Vyjádři součet všech známek a počet žáků pomocí *x* a využij, že podíl je 2,5.",
+    "short_explanation": "Z rovnice (39 + 2x) = 2,5 · (14 + x) vychází x = 8, takže písemku psalo 14 + 8 = 22 žáků.",
+    "worked_solution": "Průměrná známka = součet všech známek : počet žáků.\n\n1. Označme *x* počet žáků, kteří dostali dvojku.\n2. Počet žáků: 4 + x + 6 + 3 + 1 = 14 + x.\n3. Součet známek: 1 · 4 + 2 · x + 3 · 6 + 4 · 3 + 5 · 1 = 4 + 2x + 18 + 12 + 5 = 39 + 2x.\n4. Rovnice: (39 + 2x) : (14 + x) = 2,5, tedy 39 + 2x = 2,5 · (14 + x) = 35 + 2,5x.\n5. 39 − 35 = 2,5x − 2x, tj. 4 = 0,5x, x = 8.\n6. Celkem žáků: 14 + 8 = 22.\n\nOvěření: součet známek 39 + 16 = 55, 55 : 22 = 2,5. ✓\n\nČastá chyba: odpovědět 8 (počet dvojek) místo celkového počtu žáků, nebo sčítat jen počty žáků bez násobení známkou.",
+    "topics": [
+     "data",
+     "rovnice"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "tabulka",
+       "rows": [
+        [
+         "známka",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "počet žáků",
+         "4",
+         "?",
+         "6",
+         "3",
+         "1"
+        ]
+       ],
+       "header_cols": 1
+      }
+     ],
+     "text": [
+      "Tabulka ukazuje, kolik žáků třídy dostalo z písemky jednotlivé známky. Počet dvojek v tabulce chybí.",
+      "Průměrná známka celé třídy z písemky byla přesně 2,5."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "22"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2025-A-14"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "position": 1,
+   "draft": {
+    "statement": "Vypočtěte průměrnou známku z písemné práce v této třídě.",
+    "answer_type": "number",
+    "answer": "2,4",
+    "hint": "Každou známku vynásob počtem žáků, kteří ji dostali. Součet vyděl počtem všech žáků, ne počtem různých známek.",
+    "short_explanation": "Součet všech známek je 60, žáků je 25, průměr je 60 : 25 = 2,4.",
+    "worked_solution": "Průměrná známka je součet známek všech žáků vydělený počtem žáků.\n\n1. Počet žáků: 6 + 8 + 7 + 3 + 1 = 25.\n2. Součet známek: 1 · 6 + 2 · 8 + 3 · 7 + 4 · 3 + 5 · 1 = 6 + 16 + 21 + 12 + 5 = 60.\n3. Průměr: 60 : 25 = 2,4.\n\nOvěření: průměr 2,4 leží mezi nejčastějšími známkami 2 a 3, což odpovídá tabulce.\n\nČastá chyba: sečíst jen známky 1 + 2 + 3 + 4 + 5 = 15 a vydělit pěti (vyjde 3), nebo vydělit součet 60 pěti známkami místo 25 žáků.",
+    "topics": [
+     "data",
+     "zlomky"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "tabulka",
+       "header_cols": 1,
+       "rows": [
+        [
+         "Známka",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "Počet žáků",
+         "6",
+         "8",
+         "7",
+         "3",
+         "1"
+        ]
+       ]
+      }
+     ],
+     "text": [
+      "V tabulce je, kolik žáků třídy dostalo kterou známku z písemné práce. Písemnou práci psali všichni žáci třídy."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "2,4"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "r1-3"
+     ],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "position": 2,
+   "draft": {
+    "statement": "Které z následujících tvrzení je pravdivé?",
+    "answer_type": "choice",
+    "answer": "C",
+    "options": [
+     {
+      "text": "Plavání si vybralo 40 žáků.",
+      "why": "Plavání má 100 − 30 − 25 − 15 − 10 = 20 %, a 20 % z 240 je 48 žáků, ne 40."
+     },
+     {
+      "text": "Fotbal nebo tenis si vybrala více než polovina žáků.",
+      "why": "Fotbal a tenis mají dohromady 30 % + 15 % = 45 %, což je méně než polovina."
+     },
+     {
+      "text": "Výseč pro volejbal má středový úhel 90°.",
+      "why": "Volejbal má 25 %, tedy čtvrtinu kruhu, a 360° : 4 = 90°."
+     },
+     {
+      "text": "Florbal si vybralo o 10 žáků méně než tenis.",
+      "why": "Rozdíl je 15 % − 10 % = 5 % z 240, tedy 12 žáků, ne 10."
+     },
+     {
+      "text": "Volejbal si vybralo dvakrát více žáků než florbal.",
+      "why": "Poměr je 25 : 10 = 2,5, takže je to dvaapůlkrát víc, ne dvakrát."
+     }
+    ],
+    "hint": "Nejdřív dopočítej, kolik procent má plavání. Pak převáděj procenta na počty žáků (1 % z 240 je 2,4 žáka) nebo na stupně (1 % je 3,6°).",
+    "short_explanation": "Volejbal má 25 % = čtvrtinu kruhu, tedy 90°; ostatní tvrzení po přepočtu procent na žáky neplatí.",
+    "worked_solution": "Procenta ve výsečích dávají dohromady 100 %, takže chybějící údaj snadno dopočítáme.\n\n1. Plavání: 100 − 30 − 25 − 15 − 10 = 20 %.\n2. A: 20 % z 240 = 0,2 · 240 = 48 žáků. Neplatí.\n3. B: fotbal + tenis = 45 % < 50 %. Neplatí.\n4. C: 25 % je čtvrtina kruhu, 360° : 4 = 90°. **Platí.**\n5. D: tenis 15 % z 240 = 36 žáků, florbal 10 % z 240 = 24 žáků, rozdíl je 12 žáků. Neplatí.\n6. E: volejbal 60 žáků, florbal 24 žáků, 60 : 24 = 2,5. Neplatí.\n\nČastá chyba: u D počítat rozdíl 5 procentních bodů jako 5 žáků nebo 10 žáků, aniž by se procenta přepočítala na žáky z 240.",
+    "topics": [
+     "data",
+     "procenta",
+     "kruh"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "fotbal",
+         "value": 30,
+         "text": "30 %"
+        },
+        {
+         "label": "volejbal",
+         "value": 25,
+         "text": "25 %"
+        },
+        {
+         "label": "plavání",
+         "value": 20,
+         "text": "?"
+        },
+        {
+         "label": "tenis",
+         "value": 15,
+         "text": "15 %"
+        },
+        {
+         "label": "florbal",
+         "value": 10,
+         "text": "10 %"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Všech 240 žáků školy si vybralo právě jeden sportovní kroužek. Kruhový diagram ukazuje, jak si žáci vybrali. Údaj pro plavání chybí."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "C"
+    },
+    "repeat": {
+     "verdict": "fail",
+     "reasons": [
+      {
+       "code": "repeat",
+       "message": "Opakuje úlohu z banky r1-2: Both have the same story (all 240 pupils pick one sports club, shown in a pie chart with the swimming slice missing) and both ask which statement is true; you fill in the slice, convert to pupil counts, the answer is C, and the 25% volleyball slice equals 90° in both. Změň situaci i čísla."
+      }
+     ],
+     "close": [],
+     "matched": [
+      "r1-2"
+     ]
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": true,
+   "final_answer": "B"
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "position": 3,
+   "draft": {
+    "statement": "Kolik návštěvníků přišlo do bazénu v sobotu?",
+    "answer_type": "number",
+    "answer": "200",
+    "hint": "Z průměru za pět dní zjistíš, kolik návštěvníků přišlo za celý týden od pondělí do pátku. Stejně z nového průměru zjistíš celkový počet za šest dní.",
+    "short_explanation": "Za Po–Pá přišlo 5 · 140 = 700 lidí, za Po–So 6 · 150 = 900 lidí, v sobotu tedy 900 − 700 = 200.",
+    "worked_solution": "Průměr krát počet dní dává celkový počet návštěvníků. To platí pro pět i pro šest dní.\n\n1. Celkem za pondělí až pátek: 5 · 140 = 700 návštěvníků.\n2. (Ve středu přišlo 700 − (120 + 150 + 90 + 180) = 700 − 540 = 160 návštěvníků. Tento údaj k výsledku nepotřebujeme, ale můžeme jím zkontrolovat, že data dávají smysl.)\n3. Nový průměr za pondělí až sobotu: 140 + 10 = 150 návštěvníků.\n4. Celkem za šest dní: 6 · 150 = 900 návštěvníků.\n5. Sobota: 900 − 700 = 200 návštěvníků.\n\nOvěření: (120 + 150 + 160 + 90 + 180 + 200) : 6 = 900 : 6 = 150. ✓\n\nČastá chyba: myslet si, že v sobotu přišlo jen o 10 lidí víc než průměr, tedy 150. Sobota ale musí zvednout průměr všech šesti dní o 10, proto přišlo o 6 · 10 = 60 lidí víc než dosavadní průměr: 140 + 60 = 200.",
+    "topics": [
+     "data",
+     "rovnice"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "sloupcovy-graf",
+       "categories": [
+        "Po",
+        "Út",
+        "St",
+        "Čt",
+        "Pá"
+       ],
+       "series": [
+        {
+         "name": "počet návštěvníků",
+         "values": [
+          120,
+          150,
+          null,
+          90,
+          180
+         ]
+        }
+       ],
+       "axis_step": 30,
+       "axis_values": true,
+       "axis_label": "počet návštěvníků"
+      }
+     ],
+     "text": [
+      "Sloupcový graf ukazuje počet návštěvníků bazénu od pondělí do pátku. Sloupec pro středu je zakrytý.",
+      "Od pondělí do pátku chodilo do bazénu v průměru 140 návštěvníků denně. Když se započítala i sobota, průměrný denní počet návštěvníků od pondělí do soboty **vzrostl** o 10."
+     ]
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "200"
+    },
+    "repeat": {
+     "verdict": "fail",
+     "reasons": [
+      {
+       "code": "repeat",
+       "message": "Opakuje úlohu z banky r1-1: The new problem reuses the same figure: a Po–Pá bar chart with the Wednesday bar hidden, plus a given 5-day average. Its solution also includes the candidate's whole method (total = 5 · average, minus the four known bars) as a side step, even though it asks about Saturday. Změň situaci i čísla."
+      }
+     ],
+     "close": [],
+     "matched": [
+      "r1-1"
+     ]
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "review",
+   "rewritten": true,
+   "final_answer": "25"
+  }
+ ],
+ "metrics": {
+  "overall": {
+   "problems": 12,
+   "runs": 4,
+   "runs_failed": 0,
+   "status_after_rewrite": {
+    "ok": 9,
+    "review": 2,
+    "rejected": 1
+   },
+   "rewritten": 2,
+   "gates": {
+    "wrong_answers": 0,
+    "wrong_by": {},
+    "copies": 1,
+    "close_to_real": 3
+   },
+   "solution_not_ending_at_answer": 0,
+   "ill_posed": {},
+   "ill_posed_problems": 0,
+   "check_errors": {
+    "copy": 1
+   },
+   "checks_not_run": {},
+   "drafts_passing_all": 8,
+   "scope": {
+    "in": 12,
+    "solution_out": 0,
+    "out": 0,
+    "not_run": 0
+   },
+   "scope_reasons": {},
+   "code": {
+    "failed": 0,
+    "by_reason": {}
+   },
+   "style": {
+    "words_mean": 24.1,
+    "words_median": 18.0,
+    "answer_types": {
+     "number": 8,
+     "choice": 4
+    },
+    "notes": {
+     "calculations": 12,
+     "kc": 3,
+     "denominator-in-solution": 3,
+     "inexact-division": 1,
+     "decimals-in-solution": 1
+    }
+   },
+   "figures": {
+    "with_figure": 8,
+    "with_issues": 0
+   },
+   "diversity": {
+    "repeat_within_run": 0,
+    "repeat_across_runs": 2,
+    "later_problems": 6,
+    "repeat_rate_across_runs": 0.333,
+    "repeat_pairs": 2,
+    "statement_similarity_within_run": 0.03,
+    "statement_similarity_across_runs": 0.324,
+    "answer_similarity_across_runs": 0.199,
+    "same_answer_across_runs": 1
+   },
+   "cost": {
+    "usd": 3.1165,
+    "tokens": 541961,
+    "seconds": 267.9,
+    "usd_per_problem": 0.2597,
+    "seconds_per_problem": 22.3,
+    "usd_per_ok": 0.3463,
+    "by_step": {
+     "write": 0.3327,
+     "check": 2.6581,
+     "rewrite": 0.1258
+    }
+   }
+  },
+  "topics": {
+   "procenta": {
+    "problems": 6,
+    "runs": 2,
+    "runs_failed": 0,
+    "status_after_rewrite": {
+     "ok": 4,
+     "review": 1,
+     "rejected": 1
+    },
+    "rewritten": 0,
+    "gates": {
+     "wrong_answers": 0,
+     "wrong_by": {},
+     "copies": 1,
+     "close_to_real": 1
+    },
+    "solution_not_ending_at_answer": 0,
+    "ill_posed": {},
+    "ill_posed_problems": 0,
+    "check_errors": {
+     "copy": 1
+    },
+    "checks_not_run": {},
+    "drafts_passing_all": 4,
+    "scope": {
+     "in": 6,
+     "solution_out": 0,
+     "out": 0,
+     "not_run": 0
+    },
+    "scope_reasons": {},
+    "code": {
+     "failed": 0,
+     "by_reason": {}
+    },
+    "style": {
+     "words_mean": 31.7,
+     "words_median": 36.5,
+     "answer_types": {
+      "number": 4,
+      "choice": 2
+     },
+     "notes": {
+      "calculations": 6,
+      "kc": 3,
+      "denominator-in-solution": 2,
+      "inexact-division": 1,
+      "decimals-in-solution": 1
+     }
+    },
+    "figures": {
+     "with_figure": 2,
+     "with_issues": 0
+    },
+    "diversity": {
+     "repeat_within_run": 0,
+     "repeat_across_runs": 0,
+     "later_problems": 3,
+     "repeat_rate_across_runs": 0.0,
+     "repeat_pairs": 0,
+     "statement_similarity_within_run": 0.037,
+     "statement_similarity_across_runs": 0.263,
+     "answer_similarity_across_runs": 0.354,
+     "same_answer_across_runs": 1
+    },
+    "cost": {
+     "usd": 1.3599,
+     "tokens": 206268,
+     "seconds": 106.2,
+     "usd_per_problem": 0.2266,
+     "seconds_per_problem": 17.7,
+     "usd_per_ok": 0.34,
+     "by_step": {
+      "write": 0.1636,
+      "check": 1.1963,
+      "rewrite": 0
+     }
+    }
+   },
+   "data": {
+    "problems": 6,
+    "runs": 2,
+    "runs_failed": 0,
+    "status_after_rewrite": {
+     "ok": 5,
+     "review": 1,
+     "rejected": 0
+    },
+    "rewritten": 2,
+    "gates": {
+     "wrong_answers": 0,
+     "wrong_by": {},
+     "copies": 0,
+     "close_to_real": 2
+    },
+    "solution_not_ending_at_answer": 0,
+    "ill_posed": {},
+    "ill_posed_problems": 0,
+    "check_errors": {},
+    "checks_not_run": {},
+    "drafts_passing_all": 4,
+    "scope": {
+     "in": 6,
+     "solution_out": 0,
+     "out": 0,
+     "not_run": 0
+    },
+    "scope_reasons": {},
+    "code": {
+     "failed": 0,
+     "by_reason": {}
+    },
+    "style": {
+     "words_mean": 16.5,
+     "words_median": 6.5,
+     "answer_types": {
+      "number": 4,
+      "choice": 2
+     },
+     "notes": {
+      "calculations": 6,
+      "denominator-in-solution": 1
+     }
+    },
+    "figures": {
+     "with_figure": 6,
+     "with_issues": 0
+    },
+    "diversity": {
+     "repeat_within_run": 0,
+     "repeat_across_runs": 2,
+     "later_problems": 3,
+     "repeat_rate_across_runs": 0.667,
+     "repeat_pairs": 2,
+     "statement_similarity_within_run": 0.024,
+     "statement_similarity_across_runs": 0.385,
+     "answer_similarity_across_runs": 0.043,
+     "same_answer_across_runs": 0
+    },
+    "cost": {
+     "usd": 1.7566,
+     "tokens": 335693,
+     "seconds": 161.7,
+     "usd_per_problem": 0.2928,
+     "seconds_per_problem": 26.9,
+     "usd_per_ok": 0.3513,
+     "by_step": {
+      "write": 0.1691,
+      "check": 1.4618,
+      "rewrite": 0.1258
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1899 @@
+{
+ "meta": {
+  "variant": "planned",
+  "config": {
+   "writer": "planned"
+  },
+  "date": "2026-12-06",
+  "requests": [
+   {
+    "topic": "procenta",
+    "run": 1,
+    "count": 3
+   },
+   {
+    "topic": "procenta",
+    "run": 2,
+    "count": 3
+   },
+   {
+    "topic": "data",
+    "run": 1,
+    "count": 3
+   },
+   {
+    "topic": "data",
+    "run": 2,
+    "count": 3
+   }
+  ],
+  "checks": [
+   "code",
+   "figure",
+   "solve",
+   "scope",
+   "copy",
+   "repeat"
+  ],
+  "year": 2027,
+  "experiment_id": null,
+  "run_config": {
+   "prompts": {
+    "planner_system": "6c764ece2f36d8ccdd432a61eb624793022f0db1b0276948b7c2dff0b17b4665",
+    "planner": "bb83ffb3006a91ab062d91ef8867d606ada345e4de199f3b8fcbddc55dea4fe7",
+    "writer_briefs": "26eaa7fc82dc9a3f44f34e998259812f898b2a7c68e5d520ab1f70ac85f13899",
+    "writer_system": "553281a636db44a5ec5b0a0d99a9a1e472700a6cc27429bf061e582d804af6b7",
+    "writer": "6fde96ab045c1f6c04216f64228f0dfa9a2a21044c382df6abefeea25e69552d",
+    "figure_guide": "072a13ef024324d6865fb44815dc418c236e688869b9102272a3dc2134d82eaa",
+    "repair_figures": "a12ec6fa38e5b2b65fde39dde09e9e2b31ddeacf396339e5136f22f3bd19df93",
+    "solver_system": "73243ebfbb86c0b44653c84b486e33b8e1aeec91c821289c10aedb31e303227e",
+    "solver": "f013f8b657ae43168cb8726aeea12f9730eea2f4e0cae7ff12c66b329db46d6f",
+    "scope": "9bdc8399ba12caa95dd8a9143292fc82aa852329f8ae8d9a6e0bb090b073a4a5",
+    "copy_system": "c39c7d38e0ca155024a158bc826917a9b587c5320ba07fce5df2096d5c6d2d2a",
+    "copy": "fd2d59b4f8f9f234aaacdfa5618b74c30bcd2176f8fcb8aba68aaf045b7d0223",
+    "rewrite": "dcbed025f4a9d73a23966f2682d1779351c4526fc18040eb25b253b070b9aa8a"
+   },
+   "models": {
+    "write": "claude-opus-5-5",
+    "solve": "claude-sonnet-5-5",
+    "judges": "claude-opus-5-5",
+    "rewrite": "claude-opus-5-5"
+   },
+   "checks": [
+    "code",
+    "figure",
+    "solve",
+    "scope",
+    "copy",
+    "repeat"
+   ],
+   "year": 2027
+  },
+  "git_commit": "c79305024e59609299da6015de4d92446698f0f0-dirty"
+ },
+ "runs": [
+  {
+   "topic": "procenta",
+   "run": 1,
+   "count": 3,
+   "run_id": "f364aedf-5d2b-42cd-8986-757a41fdb622",
+   "error": null,
+   "problems": 3,
+   "seconds": 104.2,
+   "cost_usd": 0.7511884,
+   "input_tokens": 36,
+   "output_tokens": 16182,
+   "cache_read_tokens": 75419,
+   "cache_write_tokens": 55470,
+   "cost_by_step": {
+    "write": 0.1677,
+    "check": 0.5397,
+    "rewrite": 0.0439
+   }
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "count": 3,
+   "run_id": "bf93339a-4484-45b6-97e4-46975c6e69c1",
+   "error": null,
+   "problems": 3,
+   "seconds": 74.1,
+   "cost_usd": 0.6500284000000001,
+   "input_tokens": 28,
+   "output_tokens": 13595,
+   "cache_read_tokens": 51226,
+   "cache_write_tokens": 49858,
+   "cost_by_step": {
+    "write": 0.1745,
+    "check": 0.4756,
+    "rewrite": 0
+   }
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "count": 3,
+   "run_id": "78b2ab25-d08d-4cc2-b014-15ad000e5fd6",
+   "error": null,
+   "problems": 3,
+   "seconds": 105.2,
+   "cost_usd": 0.6862080000000002,
+   "input_tokens": 28,
+   "output_tokens": 16937,
+   "cache_read_tokens": 54484,
+   "cache_write_tokens": 46605,
+   "cost_by_step": {
+    "write": 0.2206,
+    "check": 0.4656,
+    "rewrite": 0
+   }
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "count": 3,
+   "run_id": "425ad9d1-d3cd-46cd-8834-f93a9739c2d0",
+   "error": null,
+   "problems": 3,
+   "seconds": 96.4,
+   "cost_usd": 0.7770336,
+   "input_tokens": 32,
+   "output_tokens": 17114,
+   "cache_read_tokens": 64982,
+   "cache_write_tokens": 56577,
+   "cost_by_step": {
+    "write": 0.1824,
+    "check": 0.5946,
+    "rewrite": 0
+   }
+  }
+ ],
+ "problems": [
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 1,
+   "draft": {
+    "statement": "Zahradnictví sklidilo letos ze dvou skleníků dohromady 1 350 kg rajčat. Z druhého skleníku sklidilo o 25 % více rajčat než z prvního.\n\nKolik kilogramů rajčat sklidilo zahradnictví z prvního skleníku?",
+    "answer_type": "choice",
+    "answer": "B",
+    "options": [
+     {
+      "text": "540 kg",
+      "why": "Tento výsledek vyjde z rovnice x + 1,5x = 1 350, kde je o 25 % více chybně zapsáno jako násobek 1,5 místo 1,25."
+     },
+     {
+      "text": "600 kg",
+      "why": "Správně: x + 1,25x = 2,25x = 1 350, takže x = 600."
+     },
+     {
+      "text": "675 kg",
+      "why": "To je jen polovina celkové sklizně, jako by oba skleníky daly stejně."
+     },
+     {
+      "text": "750 kg",
+      "why": "To je sklizeň z druhého skleníku, ne z prvního."
+     },
+     {
+      "text": "1 080 kg",
+      "why": "Tady bylo 25 % chybně přičteno k celkovému součtu (1 350 : 1,25), místo aby se přičetlo jen ke sklizni z prvního skleníku."
+     }
+    ],
+    "hint": "Sklizeň z prvního skleníku označ x. Kolik je o 25 % víc než x? Zapiš to jako násobek x.",
+    "short_explanation": "Platí x + 1,25x = 1 350, tedy 2,25x = 1 350 a x = 600 kg.",
+    "worked_solution": "Sklizeň z prvního skleníku označíme x kg.\nDruhý skleník dal o 25 % víc, tedy 100 % + 25 % = 125 % z x, to je 1,25x kg.\nDohromady: x + 1,25x = 1 350\n2,25x = 1 350\nx = 1 350 : 2,25 = 600 (2,25 = 9/4, takže 1 350 · 4/9 = 150 · 4 = 600).\n\nZkouška: 25 % z 600 je 150, druhý skleník tedy dal 750 kg a 600 + 750 = 1 350 ✓.\n\nČastá chyba: přičíst 25 % až k celkovému součtu, tj. počítat 1 350 : 1,25 = 1 080. Těch 25 % se ale počítá jen ze sklizně prvního skleníku, ne z celku. Další chybou je uvést 750 kg, což je sklizeň druhého skleníku.",
+    "topics": [
+     "procenta",
+     "slovni-ulohy",
+     "rovnice"
+    ],
+    "brief": {
+     "skill": "VZT.PROC.nasobitel",
+     "second_skill": "VZT.SLOV.rovnice",
+     "situation_kind": "zahradnictví",
+     "situation": "Zahradnictví sklidilo ze dvou skleníků dohromady známé množství rajčat, přičemž z druhého skleníku sklidilo o 25 % více než z prvního; kolik kilogramů dal první skleník?",
+     "direction": "dopředu",
+     "format": "výběr A–E",
+     "move": "Žák označí sklizeň z prvního skleníku neznámou, sklizeň z druhého vyjádří násobitelem větším než jedna, sestaví rovnici pro součet a nesmí přičíst 25 % až k celkovému součtu.",
+     "why_new": "Banka je prázdná; jde o jedinou úlohu sady na rovnici se dvěma skupinami a situace zahradnictví a sklizně se v ostatních briefech nevyskytuje."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "fail",
+     "reasons": [
+      {
+       "code": "final-value-mismatch",
+       "message": "Podrobné řešení končí větou „x = 1 350 : 2,25 = 600 (2,25 = 9/4, takže 1 350 · 4/9 = 150 · 4 = 600).“, ve které není hodnota odpovědi; řešení má skončit výsledkem, který je v odpovědi."
+      }
+     ],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "B"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": true,
+   "final_answer": "B"
+  },
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 2,
+   "draft": {
+    "statement": "Na dvoudenním hudebním festivalu se prodaly vstupenky na sobotu a na neděli v poměru 5 : 3.\n\nO kolik procent **méně** vstupenek se prodalo na neděli než na sobotu?",
+    "answer_type": "number",
+    "answer": "40",
+    "hint": "Srovnáváš neděli se sobotou, takže 100 % je počet vstupenek na sobotu. Kolik dílů je rozdíl a kolik dílů má sobota?",
+    "short_explanation": "Rozdíl jsou 2 díly z 5 dílů soboty, tedy 2/5 = 40 %.",
+    "worked_solution": "Poměr 5 : 3 znamená, že na sobotu připadá 5 stejných dílů a na neděli 3 díly.\nOtázka zní, o kolik méně se prodalo na neděli **než na sobotu**, proto je základem (100 %) sobota, tedy 5 dílů.\nRozdíl: 5 − 3 = 2 díly.\nPodíl: 2/5 = 0,4 = 40 %.\n\nOvěření na číslech: pokud se na sobotu prodalo 500 vstupenek, na neděli jich bylo 300. Rozdíl je 200 a 200 z 500 je 40 %.\n\nČastá chyba: vzít za základ neděli (2/3 ≐ 67 %). To by byla odpověď na jinou otázku: o kolik procent více se prodalo na sobotu než na neděli. Jiná chyba je vzít za základ celek (2/8 = 25 %).",
+    "topics": [
+     "procenta",
+     "pomer"
+    ],
+    "brief": {
+     "skill": "VZT.PROC.o-kolik-procent",
+     "second_skill": "VZT.PROC.prevody",
+     "situation_kind": "kultura a festivaly",
+     "situation": "Na hudebním festivalu se prodaly vstupenky na sobotu a na neděli v poměru 5 : 3 a úloha se ptá, o kolik procent méně vstupenek se prodalo na neděli než na sobotu.",
+     "direction": "dopředu",
+     "format": "otevřená",
+     "move": "Žák převede poměr na srovnání dvou veličin, pozná, že základem srovnání je sobota, a rozdíl dílů vyjádří jako procento z počtu dílů soboty.",
+     "why_new": "Jako jediná v sadě vychází z poměru bez konkrétních počtů a ptá se na „o kolik procent méně“, kde je hlavní past ve volbě základu."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "40 %"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2023-B-15",
+      "M9-2026-A-15"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 1,
+   "position": 3,
+   "draft": {
+    "statement": "Domácnost vyměnila staré spotřebiče za úspornější. Za rok po výměně spotřebovala 3 400 kWh elektřiny, což je o 15 % méně než za rok před výměnou.\n\nKolik kWh elektřiny spotřebovala domácnost za rok před výměnou spotřebičů?",
+    "answer_type": "choice",
+    "answer": "D",
+    "options": [
+     {
+      "text": "2 890 kWh",
+      "why": "Tady bylo 15 % odečteno od nové spotřeby (3 400 · 0,85), přitom nová spotřeba je už ta zmenšená."
+     },
+     {
+      "text": "3 415 kWh",
+      "why": "K nové spotřebě bylo přičteno 15 kWh místo 15 %."
+     },
+     {
+      "text": "3 910 kWh",
+      "why": "K nové spotřebě bylo přičteno 15 % z ní (3 400 · 1,15), jenže 15 % se počítá z původní spotřeby."
+     },
+     {
+      "text": "4 000 kWh",
+      "why": "Správně: 3 400 kWh je 85 % původní spotřeby, takže původní spotřeba byla 3 400 : 0,85 = 4 000 kWh."
+     },
+     {
+      "text": "4 250 kWh",
+      "why": "Tady se dělilo násobitelem 0,8 místo 0,85, tedy jako by spotřeba klesla o 20 %."
+     }
+    ],
+    "hint": "Kolik procent původní spotřeby zbylo po snížení o 15 %? Původní spotřeba je 100 %.",
+    "short_explanation": "Nová spotřeba je 85 % původní, tedy původní spotřeba je 3 400 : 0,85 = 4 000 kWh.",
+    "worked_solution": "Původní spotřeba je základ, tedy 100 %.\nPo snížení o 15 % zbylo 100 % − 15 % = 85 % původní spotřeby.\nPlatí tedy 85 % … 3 400 kWh.\n1 % … 3 400 : 85 = 40 kWh\n100 % … 40 · 100 = 4 000 kWh.\n(Totéž vyjde dělením násobitelem: 3 400 : 0,85 = 4 000.)\n\nZkouška: 15 % ze 4 000 je 600 a 4 000 − 600 = 3 400 ✓.\n\nČastá chyba: přičíst k 3 400 kWh 15 % z této hodnoty a dostat 3 910 kWh. Těch 15 % se ale počítá z původní, větší spotřeby, a ne z nové.",
+    "topics": [
+     "procenta",
+     "slovni-ulohy"
+    ],
+    "brief": {
+     "skill": "VZT.PROC.zaklad-po-zmene",
+     "second_skill": "",
+     "situation_kind": "spotřeba energie",
+     "situation": "Domácnost po výměně starých spotřebičů za úspornější spotřebovala za rok o 15 % méně elektřiny než předtím a známá je nová roční spotřeba v kWh; jaká byla spotřeba před výměnou?",
+     "direction": "zpětně",
+     "format": "výběr A–E",
+     "move": "Žák pochopí, že nová spotřeba odpovídá 85 % původní, a původní hodnotu dostane dělením násobitelem, ne tím, že k nové spotřebě přičte 15 % z ní.",
+     "why_new": "Jediný brief sady se zpětným směrem, kde se z hodnoty po zmenšení hledá původní, a to v situaci spotřeby energie, kterou ostatní briefy nepoužívají."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "D"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "position": 1,
+   "draft": {
+    "statement": "Při inventuře vyřadila školní knihovna 1/5 všech svých knih. Ze zbylých knih tvoří naučná literatura 35 %, což je 196 knih.\n\nKolik knih měla knihovna **před** inventurou?",
+    "answer_type": "choice",
+    "answer": "C",
+    "options": [
+     {
+      "text": "560",
+      "why": "To je jen počet knih, které zůstaly po inventuře; chybí dopočítat původní celek."
+     },
+     {
+      "text": "672",
+      "why": "Chyba: k počtu 560 se přičetla pětina z 560, ale vyřazená pětina se počítá z původního počtu, ne ze zbytku."
+     },
+     {
+      "text": "700",
+      "why": "Správně: zbylo 196 : 0,35 = 560 knih, což jsou 4/5 původního počtu, takže původně bylo 560 : 4 · 5 = 700 knih."
+     },
+     {
+      "text": "245",
+      "why": "Chyba: vynechal se výpočet ze 35 % a 196 se rovnou vydělilo 4/5."
+     },
+     {
+      "text": "2 800",
+      "why": "Chyba: 560 knih se bralo jako vyřazená pětina, přitom 560 jsou zbylé 4/5."
+     }
+    ],
+    "hint": "Nejdřív zjisti, kolik knih zůstalo po inventuře (to je 100 %). Pak si uvědom, jakou částí původního počtu je tento zbytek.",
+    "short_explanation": "Zbytek je 196 : 0,35 = 560 knih, to jsou 4/5 původního počtu, tedy 700 knih.",
+    "worked_solution": "1. Krok: počet zbylých knih. Naučná literatura tvoří 35 % zbylých knih, to je 196 knih.\n1 % … 196 : 35 = 5,6 knihy\n100 % … 560 knih\nPo inventuře zůstalo 560 knih.\n\n2. Krok: původní počet. Vyřazena byla 1/5 knih, takže zůstaly 4/5 původního počtu.\n4/5 … 560 knih\n1/5 … 140 knih\n5/5 … 700 knih\n\nZkouška: 1/5 ze 700 je 140, zbude 560 knih. 35 % z 560 je 0,35 · 560 = 196. ✓\n\nČastá chyba: přičíst k 560 jeho pětinu (vyjde 672). Pětina se ale počítá z původního počtu, ne ze zbytku.",
+    "topics": [
+     "procenta",
+     "zlomky"
+    ],
+    "brief": {
+     "skill": "VZT.PROC.zaklad",
+     "second_skill": "VZT.CAST.zbytek",
+     "situation_kind": "knihovna",
+     "situation": "Školní knihovna při inventuře vyřadila část knih vyjádřenou zlomkem, ze zbylých knih tvoří daný počet procent naučná literatura a známý je počet naučných knih; hledá se, kolik knih měla knihovna před inventurou.",
+     "direction": "zpětně",
+     "format": "výběr A–E",
+     "move": "Žák musí z procentové části spočítat zbytek jako základ a pak ze zbytku po odebrání zlomkové části určit původní celek, tedy dvakrát dopočítat celek.",
+     "why_new": "Jako jediná ze sady i z banky kombinuje zlomek a procenta ve dvou krocích k celku, kdežto úloha z banky zpětně hledá hodnotu před změnou o procenta."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations",
+      "options-unsorted",
+      "length"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "C"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "position": 2,
+   "draft": {
+    "statement": "Kolik žáků školy jezdí do školy autobusem?",
+    "answer_type": "number",
+    "answer": "144",
+    "hint": "Celý kruh má 360°. Jakou částí celého kruhu je výseč „autobus“?",
+    "short_explanation": "Výseč 108° je 108/360 = 3/10 kruhu a 3/10 z 480 žáků je 144 žáků.",
+    "worked_solution": "Celý kruh (360°) odpovídá všem 480 žákům.\nVýseč „autobus“ má středový úhel 108°, je to tedy 108/360 = 3/10 celku, neboli 30 %.\n3/10 z 480 = 480 : 10 · 3 = 144.\n\nJiný postup: 1° odpovídá 480 : 360 = 4/3 žáka, tedy 108° odpovídá 108 · 4/3 = 144 žákům.\n\nOvěření: pěšky 126° → 168 žáků, kolo 54° → 72 žáků, autobus 108° → 144 žáků, auto 72° → 96 žáků; 168 + 72 + 144 + 96 = 480. ✓\n\nČastá chyba: počítat úhel 108° rovnou jako 108 % nebo dělit stem místo 360.",
+    "topics": [
+     "procenta",
+     "data"
+    ],
+    "figure": {
+     "text": [
+      "Kruhový diagram ukazuje, jak se žáci jedné školy dopravují do školy. U výsečí jsou uvedeny velikosti středových úhlů.",
+      "Školu navštěvuje celkem 480 žáků."
+     ],
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "pěšky",
+         "value": 126,
+         "text": "126°"
+        },
+        {
+         "label": "na kole",
+         "value": 54,
+         "text": "54°"
+        },
+        {
+         "label": "autobusem",
+         "value": 108,
+         "text": "108°"
+        },
+        {
+         "label": "autem",
+         "value": 72,
+         "text": "72°"
+        }
+       ]
+      }
+     ]
+    },
+    "hint_extra": "",
+    "brief": {
+     "skill": "VZT.PROC.cast",
+     "second_skill": "DAT.GRAF.kruhovy",
+     "situation_kind": "doprava do školy",
+     "situation": "Kruhový diagram ukazuje, jak se žáci jedné školy dopravují do školy (pěšky, na kole, autobusem, autem); u výsečí jsou uvedeny středové úhly a je dán celkový počet žáků, ptá se na počet žáků jedné skupiny.",
+     "direction": "dopředu",
+     "format": "otevřená",
+     "move": "Žák převede středový úhel výseče na část celku nebo na procenta z 360° a z celkového počtu žáků vypočítá procentovou část.",
+     "why_new": "Úloha jako jediná pracuje s daty v diagramu a počítá procentovou část dopředu, kdežto úlohy v bance jsou slovní úlohy bez grafu."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "denominator-in-solution",
+      "denominator-in-solution",
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "144"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "procenta",
+   "run": 2,
+   "position": 3,
+   "draft": {
+    "statement": "Které z následujících tvrzení je pravdivé?",
+    "answer_type": "choice",
+    "answer": "B",
+    "options": [
+     {
+      "text": "Nejvyšší úspěšnost měl Boris, protože proměnil nejvíce trestných hodů.",
+      "why": "Nepravda: Boris proměnil 42 ze 60 hodů, tedy jen 70 %, což je nejméně ze všech."
+     },
+     {
+      "text": "Nejvyšší úspěšnost měl Cyril, přestože proměnil nejméně trestných hodů.",
+      "why": "Pravda: Cyril proměnil 20 z 25 hodů, tedy 80 %, víc než Adam (75 %), David (72 %) i Boris (70 %)."
+     },
+     {
+      "text": "Adam měl vyšší úspěšnost než Cyril.",
+      "why": "Nepravda: Adam měl 30 ze 40, tedy 75 %, Cyril měl 80 %."
+     },
+     {
+      "text": "David proměnil méně než 70 % svých pokusů.",
+      "why": "Nepravda: 36 z 50 je 72 %, tedy více než 70 %."
+     },
+     {
+      "text": "Všichni čtyři hráči dohromady proměnili více než 75 % pokusů.",
+      "why": "Nepravda: dohromady proměnili 128 ze 175 pokusů, a 75 % ze 175 je 131,25, takže méně než 75 %."
+     }
+    ],
+    "hint": "U každého hráče urči, kolik procent pokusů proměnil: počet proměněných hodů vyděl počtem pokusů.",
+    "short_explanation": "Úspěšnosti jsou Adam 75 %, Boris 70 %, Cyril 80 %, David 72 %, takže nejlepší je Cyril, i když proměnil nejméně hodů.",
+    "worked_solution": "Úspěšnost = proměněné hody : pokusy · 100 %.\nAdam: 30/40 = 3/4 = 75 %\nBoris: 42/60 = 7/10 = 70 %\nCyril: 20/25 = 4/5 = 80 %\nDavid: 36/50 = 72/100 = 72 %\n\nA) Boris proměnil nejvíc hodů, ale jeho úspěšnost je nejnižší (70 %). Nepravda.\nB) Cyril má nejvyšší úspěšnost (80 %) a zároveň proměnil nejméně hodů (20). Pravda.\nC) 75 % < 80 %. Nepravda.\nD) 72 % > 70 %. Nepravda.\nE) Dohromady 30 + 42 + 20 + 36 = 128 proměněných ze 40 + 60 + 25 + 50 = 175 pokusů. 75 % ze 175 je 131,25 > 128. Nepravda.\n\nČastá chyba: posuzovat úspěšnost jen podle počtu proměněných hodů a nevzít v úvahu počet pokusů.",
+    "topics": [
+     "procenta",
+     "data"
+    ],
+    "figure": {
+     "text": [
+      "Tabulka uvádí, kolik trestných hodů zkusili a kolik jich proměnili čtyři hráči basketbalového družstva za sezonu."
+     ],
+     "panels": [
+      {
+       "kind": "tabulka",
+       "header_rows": 1,
+       "header_cols": 1,
+       "rows": [
+        [
+         "Hráč",
+         "Adam",
+         "Boris",
+         "Cyril",
+         "David"
+        ],
+        [
+         "Počet pokusů",
+         "40",
+         "60",
+         "25",
+         "50"
+        ],
+        [
+         "Proměněné hody",
+         "30",
+         "42",
+         "20",
+         "36"
+        ]
+       ]
+      }
+     ]
+    },
+    "brief": {
+     "skill": "VZT.PROC.pocet",
+     "second_skill": "DAT.GRAF.cteni",
+     "situation_kind": "sport a soutěže",
+     "situation": "Tabulka uvádí, kolik trestných hodů zkusili a kolik jich proměnili čtyři hráči basketbalového družstva za sezonu; žák vybírá, které z pěti tvrzení o jejich procentuální úspěšnosti je pravdivé.",
+     "direction": "posouzení",
+     "format": "výběr A–E",
+     "move": "Žák pro každého hráče určí, kolik procent pokusů proměnil, a uvědomí si, že víc proměněných hodů ještě neznamená vyšší procentuální úspěšnost.",
+     "why_new": "Jako jediná se ptá na počet procent a vyžaduje posouzení tvrzení podle hodnot z tabulky, nic se v ní nepočítá jednou cestou k jedinému výsledku."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "B"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "position": 1,
+   "draft": {
+    "statement": "Které z následujících tvrzení je pravdivé?",
+    "answer_type": "choice",
+    "answer": "D",
+    "options": [
+     {
+      "text": "V říjnu si čtenáři vypůjčili o 20 % více knih než v září.",
+      "why": "Rozdíl je 100 knih a základem je zářijových 400 knih, takže je to o 25 % více. 20 % by vyšlo, kdybychom chybně počítali z říjnových 500."
+     },
+     {
+      "text": "V září si čtenáři vypůjčili o 25 % méně knih než v říjnu.",
+      "why": "Základem je říjen (500 knih), takže 100 : 500 = 20 %, ne 25 %."
+     },
+     {
+      "text": "V lednu si čtenáři vypůjčili o 50 % méně knih než v prosinci.",
+      "why": "Rozdíl 150 knih se počítá z prosincových 450 knih, takže je to o 1/3 (asi 33 %) méně. 50 % vyjde jen se špatným základem, lednovými 300 knihami."
+     },
+     {
+      "text": "V prosinci si čtenáři vypůjčili o 25 % méně knih než v listopadu.",
+      "why": "Správně: 600 − 450 = 150 a 150 : 600 = 0,25, tedy 25 %."
+     },
+     {
+      "text": "V listopadu si čtenáři vypůjčili o 50 % více knih než v prosinci.",
+      "why": "Rozdíl 150 knih se počítá z prosincových 450 knih, takže je to o 1/3 (asi 33 %) více, ne o 50 %."
+     }
+    ],
+    "hint": "Nejdřív z grafu odečti počty knih v jednotlivých měsících. Když se ptáme „o kolik procent více (méně) než v měsíci X“, základem (100 %) je vždy měsíc X.",
+    "short_explanation": "Rozdíl se vždy vydělí hodnotou měsíce, se kterým srovnáváme: (600 − 450) : 600 = 25 %.",
+    "worked_solution": "Hodnoty z grafu: září 400, říjen 500, listopad 600, prosinec 450, leden 300, únor 450 knih.\n\nZákladem (100 %) je vždy hodnota za větou „než v …“.\n\nA) Říjen proti září: rozdíl 100, základ 400 (září), 100 : 400 = 25 %. Tvrzení neplatí.\nB) Září proti říjnu: rozdíl 100, základ 500 (říjen), 100 : 500 = 20 %. Tvrzení neplatí.\nC) Leden proti prosinci: rozdíl 150, základ 450 (prosinec), 150 : 450 = 1/3 ≐ 33 %. Tvrzení neplatí.\nD) Prosinec proti listopadu: rozdíl 150, základ 600 (listopad), 150 : 600 = 1/4 = 25 %. Tvrzení **platí**.\nE) Listopad proti prosinci: rozdíl 150, základ 450 (prosinec), 150 : 450 ≐ 33 %. Tvrzení neplatí.\n\nČastá chyba: rozdíl se vydělí špatnou hodnotou. Z říjnu na září je pokles o 20 %, ale ze září na říjen je to nárůst o 25 %. Obě čísla nejsou stejná, protože se počítají z různých základů.",
+    "topics": [
+     "data",
+     "procenta"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "sloupcovy-graf",
+       "categories": [
+        "září",
+        "říjen",
+        "listopad",
+        "prosinec",
+        "leden",
+        "únor"
+       ],
+       "series": [
+        {
+         "values": [
+          400,
+          500,
+          600,
+          450,
+          300,
+          450
+         ]
+        }
+       ],
+       "axis_step": 50,
+       "axis_values": true,
+       "axis_label": "počet vypůjčených knih"
+      }
+     ],
+     "text": [
+      "Graf ukazuje, kolik knih si čtenáři městské knihovny vypůjčili v jednotlivých měsících od září do února."
+     ]
+    },
+    "brief": {
+     "skill": "DAT.GRAF.cteni",
+     "second_skill": "VZT.PROC.o-kolik-procent",
+     "situation_kind": "kultura a volný čas",
+     "situation": "Sloupcový graf ukazuje, kolik knih si čtenáři městské knihovny vypůjčili v jednotlivých měsících od září do února, a žák vybírá jediné pravdivé tvrzení o změnách mezi měsíci.",
+     "direction": "posouzení",
+     "format": "výběr A–E",
+     "move": "Žák musí z grafu přesně odečíst hodnoty a odlišit, o kolik procent je jedna hodnota větší než druhá, od toho, o kolik procent je druhá menší než první (tj. správně zvolit základ).",
+     "why_new": "Banka je prázdná; od ostatních briefů se úloha liší tím, že jde o posuzování tvrzení nad sloupcovým grafem a spojuje se s procentovým srovnáním."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "D"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "position": 2,
+   "draft": {
+    "statement": "Kolik vstupenek se prodalo ve **třetí** den festivalu?",
+    "answer_type": "number",
+    "answer": "850",
+    "hint": "Z grafu odečti první dva dny. Čtvrtý den spočítej z prvního dne. Všechny čtyři dny dohromady dají celkový počet.",
+    "short_explanation": "Čtvrtý den 1,5 · 500 = 750, takže třetí den 3 000 − 500 − 900 − 750 = 850.",
+    "worked_solution": "1. Z grafu: první den 500 vstupenek, druhý den 900 vstupenek (jeden dílek svislé osy je 100 vstupenek).\n2. Čtvrtý den se prodalo o polovinu více než první den: 500 + 500 : 2 = 500 + 250 = 750 vstupenek.\n3. Celkem se prodalo 3 000 vstupenek, takže třetí den: 3 000 − 500 − 900 − 750 = 850 vstupenek.\n\nZkouška: 500 + 900 + 850 + 750 = 3 000. ✓\n\nČastá chyba: „o polovinu více“ se vyloží jako „polovina“ (250) nebo „dvakrát více“ (1 000). Pak by vyšlo 1 350, nebo 600 vstupenek.",
+    "topics": [
+     "data",
+     "zlomky"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "geometrie",
+       "grid": true,
+       "points": [
+        {
+         "name": "O",
+         "x": 0,
+         "y": 0,
+         "show": "hidden"
+        },
+        {
+         "name": "Y",
+         "x": 0,
+         "y": 10.5,
+         "show": "hidden"
+        },
+        {
+         "name": "X",
+         "x": 9,
+         "y": 0,
+         "show": "hidden"
+        },
+        {
+         "name": "D1",
+         "x": 2,
+         "y": 5,
+         "show": "hidden"
+        },
+        {
+         "name": "D2",
+         "x": 4,
+         "y": 9,
+         "show": "hidden"
+        },
+        {
+         "name": "S1",
+         "x": 5.2,
+         "y": 0.3,
+         "show": "hidden"
+        },
+        {
+         "name": "S2",
+         "x": 8.8,
+         "y": 0.6,
+         "show": "hidden"
+        },
+        {
+         "name": "S3",
+         "x": 9,
+         "y": 5,
+         "show": "hidden"
+        },
+        {
+         "name": "S4",
+         "x": 8.6,
+         "y": 10.3,
+         "show": "hidden"
+        },
+        {
+         "name": "S5",
+         "x": 6.5,
+         "y": 10.5,
+         "show": "hidden"
+        },
+        {
+         "name": "S6",
+         "x": 5,
+         "y": 9.8,
+         "show": "hidden"
+        },
+        {
+         "name": "S7",
+         "x": 4.8,
+         "y": 5,
+         "show": "hidden"
+        }
+       ],
+       "segments": [
+        {
+         "from": "O",
+         "to": "Y"
+        },
+        {
+         "from": "O",
+         "to": "X"
+        },
+        {
+         "from": "D1",
+         "to": "D2"
+        }
+       ],
+       "polygons": [
+        {
+         "points": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+         ],
+         "fill": "dark"
+        }
+       ],
+       "texts": [
+        {
+         "x": 2,
+         "y": -0.6,
+         "text": "1. den"
+        },
+        {
+         "x": 4,
+         "y": -0.6,
+         "text": "2. den"
+        },
+        {
+         "x": 6,
+         "y": -0.6,
+         "text": "3. den"
+        },
+        {
+         "x": 8,
+         "y": -0.6,
+         "text": "4. den"
+        },
+        {
+         "x": -0.9,
+         "y": 0,
+         "text": "0"
+        },
+        {
+         "x": -0.9,
+         "y": 2,
+         "text": "200"
+        },
+        {
+         "x": -0.9,
+         "y": 4,
+         "text": "400"
+        },
+        {
+         "x": -0.9,
+         "y": 6,
+         "text": "600"
+        },
+        {
+         "x": -0.9,
+         "y": 8,
+         "text": "800"
+        },
+        {
+         "x": -1,
+         "y": 10,
+         "text": "1 000"
+        },
+        {
+         "x": 1.8,
+         "y": 11.2,
+         "text": "počet vstupenek"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Spojnicový graf ukazuje, kolik vstupenek se prodalo v jednotlivých dnech čtyřdenního hudebního festivalu. Část grafu za třetí a čtvrtý den zakryla skvrna.",
+      "Za všechny čtyři dny se prodalo celkem 3 000 vstupenek.",
+      "Ve čtvrtý den se prodalo o polovinu více vstupenek než v první den."
+     ]
+    },
+    "brief": {
+     "skill": "DAT.GRAF.chybejici",
+     "second_skill": "DAT.GRAF.cteni",
+     "situation_kind": "prodej a obchod",
+     "situation": "Spojnicový graf zachycuje počet prodaných vstupenek na čtyřdenní hudební festival v jednotlivých dnech, hodnota za třetí den je zakrytá skvrnou a v textu je uveden celkový počet prodaných vstupenek a to, že ve čtvrtý den se prodalo o polovinu více než první den.",
+     "direction": "zpětně",
+     "format": "otevřená",
+     "move": "Žák musí odečíst známé hodnoty z grafu, dopočítat čtvrtý den ze slovního vztahu a chybějící hodnotu třetího dne získat odečtením od celkového součtu.",
+     "why_new": "Na rozdíl od ostatních briefů se nic neposuzuje ani nevybírá, žák zpětně dopočítává zakrytý údaj ze součtu a ze vztahu mezi údaji ve spojnicovém grafu."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "850"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2023-B-15"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 1,
+   "position": 3,
+   "draft": {
+    "statement": "Kolik korun zaplatila rodina za ubytování?",
+    "answer_type": "choice",
+    "answer": "B",
+    "options": [
+     {
+      "text": "7 200 Kč",
+      "why": "Takovou částku stála doprava (90° · 80 Kč), ne ubytování."
+     },
+     {
+      "text": "12 000 Kč",
+      "why": "Správně: na 1° připadá 3 200 : 40 = 80 Kč, takže ubytování stálo 150 · 80 = 12 000 Kč."
+     },
+     {
+      "text": "9 600 Kč",
+      "why": "Poměr 150 : 40 = 3,75 se chybně zaokrouhlil na 3, takže vyšlo 3 · 3 200 Kč."
+     },
+     {
+      "text": "28 800 Kč",
+      "why": "Tolik stála celá dovolená (360 · 80 Kč), ne jen ubytování."
+     },
+     {
+      "text": "120 000 Kč",
+      "why": "Chyba v dělení: 3 200 : 40 je 80, ne 800."
+     }
+    ],
+    "hint": "Velikost výseče je přímo úměrná částce. Zjisti, kolik korun připadá na jeden stupeň.",
+    "short_explanation": "40° odpovídá 3 200 Kč, takže 1° je 80 Kč a 150° je 12 000 Kč.",
+    "worked_solution": "Částky jsou přímo úměrné středovým úhlům výsečí.\n\n1. Vstupné: 40° odpovídá 3 200 Kč, takže 1° odpovídá 3 200 : 40 = 80 Kč.\n2. Ubytování: 150° · 80 Kč = 12 000 Kč.\n\nJiný postup: 150 : 40 = 3,75, takže ubytování stálo 3,75krát víc než vstupné: 3,75 · 3 200 = 12 000 Kč.\n\nKontrola: celá dovolená stála 360 · 80 = 28 800 Kč. Ubytování je 150/360 = 5/12 z toho a 5/12 · 28 800 = 12 000 Kč. ✓\n\nČastá chyba: spočítá se celková částka (28 800 Kč) místo částky za ubytování, nebo se úhly chybně čtou jako procenta.",
+    "topics": [
+     "data",
+     "umernost",
+     "kruh"
+    ],
+    "figure": {
+     "panels": [
+      {
+       "kind": "kruhovy-graf",
+       "slices": [
+        {
+         "label": "ubytování",
+         "value": 150,
+         "text": "150°"
+        },
+        {
+         "label": "doprava",
+         "value": 90,
+         "text": "90°"
+        },
+        {
+         "label": "jídlo",
+         "value": 80,
+         "text": "80°"
+        },
+        {
+         "label": "vstupné",
+         "value": 40,
+         "text": "40°"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Kruhový diagram ukazuje, jak rodina rozdělila peníze na letní dovolenou. U každé výseče je uveden její středový úhel.",
+      "Za vstupné rodina zaplatila 3 200 Kč."
+     ]
+    },
+    "brief": {
+     "skill": "DAT.GRAF.kruhovy",
+     "second_skill": "VZT.POM.prima",
+     "situation_kind": "rodinný rozpočet",
+     "situation": "Kruhový diagram ukazuje, jak rodina rozdělila peníze na letní dovolenou mezi ubytování, dopravu, jídlo a vstupné; u výsečí jsou uvedeny jen středové úhly a v textu stojí, kolik korun stálo vstupné.",
+     "direction": "dopředu",
+     "format": "výběr A–E",
+     "move": "Žák musí pochopit, že částky jsou přímo úměrné středovým úhlům výsečí, a z úhlu a částky jedné výseče dopočítat částku za jinou výseč nebo celkovou částku.",
+     "why_new": "Jako jediný brief pracuje s kruhovým diagramem a převádí úhly na skutečné hodnoty pomocí přímé úměrnosti, ne pomocí procent."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "denominator-in-solution",
+      "calculations",
+      "options-unsorted",
+      "kc"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "B"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "position": 1,
+   "draft": {
+    "statement": "O kolik procent víc napršelo v nejdeštivějším měsíci než v červnu?",
+    "answer_type": "choice",
+    "answer": "B",
+    "options": [
+     {
+      "text": "o 20 %",
+      "why": "Rozdíl 30 mm je vztažen k nejdeštivějšímu měsíci (30 : 150), ale základem má být červen."
+     },
+     {
+      "text": "o 25 %",
+      "why": "Správně: rozdíl 150 − 120 = 30 mm, 30 : 120 = 0,25, tedy 25 %."
+     },
+     {
+      "text": "o 30 %",
+      "why": "Rozdíl 30 mm není 30 %, milimetry nejsou procenta."
+     },
+     {
+      "text": "o 125 %",
+      "why": "125 % je poměr 150 : 120, tedy kolik procent červnových srážek napršelo v červenci, ne o kolik víc."
+     },
+     {
+      "text": "o 80 %",
+      "why": "80 % je poměr 120 : 150, tedy kolik procent červencových srážek napršelo v červnu."
+     }
+    ],
+    "hint": "Najdi nejvyšší sloupec a sloupec pro červen. Při otázce „o kolik procent víc než v červnu“ je základem (100 %) červen.",
+    "short_explanation": "Červenec 150 mm, červen 120 mm, rozdíl 30 mm je 30/120 = 25 % z červnového úhrnu.",
+    "worked_solution": "1. Z grafu odečteme: nejdeštivější měsíc je červenec se 150 mm, v červnu napršelo 120 mm.\n2. Rozdíl: 150 − 120 = 30 mm.\n3. Ptáme se, o kolik víc než v **červnu**, takže základem (100 %) je červen, tedy 120 mm.\n4. 30 : 120 = 1/4 = 0,25 = 25 %.\nOvěření: 120 mm + 25 % ze 120 mm = 120 + 30 = 150 mm. ✓\nČastá chyba: žák vydělí rozdíl větší hodnotou (30 : 150 = 20 %), nebo zaměnit poměr 150 : 120 = 125 % s odpovědí na otázku „o kolik“.",
+    "topics": [
+     "data",
+     "procenta"
+    ],
+    "figure": {
+     "text": [
+      "Graf ukazuje měsíční úhrn srážek v milimetrech na horské meteorologické stanici od dubna do září."
+     ],
+     "panels": [
+      {
+       "kind": "sloupcovy-graf",
+       "categories": [
+        "duben",
+        "květen",
+        "červen",
+        "červenec",
+        "srpen",
+        "září"
+       ],
+       "series": [
+        {
+         "values": [
+          70,
+          110,
+          120,
+          150,
+          140,
+          80
+         ]
+        }
+       ],
+       "axis_step": 10,
+       "axis_values": true,
+       "axis_label": "srážky (mm)"
+      }
+     ]
+    },
+    "brief": {
+     "skill": "DAT.GRAF.cteni",
+     "second_skill": "VZT.PROC.o-kolik-procent",
+     "situation_kind": "počasí a meteorologie",
+     "situation": "Sloupcový graf ukazuje měsíční úhrn srážek v milimetrech na horské meteorologické stanici od dubna do září a žák má zjistit, o kolik procent víc napršelo v nejdeštivějším měsíci než v červnu.",
+     "direction": "dopředu",
+     "format": "výběr A–E",
+     "move": "Žák správně odečte z osy se stupnicí dvě hodnoty, rozdíl vztáhne ke správnému základu (méně deštivému měsíci) a vyjádří ho v procentech.",
+     "why_new": "Na rozdíl od posuzování tvrzení v bance tu žák počítá jedno číslo z odečtených hodnot a musí zvolit správný základ procent; distraktory odpovídají záměně základu nebo rozdílu v milimetrech."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "denominator-in-solution",
+      "calculations",
+      "options-unsorted",
+      "length"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "B"
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2023-A-07"
+     ],
+     "matched": []
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "position": 2,
+   "draft": {
+    "statement": "Kolik kilometrů uběhla Klára šestý den?",
+    "answer_type": "number",
+    "answer": "12",
+    "hint": "Spočítej průměr za prvních pět dní. Z nového průměru zjistíš, kolik kilometrů měla Klára uběhnout za šest dní dohromady.",
+    "short_explanation": "Za 5 dní 30 km (průměr 6 km), za 6 dní 6 · 7 = 42 km, tedy šestý den 42 − 30 = 12 km.",
+    "worked_solution": "1. Z grafu odečteme: pondělí 4 km, úterý 6 km, středa 5 km, čtvrtek 8 km, pátek 7 km.\n2. Součet za pět dní: 4 + 6 + 5 + 8 + 7 = 30 km, průměr 30 : 5 = 6 km.\n3. Průměr za šest dní je o 1 km vyšší, tedy 7 km. Celkem za šest dní: 6 · 7 = 42 km.\n4. Šestý den: 42 − 30 = 12 km.\nOvěření: (30 + 12) : 6 = 7 km, což je o 1 km víc než 6 km. ✓\nČastá chyba: žák si myslí, že šestý den stačí uběhnout o 1 km víc než průměr (7 km). Jenže těch 6 dní musí průměr zvednout každý o 1 km, proto šestý den musí být o 6 km nad novým průměrem 7 km.",
+    "topics": [
+     "data"
+    ],
+    "figure": {
+     "text": [
+      "Spojnicový graf ukazuje, kolik kilometrů uběhla Klára při tréninku v prvních pěti dnech týdne.",
+      "Šestý den uběhla Klára tolik, že její průměr za šest dní byl o 1 km **vyšší** než průměr za prvních pět dní."
+     ],
+     "panels": [
+      {
+       "kind": "geometrie",
+       "grid": true,
+       "points": [
+        {
+         "name": "O",
+         "x": 0,
+         "y": 0,
+         "show": "hidden"
+        },
+        {
+         "name": "X",
+         "x": 6,
+         "y": 0,
+         "show": "hidden"
+        },
+        {
+         "name": "Y",
+         "x": 0,
+         "y": 9,
+         "show": "hidden"
+        },
+        {
+         "name": "P1",
+         "x": 1,
+         "y": 4,
+         "show": "hidden"
+        },
+        {
+         "name": "P2",
+         "x": 2,
+         "y": 6,
+         "show": "hidden"
+        },
+        {
+         "name": "P3",
+         "x": 3,
+         "y": 5,
+         "show": "hidden"
+        },
+        {
+         "name": "P4",
+         "x": 4,
+         "y": 8,
+         "show": "hidden"
+        },
+        {
+         "name": "P5",
+         "x": 5,
+         "y": 7,
+         "show": "hidden"
+        }
+       ],
+       "segments": [
+        {
+         "from": "O",
+         "to": "X"
+        },
+        {
+         "from": "O",
+         "to": "Y"
+        },
+        {
+         "from": "P1",
+         "to": "P2"
+        },
+        {
+         "from": "P2",
+         "to": "P3"
+        },
+        {
+         "from": "P3",
+         "to": "P4"
+        },
+        {
+         "from": "P4",
+         "to": "P5"
+        }
+       ],
+       "texts": [
+        {
+         "x": 1,
+         "y": -0.5,
+         "text": "Po"
+        },
+        {
+         "x": 2,
+         "y": -0.5,
+         "text": "Út"
+        },
+        {
+         "x": 3,
+         "y": -0.5,
+         "text": "St"
+        },
+        {
+         "x": 4,
+         "y": -0.5,
+         "text": "Čt"
+        },
+        {
+         "x": 5,
+         "y": -0.5,
+         "text": "Pá"
+        },
+        {
+         "x": -0.4,
+         "y": 1,
+         "text": "1"
+        },
+        {
+         "x": -0.4,
+         "y": 2,
+         "text": "2"
+        },
+        {
+         "x": -0.4,
+         "y": 3,
+         "text": "3"
+        },
+        {
+         "x": -0.4,
+         "y": 4,
+         "text": "4"
+        },
+        {
+         "x": -0.4,
+         "y": 5,
+         "text": "5"
+        },
+        {
+         "x": -0.4,
+         "y": 6,
+         "text": "6"
+        },
+        {
+         "x": -0.4,
+         "y": 7,
+         "text": "7"
+        },
+        {
+         "x": -0.4,
+         "y": 8,
+         "text": "8"
+        },
+        {
+         "x": -0.4,
+         "y": 9,
+         "text": "9"
+        },
+        {
+         "x": 0.6,
+         "y": 9.5,
+         "text": "km"
+        }
+       ]
+      }
+     ]
+    },
+    "brief": {
+     "skill": "DAT.PRUM.zpetne",
+     "second_skill": "DAT.GRAF.cteni",
+     "situation_kind": "sport a trénink",
+     "situation": "Spojnicový graf zachycuje, kolik kilometrů uběhla Klára při tréninku v prvních pěti dnech týdne, a text uvádí, že její průměr za šest dní byl o kilometr vyšší než průměr za prvních pět dní; hledá se vzdálenost uběhnutá šestý den.",
+     "direction": "zpětně",
+     "format": "otevřená",
+     "move": "Žák z grafu sečte pět hodnot, z nového průměru dopočítá celkový součet za šest dní a rozdílem součtů určí chybějící hodnotu.",
+     "why_new": "Jediná úloha sady s průměrem, která se ptá zpětně, a kombinuje čtení spojnicového grafu s převodem průměru na součet, což banka zatím nemá."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "12"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  },
+  {
+   "topic": "data",
+   "run": 2,
+   "position": 3,
+   "draft": {
+    "statement": "Kolik ptáků žáci u krmítka napočítali celkem?",
+    "answer_type": "choice",
+    "answer": "D",
+    "options": [
+     {
+      "text": "23",
+      "why": "23 je počet dílků všech sloupců dohromady, ne počet ptáků."
+     },
+     {
+      "text": "32",
+      "why": "32 je jen počet kosů, ostatní druhy chybí."
+     },
+     {
+      "text": "69",
+      "why": "Tady vyšel jeden dílek jako 3 ptáci, ale rozdíl 3 dílků je 12 ptáků, takže dílek je 4."
+     },
+     {
+      "text": "92",
+      "why": "Správně: 1 dílek = 12 : 3 = 4 ptáci, 23 dílků · 4 = 92 ptáků."
+     },
+     {
+      "text": "276",
+      "why": "Tady se za jeden dílek považuje celý rozdíl 12, ten ale odpovídá třem dílkům."
+     }
+    ],
+    "hint": "Spočítej, o kolik dílků je sloupec kosů vyšší než sloupec sýkor. Tomu rozdílu odpovídá 12 ptáků.",
+    "short_explanation": "Kosi mají o 3 dílky víc, takže 1 dílek = 4 ptáci. Všech 23 dílků · 4 = 92 ptáků.",
+    "worked_solution": "1. Odečteme výšky sloupců v dílcích: sýkory 5, kosi 8, vrabci 6, zvonci 3, strakapoudi 1.\n2. Kosi mají o 8 − 5 = 3 dílky víc než sýkory, a to odpovídá 12 ptákům. Jeden dílek je tedy 12 : 3 = 4 ptáci.\n3. Všechny sloupce mají dohromady 5 + 8 + 6 + 3 + 1 = 23 dílků.\n4. Celkem: 23 · 4 = 92 ptáků.\nOvěření: sýkor 20, kosů 32, rozdíl 12. ✓ Součet 20 + 32 + 24 + 12 + 4 = 92.\nČastá chyba: žák bere rozdíl 12 jako hodnotu jednoho dílku, nebo zapomene převést dílky na ptáky.",
+    "topics": [
+     "data",
+     "umernost"
+    ],
+    "figure": {
+     "text": [
+      "Diagram ukazuje, kolik ptáků jednotlivých druhů napočítali žáci při zimním sčítání u krmítka. Svislá osa nemá čísla, všechny dílky jsou ale stejně velké.",
+      "Kosů bylo o 12 **víc** než sýkor."
+     ],
+     "panels": [
+      {
+       "kind": "sloupcovy-graf",
+       "categories": [
+        "sýkory",
+        "kosi",
+        "vrabci",
+        "zvonci",
+        "strakapoudi"
+       ],
+       "series": [
+        {
+         "values": [
+          5,
+          8,
+          6,
+          3,
+          1
+         ]
+        }
+       ],
+       "axis_step": 1,
+       "axis_values": false,
+       "axis_label": "počet ptáků"
+      }
+     ]
+    },
+    "brief": {
+     "skill": "DAT.GRAF.dilek",
+     "second_skill": "DAT.GRAF.cteni",
+     "situation_kind": "příroda a zvířata",
+     "situation": "Sloupcový diagram bez číselné stupnice ukazuje, kolik ptáků jednotlivých druhů napočítali žáci při zimním sčítání u krmítka, a víme jen, že kosů bylo o 12 víc než sýkor; hledá se celkový počet sečtených ptáků.",
+     "direction": "dopředu",
+     "format": "výběr A–E",
+     "move": "Žák z rozdílu výšek dvou sloupců v dílcích a ze známého rozdílu počtů určí hodnotu jednoho dílku a pak jí převede všechny sloupce na počty a sečte je.",
+     "why_new": "Graf nemá stupnici, takže žák musí nejdřív ze slovní podmínky zjistit, kolik znamená jeden dílek; žádná úloha v bance ani v sadě tuto dovednost nezkouší."
+    }
+   },
+   "checks": {
+    "code": {
+     "verdict": "pass",
+     "reasons": [],
+     "notes": [
+      "calculations"
+     ]
+    },
+    "figure": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "scope": {
+     "verdict": "pass",
+     "reasons": [],
+     "audit_verdict": "in"
+    },
+    "solve": {
+     "verdict": "pass",
+     "reasons": [],
+     "solver_answer": "D"
+    },
+    "repeat": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [],
+     "matched": []
+    },
+    "copy": {
+     "verdict": "pass",
+     "reasons": [],
+     "close": [
+      "M9-2025-D-14"
+     ],
+     "matched": []
+    }
+   },
+   "status": "ok",
+   "rewritten": false
+  }
+ ],
+ "metrics": {
+  "overall": {
+   "problems": 12,
+   "runs": 4,
+   "runs_failed": 0,
+   "status_after_rewrite": {
+    "ok": 12,
+    "review": 0,
+    "rejected": 0
+   },
+   "rewritten": 1,
+   "gates": {
+    "wrong_answers": 0,
+    "wrong_by": {},
+    "copies": 0,
+    "close_to_real": 4
+   },
+   "solution_not_ending_at_answer": 1,
+   "ill_posed": {},
+   "ill_posed_problems": 0,
+   "check_errors": {},
+   "checks_not_run": {},
+   "drafts_passing_all": 11,
+   "scope": {
+    "in": 12,
+    "solution_out": 0,
+    "out": 0,
+    "not_run": 0
+   },
+   "scope_reasons": {},
+   "code": {
+    "failed": 1,
+    "by_reason": {
+     "final-value-mismatch": 1
+    }
+   },
+   "style": {
+    "words_mean": 20.3,
+    "words_median": 17.0,
+    "answer_types": {
+     "choice": 8,
+     "number": 4
+    },
+    "notes": {
+     "calculations": 12,
+     "options-unsorted": 3,
+     "denominator-in-solution": 3,
+     "length": 2,
+     "kc": 1
+    }
+   },
+   "figures": {
+    "with_figure": 8,
+    "with_issues": 0
+   },
+   "diversity": {
+    "repeat_within_run": 0,
+    "repeat_across_runs": 0,
+    "later_problems": 6,
+    "repeat_rate_across_runs": 0.0,
+    "repeat_pairs": 0,
+    "statement_similarity_within_run": 0.048,
+    "statement_similarity_across_runs": 0.065,
+    "answer_similarity_across_runs": 0.011,
+    "same_answer_across_runs": 0
+   },
+   "cost": {
+    "usd": 2.8645,
+    "tokens": 518573,
+    "seconds": 379.9,
+    "usd_per_problem": 0.2387,
+    "seconds_per_problem": 31.7,
+    "usd_per_ok": 0.2387,
+    "by_step": {
+     "write": 0.7452,
+     "check": 2.0755,
+     "rewrite": 0.0439
+    }
+   }
+  },
+  "topics": {
+   "procenta": {
+    "problems": 6,
+    "runs": 2,
+    "runs_failed": 0,
+    "status_after_rewrite": {
+     "ok": 6,
+     "review": 0,
+     "rejected": 0
+    },
+    "rewritten": 1,
+    "gates": {
+     "wrong_answers": 0,
+     "wrong_by": {},
+     "copies": 0,
+     "close_to_real": 1
+    },
+    "solution_not_ending_at_answer": 1,
+    "ill_posed": {},
+    "ill_posed_problems": 0,
+    "check_errors": {},
+    "checks_not_run": {},
+    "drafts_passing_all": 5,
+    "scope": {
+     "in": 6,
+     "solution_out": 0,
+     "out": 0,
+     "not_run": 0
+    },
+    "scope_reasons": {},
+    "code": {
+     "failed": 1,
+     "by_reason": {
+      "final-value-mismatch": 1
+     }
+    },
+    "style": {
+     "words_mean": 26.7,
+     "words_median": 25.5,
+     "answer_types": {
+      "choice": 4,
+      "number": 2
+     },
+     "notes": {
+      "calculations": 6,
+      "length": 1,
+      "options-unsorted": 1,
+      "denominator-in-solution": 1
+     }
+    },
+    "figures": {
+     "with_figure": 2,
+     "with_issues": 0
+    },
+    "diversity": {
+     "repeat_within_run": 0,
+     "repeat_across_runs": 0,
+     "later_problems": 3,
+     "repeat_rate_across_runs": 0.0,
+     "repeat_pairs": 0,
+     "statement_similarity_within_run": 0.053,
+     "statement_similarity_across_runs": 0.05,
+     "answer_similarity_across_runs": 0.0,
+     "same_answer_across_runs": 0
+    },
+    "cost": {
+     "usd": 1.4012,
+     "tokens": 261814,
+     "seconds": 178.3,
+     "usd_per_problem": 0.2335,
+     "seconds_per_problem": 29.7,
+     "usd_per_ok": 0.2335,
+     "by_step": {
+      "write": 0.3422,
+      "check": 1.0153,
+      "rewrite": 0.0439
+     }
+    }
+   },
+   "data": {
+    "problems": 6,
+    "runs": 2,
+    "runs_failed": 0,
+    "status_after_rewrite": {
+     "ok": 6,
+     "review": 0,
+     "rejected": 0
+    },
+    "rewritten": 0,
+    "gates": {
+     "wrong_answers": 0,
+     "wrong_by": {},
+     "copies": 0,
+     "close_to_real": 3
+    },
+    "solution_not_ending_at_answer": 0,
+    "ill_posed": {},
+    "ill_posed_problems": 0,
+    "check_errors": {},
+    "checks_not_run": {},
+    "drafts_passing_all": 6,
+    "scope": {
+     "in": 6,
+     "solution_out": 0,
+     "out": 0,
+     "not_run": 0
+    },
+    "scope_reasons": {},
+    "code": {
+     "failed": 0,
+     "by_reason": {}
+    },
+    "style": {
+     "words_mean": 14,
+     "words_median": 8.0,
+     "answer_types": {
+      "choice": 4,
+      "number": 2
+     },
+     "notes": {
+      "calculations": 6,
+      "options-unsorted": 2,
+      "denominator-in-solution": 2,
+      "kc": 1,
+      "length": 1
+     }
+    },
+    "figures": {
+     "with_figure": 6,
+     "with_issues": 0
+    },
+    "diversity": {
+     "repeat_within_run": 0,
+     "repeat_across_runs": 0,
+     "later_problems": 3,
+     "repeat_rate_across_runs": 0.0,
+     "repeat_pairs": 0,
+     "statement_similarity_within_run": 0.043,
+     "statement_similarity_across_runs": 0.079,
+     "answer_similarity_across_runs": 0.021,
+     "same_answer_across_runs": 0
+    },
+    "cost": {
+     "usd": 1.4632,
+     "tokens": 256759,
+     "seconds": 201.6,
+     "usd_per_problem": 0.2439,
+     "seconds_per_problem": 33.6,
+     "usd_per_ok": 0.2439,
+     "by_step": {
+      "write": 0.403,
+      "check": 1.0602,
+      "rewrite": 0
+     }
+    }
+   }
+  }
+ }
+}
